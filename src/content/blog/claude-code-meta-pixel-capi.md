@@ -59,7 +59,7 @@ Ovo je stvarni odgovor na jedno pitanje o kampanjama portala u listopadu:
 
 Kampanje za besplatne vodiče i e-book imaju klik oko 1 cent, a prodajne kampanje i retargeting oko 12 centi. To nije loše samo po sebi, jer prodajne kampanje ciljaju manju i topliju publiku. Ali pokazuje zašto smo vodiče koristili kao prvi korak: jeftino dovode ljude koji se onda prijave na newsletter.
 
-Isti konektor podržava i promjene na kampanjama (na primjer pauziranje). Takve promjene Claude radi samo kad ih izričito potvrdite.
+Isti konektor podržava i promjene na kampanjama (na primjer pauziranje). Takve promjene Claude radi samo kad ih izričito potvrdite. Meta ima i službeni Ads MCP server; kako s njim Claude priprema i pokreće kampanje, i to diktiranjem s mobitela, opisano je u vodiču [Meta oglasi s Claude Codeom](/blog/claude-code-meta-oglasi/).
 
 ## Na što paziti
 

@@ -61,7 +61,7 @@ This is the real answer to one question about the portal's campaigns in October:
 
 Campaigns for the free guides and the e-book have a cost per click of about 1 cent, while the sales and retargeting campaigns are around 12 cents. That is not bad in itself, because sales campaigns target a smaller, warmer audience. But it shows why we used the guides as the first step: they cheaply bring in people who then sign up for the newsletter.
 
-The same connector also supports changes to campaigns (for example pausing them). Claude makes such changes only when you explicitly confirm them.
+The same connector also supports changes to campaigns (for example pausing them). Claude makes such changes only when you explicitly confirm them. Meta also has an official Ads MCP server; how Claude uses it to prepare and launch campaigns, even by dictation from your phone, is covered in [Meta ads with Claude Code](/en/blog/claude-code-meta-ads/).
 
 ## What to watch out for
 

@@ -2,6 +2,7 @@
 title: "Expired domene za link building: vodič bez okolišanja (izdanje 2026.)"
 description: "Kako pronaći, provjeriti i iskoristiti expired domene za link building u 2026.: što je promijenila Googleova politika o zloupotrebi isteklih domena i što je sigurno."
 date: 2026-11-11
+updated: 2026-11-28
 translation: expired-domains-backlink-building
 image: /blog/expired-domene-link-building/naslovna.png
 imageAlt: "Expired domene za link building: provjeri domenu, pa je obnovi, preusmjeri ili preskoči"
@@ -22,6 +23,14 @@ faq:
     a: "Samo ako je stari web bio o istoj temi kao vaša naslovnica, što je rijetko. Stranice expired domene s najviše backlinkova povežite s najsličnijim stranicama na svom webu, kao kod migracije weba."
   - q: "Gdje kupiti dobre expired domene?"
     a: "Domene s jakim backlinkovima rijetko padnu na običnu registraciju. Završe na aukcijama i servisima za backorder poput GoDaddy Auctions, DropCatch, NameJet i SnapNames. ExpiredDomains.net i SpamZilla pomažu ih pronaći i unaprijed filtrirati."
+  - q: "Kako besplatno pronaći expired domene s backlinkovima?"
+    a: "Registrirajte se na ExpiredDomains.net, otvorite popise GoDaddy Expired i Closeout ili Pending Delete, filtrirajte po riječima niše, arhivi i referring domenama, a zatim svaku izdvojenu domenu ručno provjerite u Wayback Machineu i alatu za backlinkove."
+  - q: "Koje filtere koristiti u SpamZilli?"
+    a: "Česta početna točka u vodičima je Trust Flow, Domain Rating i referring domene od najmanje 10, nizak SZ score (ispod otprilike 20), Majestic tema koja odgovara niši i bez kineskih ili japanskih anchora. Svaki rezultat i dalje treba ručno provjeriti."
+  - q: "Trebam li kupiti PBN domene s backlinkovima?"
+    a: "Ne za webove klijenata. Mnoge domene koje se prodaju kao PBN domene već su korištene u mrežama. Ako ipak kupujete, tražite ime prije plaćanja i napravite iste provjere: povijest u Waybacku, anchore, kamo vode linkovi i indeksaciju."
+  - q: "Mogu li dobiti besplatnu .hr domenu?"
+    a: "CARNET je nudio jednu besplatnu .hr domenu po pravnoj ili fizičkoj osobi, a dodatne su se plaćale. Građani mogu dobiti i besplatnu .from.hr domenu. Prije oslanjanja na to provjerite aktualna pravila na domene.hr."
 sources:
   - name: "Google Search Central: Pravila o spamu (expired domain abuse)"
     url: "https://developers.google.com/search/docs/essentials/spam-policies"
@@ -33,6 +42,18 @@ sources:
     url: "https://web.archive.org/"
   - name: "ExpiredDomains.net"
     url: "https://www.expireddomains.net/"
+  - name: "ExpiredDomains.net: FAQ"
+    url: "https://www.expireddomains.net/faq/"
+  - name: "DomCop: cjenik"
+    url: "https://www.domcop.com/pricing"
+  - name: "SpamZilla"
+    url: "https://www.spamzilla.io/"
+  - name: "Nathan Gotch: vodič za SpamZillu (YouTube)"
+    url: "https://www.youtube.com/@NathanGotch"
+  - name: "CARNET: .hr domene"
+    url: "https://www.domene.hr/"
+  - name: "Narodne novine 83/2023: Pravilnik o ustrojstvu i upravljanju vršnom nacionalnom internetskom domenom"
+    url: "https://narodne-novine.nn.hr/"
 ---
 
 Expired domena je domena koju vlasnik više ne obnavlja, pa je bilo tko može registrirati ili kupiti na aukciji. Za link building njezina vrijednost su backlinkovi koje je skupila dok je web bio živ. U 2026. ti linkovi i dalje mogu pomoći vašem webu, ali u užem skupu slučajeva nego kad smo prvi put pisali ovaj vodič. Google sada ima izričito pravilo o zloupotrebi isteklih domena i provodi ga.
@@ -127,22 +148,108 @@ PBN je mreža webova na expired domenama koji postoje uglavnom zato da linkaju n
 
 Ako je domena dovoljno dobra da se isplati taj trud, obnova u stvarni web (opcija 1) donosi većinu koristi uz dio rizika.
 
-## Gdje pronaći dobre expired domene
+## Kako tražimo expired domene, korak po korak
 
-Domene s jakim backlinkovima rijetko padnu na običnu registraciju. Vlasnici ili registrari ih prije brisanja stave na aukcije, a servisi za backorder ih pokušavaju uhvatiti u sekundi kad se oslobode.
+![Postupak: popis, filter, ručna provjera, cijena, namjena](/blog/expired-domene-link-building/postupak.png)
 
-- **Aukcije i backorder:** [GoDaddy Auctions](https://auctions.godaddy.com/), [DropCatch](https://www.dropcatch.com/), [NameJet](https://www.namejet.com/) i SnapNames.
-- **Pretraga i filtriranje:** [ExpiredDomains.net](https://www.expireddomains.net/) prikazuje obrisane domene i one pred brisanjem, s filterima za backlinkove, starost i povijest u arhivi. Registrirajte se, otvorite "Pending Delete" i suzite popis preko "Show Filter", a zatim provjerite gdje se svaka domena licitira.
-- **Alati za prethodnu provjeru:** SpamZilla uz popise dodaje provjere spama, anchor tekstova i povijesti u arhivi, što štedi puno ručnog rada.
-- **Brokeri domena** s vlastitim alatima za hvatanje. Platite više, ali dobijete domene koje sami ne biste dobili.
+Ovo je postupak koji koristimo, uz ono što praktičari pokazuju u SpamZilla vodičima na YouTubeu i što kupci domena pišu na Redditu. Većinu posla rade dva alata: ExpiredDomains.net za besplatan popis i SpamZilla za sužavanje popisa prije ručne provjere.
 
-Domena koja je slobodna po cijeni obične registracije, a i dalje ima odlične linkove, je rijetkost. Pretpostavite da ju je netko već iskoristio i provjerite je dvaput.
+### 1. korak: napravite popis u ExpiredDomains.netu (besplatno)
+
+1. **Otvorite besplatan račun.** ExpiredDomains.net je besplatan, ali većina filtera i stupaca dostupna je tek nakon registracije.
+2. **Odaberite pravi popis.** Ako želite zadržati izvorni datum registracije domene, gledajte domene koje se licitiraju prije brisanja, npr. GoDaddy aukcije Expired i Closeout. U FAQ-u ExpiredDomains.neta piše da izvorni datum nastanka (godina rođenja) ostaje samo ako se domena kupi prije faze Pending Delete. Popisi "Pending Delete" i "Deleted" služe za domene koje hvatate ili registrirate nakon brisanja.
+3. **Otvorite "Show Filter".** U "Domain contains" upišite riječi svoje niše, odaberite nastavke (.com, .net, .org i nacionalni nastavak) i tražite povijest u arhivi.
+4. **Poredajte po backlinkovima ili referring domenama** i izdvojite 20 do 50 domena čije ime i stara tema mogu odgovarati vašem webu.
+5. **Ne vjerujte slijepo oznaci "available".** U FAQ-u također piše da se podaci ne osvježavaju u stvarnom vremenu, pa domena može biti prikazana kao slobodna iako ju je netko već registrirao. Provjerite kod registrara ili na aukciji prije nego išta planirate.
+
+### 2. korak: suzite popis u SpamZilli
+
+SpamZilla preuzima domene s aukcija i dodaje metrike te vlastitu ocjenu spama. Postavke u nastavku su ono s čime kreće više vodiča, među njima i Nathan Gotch:
+
+![Filteri u SpamZilli s kojima krećemo](/blog/expired-domene-link-building/spamzilla-filteri.png)
+
+1. **Trust Flow, Domain Rating i referring domene od 10.** Time otpadaju domene gotovo bez profila linkova.
+2. **Nizak SZ score.** To je SpamZillina ocjena spama. Vodiči ga drže ispod otprilike 20, a ostatak provjeravaju ručno.
+3. **Topical Trust Flow koji odgovara vašoj niši.** Majesticove kategorije pokazuju o čemu pišu webovi koji linkaju. Web za najam jahti želi Recreation ili Travel, a ne Computers ili Gambling.
+4. **Uklonite neobične jezike anchora.** Kineski ili japanski anchori na engleskoj ili hrvatskoj domeni obično znače da je nakon ranijeg isteka već korištena za spam.
+5. **Otvorite Wayback snimke** izravno iz rezultata i pogledajte što je web stvarno bio u različitim godinama.
+6. **Pogledajte dofollow backlinkove poredane po DR-u.** Tražite nekoliko pravih webova (portali, udruge, blogovi iz niše), ne stotine imenika.
+
+Zatim prođite sedam provjera iz odlomka iznad. Svoje početne postavke možete složiti ovdje:
+
+<div data-embed="exp-filteri"></div>
+
+### 3. korak: odlučite gdje kupiti
+
+- **Aukcije prije brisanja:** na GoDaddy Auctions (Expired i Closeout) se mnoge .com domene pojave prve. Za licitiranje treba članstvo.
+- **Backorder kad domena padne:** DropCatch, SnapNames i NameJet pokušavaju registrirati domenu u trenutku brisanja. Jedan korisnik Reddita koji redovito kupuje napisao je da za .com stavlja backorder na DropCatch i SnapNames, a da je s Gnameom, Dynadotom i SAV-om imao manje uspjeha.
+- **Najvišu ponudu odredite unaprijed.** Na aukciji cijenu određuju drugi kupci, a ne metrike domene. Vrijedi zapamtiti i tvrdnju drugog korisnika Reddita: najbolje domene rijetko padnu na običnu registraciju, gotovo ih uvijek netko uhvati.
+- **Ignorirajte automatske procjene vrijednosti.** Više ulagača u domene na Redditu kaže da GoDaddyjeva procjena ne znači ništa. Za stvarne prodajne cijene gledaju NameBio.
+
+## Usporedba alata i aukcija za expired domene
+
+![Alati i aukcije s cijenama](/blog/expired-domene-link-building/alati-cijene.png)
+
+| Alat | Čemu služi | Cijena | Odakle je cijena |
+|---|---|---|---|
+| [ExpiredDomains.net](https://www.expireddomains.net/) | Besplatni popisi domena koje istječu i obrisanih, s filterima | Besplatno, uz registraciju | Službeni FAQ |
+| [SpamZilla](https://www.spamzilla.io/) | Prethodno provjereni popisi s aukcija, SZ score, Majestic teme, Wayback | Besplatno 25 domena; oko 37 $ mjesečno | Vodiči i recenzije, provjerite aktualnu cijenu |
+| [DomCop](https://www.domcop.com/) | Popisi domena koje istječu s metrikama više alata | Starter 98 $, Pro 148 $, Team 246 $ mjesečno; bez probnog razdoblja, povrat u 14 dana | Službeni cjenik |
+| [GoDaddy Auctions](https://auctions.godaddy.com/) | Aukcije Expired i Closeout, prije brisanja domene | Godišnje članstvo, nekoliko dolara | Recenzije, provjerite aktualnu cijenu |
+| [DropCatch](https://www.dropcatch.com/) | Backorder: hvata domenu kad padne, pa aukcija ako je želi više ljudi | Od oko 59 $ po uhvaćenoj domeni | Recenzije, provjerite aktualnu cijenu |
+| [NameJet](https://www.namejet.com/), SnapNames | Backorder i aukcije | Ovisi o aukciji | |
+
+Koji alat platiti ovisi o količini. Ako tražite domenu ili dvije godišnje, dovoljan je besplatni popis s ExpiredDomains.neta i ručna provjera u Ahrefsu ili Majesticu. Ako kupujete svaki mjesec, SpamZilla štedi sate. DomCop ima smisla za timove kojima treba više korisnika.
+
+### Što korisnici kažu o alatima
+
+Ovo su iskustva pojedinih korisnika s Reddita i YouTubea, ne naši testovi:
+
+- **SpamZillu** koristi većina YouTube vodiča o expired domenama, ponajviše zbog SZ scorea i Majestic tema u jednoj tablici. Recenzenti upozoravaju i da je SZ score filter, a ne presuda, te da svaku domenu treba pogledati u Wayback Machineu.
+- **ExpiredDomains.net** hvale kao najbolji besplatni izvor, uz zamjerku da prikazuje puno smeća i da je oznaka "available" ponekad zastarjela.
+- **Servisi za backorder** natječu se za iste domene. Korisnici pišu da je za dobre .com domene backorder samo ulaznica, a cijena se odlučuje na aukciji koja slijedi.
+- **301 preusmjeravanje** prema iskustvima korisnika radi samo kad niša jako dobro odgovara. Jedan korisnik Reddita opisao je preusmjeravanje domene o astronomiji na web o hobijima bez ikakvog vidljivog učinka.
+- Iskusni kupci idu dalje od metrika. Jedan korisnik Reddita podijelio je popis od 45 provjera koji uključuje stare nameservere, povijest DNS-a i WHOIS-a, jer to otkriva je li domena bila dio mreže.
+
+## PBN domene s backlinkovima: što zapravo kupujete
+
+Pretrage poput "PBN domene s backlinkovima" i "kupiti expired domene s dobrim backlinkovima" uglavnom vode do prodavača koji su domene već pronašli, kupili i ponekad obnovili za privatne mreže blogova. Prije nego kupite, znajte što dobivate:
+
+- **Plaćate tuđe filtriranje.** To je u redu, ali prodavač bira što će pokazati. Tražite ime domene prije plaćanja i sami napravite iste provjere: Wayback, anchore, kamo vode linkovi, indeksaciju.
+- **Mnoge domene "spremne za PBN" već su bile PBN.** Tražite nagle promjene u Wayback Machineu, tanke članke s točnim komercijalnim linkovima na nepovezane webove i skok broja izlaznih linkova.
+- **Metrike se mogu napuhati.** Trust Flow i DR mogu se podići linkovima koji ne vrijede ništa. Visok Citation Flow uz nizak Trust Flow je znak upozorenja.
+- **Rizik ostaje vama.** Ako se mreža otkrije, linkovi gube vrijednost, a glavni web može dobiti ručnu kaznu zbog spam linkova.
+
+Za webove klijenata ne koristimo PBN. Ako je domena dovoljno dobra da se kupi kao PBN domena, obično je dovoljno dobra i da se obnovi kao pravi web ili preusmjeri na odgovarajuću stranicu.
+
+## Hrvatske .hr domene: poseban slučaj
+
+Na hrvatskom tržištu .hr domene rade drukčije od .com:
+
+- **Pravila određuje CARNET.** Registar ima vlastiti pravilnik (objavljen u Narodnim novinama, zadnja veća izmjena u NN 83/2023). Prije planiranja provjerite aktualna pravila na domene.hr.
+- **Besplatna domena po osobi.** CARNET je nudio jednu besplatnu .hr domenu po pravnoj ili fizičkoj osobi, a dodatne su se plaćale. Građani mogu dobiti i besplatnu .from.hr domenu. Aktualna ograničenja provjerite na domene.hr jer su se kroz godine mijenjala.
+- **Manje aukcija.** .hr domene s jakim linkovima rijetko se prodaju na javnim aukcijama, pa je uobičajen put kontaktirati vlasnika ili pričekati brisanje domene.
+- **Preusmjeravanje traži hosting.** Kao što smo napisali iznad, hrvatski registrari često nemaju jednostavno prosljeđivanje domene, pa za 301 treba minimalni hosting.
+
+Koristili smo besplatne .hr domene zatvorenih tvrtki s linkovima s hrvatskih portala i preusmjerili ih stranicu po stranicu na odgovarajući sadržaj. Radi kad stari i novi web pokrivaju istu temu.
 
 ## Koliko to košta u usporedbi s kupnjom linkova?
 
 Dobra domena iz niše na aukciji obično košta od nekoliko stotina do nekoliko tisuća dolara, uz obnovu i, ovisno o namjeni, hosting i sadržaj. Kad smo počeli s expired domenama, jedan gostujući članak na pristojnom webu koštao je 200 do 400 dolara, a na jakim webovima i preko 1.000. Jedna relevantna domena s jakim profilom linkova zato može biti jeftinija od linkova koje donosi, pod uvjetom da je dobro provjerite i koristite tako da i za godinu dana nešto vrijedi.
 
+Gruba pravila praktičara, kao njihovo iskustvo, a ne tržišne cijene:
+
+- Jedan YouTube recenzent procjenjuje oko **100 do 200 $ na 100 kvalitetnih referring domena**.
+- Drugi kaže da dobre domene kreću od oko **500 $**, a da ponude za jake dosežu **3.000 do 4.000 $**.
+- Prema našem iskustvu cijena manje ovisi o metrikama, a više o tome koliko još ljudi želi istu domenu na dan aukcije.
+
 Za hrvatsko tržište ista logika vrijedi i za objave na portalima: [katalog portala](/portali/) pokazuje koliki autoritet i promet imaju portali na kojima možete dobiti link bez rizika expired domena.
+
+### Provjerite domenu prije ponude
+
+Upišite što vidite u alatima. Ocjena slijedi provjere iz ovog vodiča i dodaje grubi raspon cijene prema pravilu iznad.
+
+<div data-embed="exp-provjera"></div>
 
 ## Ukratko
 

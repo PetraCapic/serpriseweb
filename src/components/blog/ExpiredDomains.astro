@@ -1,0 +1,147 @@
+---
+// Interaktivni dodaci za vodič o expired domenama (HR i EN).
+// <div data-embed="exp-provjera"></div>: provjera domene prije kupnje (obnovi, 301 ili preskoči).
+// <div data-embed="exp-filteri"></div>: generator postavki za ExpiredDomains.net i SpamZillu.
+// Sve radi u pregledniku; ništa se ne šalje.
+interface Props { lang?: 'hr' | 'en' }
+const { lang = 'hr' } = Astro.props;
+const en = lang === 'en';
+const T = en
+  ? {
+      cEyebrow: 'Tool', cTitle: 'Check a domain before you bid', cLead: 'Enter what you see in Ahrefs, Majestic, SpamZilla and the Wayback Machine. The verdict uses the checks from this guide.',
+      rd: 'Referring domains (dofollow, from real sites)', dr: 'Ahrefs DR', tf: 'Majestic Trust Flow', cf: 'Majestic Citation Flow',
+      topic: 'Old site topic vs yours', topicO: ['Same niche', 'Related niche', 'Unrelated'],
+      hist: 'Wayback history', histO: ['Same business, clean', 'Changed owner or topic', 'Spam, casino, adult or foreign-language pages'],
+      anch: 'Anchor text', anchO: ['Brand and URL anchors', 'Many exact-match money anchors', 'Foreign or spam anchors'],
+      redir: 'Signs of past redirects or PBN use', redirO: ['None', 'Some', 'Many'],
+      idx: 'Still indexed (site: search shows pages)', idxO: ['Yes', 'No'],
+      vRebuild: 'Rebuild the old site or 301 page by page', vRedirect: '301 to matching pages, carefully', vSkip: 'Skip this domain',
+      rTopic: 'The old topic is unrelated to yours: links will not pass relevance.', rHist: 'The history shows spam or a different use.', rAnch: 'The anchor profile looks manipulated.', rRedir: 'Signs it was already used as a redirect source or PBN.', rWeak: 'Few quality referring domains or a low Trust Flow.', rRatio: 'Citation Flow is much higher than Trust Flow: many links, little trust.', rIdx: 'Not indexed: check for a past penalty or deindexing.', rGood: 'Relevant, clean history and natural links.',
+      price: 'Rough price range from practitioners: about $100 to $200 per 100 quality referring domains, so', priceNote: 'One YouTube reviewer\'s rule of thumb, not a market price. Auctions vary a lot.',
+      fEyebrow: 'Tool', fTitle: 'Filter settings to copy', fLead: 'Pick your use and niche words. You get a starting point for ExpiredDomains.net and SpamZilla.',
+      use: 'What you want to do', useO: ['301 redirect to my site', 'Rebuild the old site', 'New project on an aged domain'], kw: 'Niche words (comma separated)', kwPh: 'e.g. yacht, charter, sailing', lang: 'Anchor language to keep', copy: 'Copy settings', copied: 'Copied',
+    }
+  : {
+      cEyebrow: 'Alat', cTitle: 'Provjerite domenu prije ponude', cLead: 'Upišite što vidite u Ahrefsu, Majesticu, SpamZilli i Wayback Machineu. Ocjena koristi provjere iz ovog vodiča.',
+      rd: 'Referring domene (dofollow, s pravih stranica)', dr: 'Ahrefs DR', tf: 'Majestic Trust Flow', cf: 'Majestic Citation Flow',
+      topic: 'Tema starog weba u odnosu na vašu', topicO: ['Ista niša', 'Srodna niša', 'Nepovezana'],
+      hist: 'Povijest u Wayback Machineu', histO: ['Isti posao, čisto', 'Promijenio vlasnika ili temu', 'Spam, kasino, adult ili stranice na stranom jeziku'],
+      anch: 'Anchor tekstovi', anchO: ['Brend i URL', 'Puno točnih komercijalnih fraza', 'Strani ili spam anchori'],
+      redir: 'Znakovi ranijih preusmjeravanja ili PBN-a', redirO: ['Nema', 'Ponešto', 'Puno'],
+      idx: 'Još je u indeksu (site: pretraga pokazuje stranice)', idxO: ['Da', 'Ne'],
+      vRebuild: 'Obnovite stari web ili 301 stranicu po stranicu', vRedirect: '301 na odgovarajuće stranice, oprezno', vSkip: 'Preskočite ovu domenu',
+      rTopic: 'Stara tema nije povezana s vašom: linkovi neće prenijeti relevantnost.', rHist: 'Povijest pokazuje spam ili drukčiju namjenu.', rAnch: 'Profil anchor tekstova izgleda umjetno.', rRedir: 'Znakovi da je već korištena za preusmjeravanje ili kao PBN.', rWeak: 'Malo kvalitetnih referring domena ili nizak Trust Flow.', rRatio: 'Citation Flow je puno veći od Trust Flowa: puno linkova, malo povjerenja.', rIdx: 'Nije u indeksu: provjerite raniju kaznu ili uklanjanje iz indeksa.', rGood: 'Relevantna, čista povijest i prirodni linkovi.',
+      price: 'Gruba procjena iz prakse: oko 100 do 200 $ na 100 kvalitetnih referring domena, dakle', priceNote: 'Pravilo jednog YouTube recenzenta, ne tržišna cijena. Aukcije jako variraju.',
+      fEyebrow: 'Alat', fTitle: 'Postavke filtera za kopiranje', fLead: 'Odaberite namjenu i riječi niše. Dobit ćete početne postavke za ExpiredDomains.net i SpamZillu.',
+      use: 'Što želite napraviti', useO: ['301 preusmjeravanje na moj web', 'Obnoviti stari web', 'Novi projekt na staroj domeni'], kw: 'Riječi niše (odvojene zarezom)', kwPh: 'npr. jahte, charter, jedrenje', lang: 'Jezik anchora koji zadržavate', copy: 'Kopiraj postavke', copied: 'Kopirano',
+    };
+const opts = (a: string[]) => a.map((o, i) => `<option value="${i}">${o}</option>`).join('');
+---
+<section class="bfw-card wfu exp" data-mount="exp-provjera" data-i18n={JSON.stringify(T)}>
+  <p class="bfw-eyebrow">{T.cEyebrow}</p>
+  <h3 class="bfw-title">{T.cTitle}</h3>
+  <p class="bfw-lead">{T.cLead}</p>
+  <div class="bfw-form">
+    <label class="bfw-f">{T.rd}<input type="number" min="0" inputmode="numeric" data-e="rd" placeholder="120" /></label>
+    <label class="bfw-f">{T.dr}<input type="number" min="0" max="100" inputmode="numeric" data-e="dr" placeholder="25" /></label>
+    <label class="bfw-f">{T.tf}<input type="number" min="0" max="100" inputmode="numeric" data-e="tf" placeholder="18" /></label>
+    <label class="bfw-f">{T.cf}<input type="number" min="0" max="100" inputmode="numeric" data-e="cf" placeholder="22" /></label>
+    <label class="bfw-f">{T.topic}<select data-e="topic" set:html={opts(T.topicO)} /></label>
+    <label class="bfw-f">{T.hist}<select data-e="hist" set:html={opts(T.histO)} /></label>
+    <label class="bfw-f">{T.anch}<select data-e="anch" set:html={opts(T.anchO)} /></label>
+    <label class="bfw-f">{T.redir}<select data-e="redir" set:html={opts(T.redirO)} /></label>
+    <label class="bfw-f">{T.idx}<select data-e="idx" set:html={opts(T.idxO)} /></label>
+  </div>
+  <div class="wfu-verdict" data-e="verdict" aria-live="polite" hidden></div>
+</section>
+
+<section class="bfw-card wfu exp" data-mount="exp-filteri" data-i18n={JSON.stringify(T)}>
+  <p class="bfw-eyebrow">{T.fEyebrow}</p>
+  <h3 class="bfw-title">{T.fTitle}</h3>
+  <p class="bfw-lead">{T.fLead}</p>
+  <div class="bfw-form">
+    <label class="bfw-f">{T.use}<select data-e="use" set:html={opts(T.useO)} /></label>
+    <label class="bfw-f">{T.kw}<input type="text" data-e="kw" placeholder={T.kwPh} maxlength="120" /></label>
+    <label class="bfw-f">{T.lang}<select data-e="lang"><option>English</option><option>Croatian</option><option>German</option><option>Italian</option><option>Any European</option></select></label>
+  </div>
+  <pre class="exp-out" data-e="out"></pre>
+  <button type="button" class="bfw-copy" data-e="copy">{T.copy}</button>
+</section>
+
+<script>
+  const place = (name: string) => {
+    const el = document.querySelector<HTMLElement>(`[data-mount="${name}"]`);
+    const slot = document.querySelector(`[data-embed="${name}"]`);
+    if (el && slot) slot.replaceWith(el);
+    return el;
+  };
+  const c = place('exp-provjera');
+  if (c) {
+    const I = JSON.parse(c.dataset.i18n ?? '{}');
+    const n = (k: string) => { const v = c.querySelector<HTMLInputElement>(`[data-e="${k}"]`)!.value.trim(); return v === '' ? null : Number(v); };
+    const s = (k: string) => Number(c.querySelector<HTMLSelectElement>(`[data-e="${k}"]`)!.value);
+    const out = c.querySelector<HTMLElement>('[data-e="verdict"]')!;
+    let touched = false;
+    const run = () => {
+      if (!touched) return;
+      const rd = n('rd'), tf = n('tf'), cf = n('cf');
+      const bad: string[] = [], warn: string[] = [];
+      if (s('topic') === 2) bad.push(I.rTopic); else if (s('topic') === 1) warn.push(I.rTopic);
+      if (s('hist') === 2) bad.push(I.rHist); else if (s('hist') === 1) warn.push(I.rHist);
+      if (s('anch') === 2) bad.push(I.rAnch); else if (s('anch') === 1) warn.push(I.rAnch);
+      if (s('redir') === 2) bad.push(I.rRedir); else if (s('redir') === 1) warn.push(I.rRedir);
+      if ((rd !== null && rd < 10) || (tf !== null && tf < 10)) warn.push(I.rWeak);
+      if (tf !== null && cf !== null && tf > 0 && cf / tf > 3) warn.push(I.rRatio);
+      if (s('idx') === 1) warn.push(I.rIdx);
+      const level = bad.length ? 'bad' : warn.length > 1 || s('topic') === 1 ? 'warn' : 'ok';
+      const verdict = level === 'bad' ? I.vSkip : level === 'warn' ? I.vRedirect : I.vRebuild;
+      const reasons = bad.length || warn.length ? [...bad, ...warn] : [I.rGood];
+      const price = rd && level !== 'bad' ? `<p class="exp-price">${I.price} <b>$${Math.round(rd)}–$${Math.round(rd * 2)}</b>.<br><small>${I.priceNote}</small></p>` : '';
+      out.className = `wfu-verdict wfu-${level}`;
+      out.innerHTML = `<strong>${verdict}</strong><ul>${reasons.map((r) => `<li>${r}</li>`).join('')}</ul>${price}`;
+      out.hidden = false;
+    };
+    c.querySelectorAll('input,select').forEach((x) => x.addEventListener('input', () => { touched = true; run(); }));
+  }
+  const f = place('exp-filteri');
+  if (f) {
+    const I = JSON.parse(f.dataset.i18n ?? '{}');
+    const out = f.querySelector<HTMLElement>('[data-e="out"]')!;
+    const copy = f.querySelector<HTMLButtonElement>('[data-e="copy"]')!;
+    const draw = () => {
+      const use = Number(f.querySelector<HTMLSelectElement>('[data-e="use"]')!.value);
+      const kw = f.querySelector<HTMLInputElement>('[data-e="kw"]')!.value.split(',').map((x) => x.trim()).filter(Boolean);
+      const lang = f.querySelector<HTMLSelectElement>('[data-e="lang"]')!.value;
+      const min = use === 0 ? 10 : 15;
+      const lines = [
+        'ExpiredDomains.net',
+        `  Lists: ${use === 2 ? 'Deleted, Pending Delete' : 'GoDaddy Expired + Closeout (keeps the original creation date), Pending Delete'}`,
+        `  Domain contains: ${kw.length ? kw.join(' OR ') : '(your niche words)'}`,
+        '  TLD: .com .net .org + your country TLD',
+        `  Backlinks / referring domains: min ${min}`,
+        '  Archive.org: has history, oldest snapshot 3+ years',
+        '',
+        'SpamZilla',
+        `  Majestic TF: min ${min}   Ahrefs DR: min ${use === 0 ? 10 : 15}   Referring domains: min ${min}`,
+        '  SZ score: low (sort ascending, then check by hand)',
+        `  Majestic topics: ${kw.length ? 'match ' + kw.slice(0, 3).join(', ') : 'your niche'}`,
+        `  Anchor language: ${lang}; exclude Chinese and Japanese`,
+        '  Redirects / drops: few or none',
+        '',
+        'Then: Wayback history, anchors, where links point, site: search.',
+      ];
+      out.textContent = lines.join('\n');
+      copy.textContent = I.copy;
+    };
+    f.querySelectorAll('input,select').forEach((x) => x.addEventListener('input', draw));
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(out.textContent ?? ''); copy.textContent = I.copied; } catch {} });
+    draw();
+  }
+</script>
+
+<style is:global>
+  .exp select { width: 100%; max-width: 100%; min-width: 0; font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg, #fff); color: inherit; }
+  .exp .exp-out { white-space: pre-wrap; background: #102b43; color: #e8eef5; border-radius: 10px; padding: 14px 16px; font: 0.85rem/1.5 ui-monospace, Menlo, monospace; margin: 8px 0; overflow-x: auto; }
+  .exp .exp-price { margin: 10px 0 0; font-size: 0.95rem; }
+  .exp .exp-price small { opacity: 0.8; }
+</style>

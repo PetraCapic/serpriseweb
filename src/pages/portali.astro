@@ -165,6 +165,8 @@ const countryNames: Record<string, string> = { ba: 'BiH', rs: 'Srbija', si: 'Slo
 
 <script>
   import { trackLead } from '../lib/track';
+  import { getUtm, rememberUtm } from '../lib/utm';
+  rememberUtm();
   import { supabase } from '../lib/supabase';
 
   const KEY = 'serprise-portali';
@@ -337,7 +339,7 @@ const countryNames: Record<string, string> = { ba: 'BiH', rs: 'Srbija', si: 'Slo
       message,
       consent: data.get('consent') === 'on',
       source_page: '/portali/',
-      utm: null,
+      utm: getUtm(),
     });
     if (error) {
       console.error(error);

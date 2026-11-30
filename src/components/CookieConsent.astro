@@ -6,24 +6,29 @@ const { lang = 'hr' } = Astro.props;
 const t =
   lang === 'en'
     ? {
-        text: 'We use cookies to measure visits (Google Analytics) and ad performance (Meta). Nothing is tracked until you accept.',
+        title: 'Can we measure your visit?',
+        text: 'Cookies show us which pages and ads actually help visitors, so we can improve the site and our offer. We never sell your data, and you can change your choice anytime in the footer.',
         more: 'Privacy policy',
-        accept: 'Accept all',
+        accept: 'Accept',
         reject: 'Necessary only',
       }
     : {
-        text: 'Koristimo kolačiće za mjerenje posjeta (Google Analytics) i uspješnosti oglasa (Meta). Ništa ne pratimo dok ne prihvatite.',
+        title: 'Smijemo li izmjeriti vašu posjetu?',
+        text: 'Kolačići nam pokazuju koje stranice i oglasi posjetiteljima stvarno pomažu, pa web i ponudu možemo prilagoditi vama. Podatke ne prodajemo, a izbor možete promijeniti bilo kad u podnožju stranice.',
         more: 'Pravila privatnosti',
-        accept: 'Prihvati sve',
+        accept: 'Prihvaćam',
         reject: 'Samo nužni',
       };
 ---
 
 <div class="cc" id="cc" role="dialog" aria-live="polite" aria-label={lang === 'en' ? 'Cookie consent' : 'Privola za kolačiće'} hidden>
-  <p class="cc__text">{t.text} <a href="/pravila-privatnosti/#kolacici">{t.more}</a></p>
+  <div class="cc__body">
+    <p class="cc__title">{t.title}</p>
+    <p class="cc__text">{t.text} <a href="/pravila-privatnosti/#kolacici">{t.more}</a></p>
+  </div>
   <div class="cc__btns">
-    <button type="button" class="btn btn--ghost cc__btn" data-cc="denied">{t.reject}</button>
     <button type="button" class="btn btn--primary cc__btn" data-cc="granted">{t.accept}</button>
+    <button type="button" class="btn btn--ghost cc__btn" data-cc="denied">{t.reject}</button>
   </div>
 </div>
 
@@ -84,7 +89,8 @@ const t =
     box-shadow: 0 12px 40px rgba(16, 43, 67, 0.18);
   }
   .cc[hidden] { display: none; }
-  .cc__text { margin: 0; font-size: 0.9rem; color: var(--text); }
+  .cc__title { margin: 0 0 4px; font-weight: 700; font-size: 1rem; color: var(--text); }
+  .cc__text { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
   .cc__text a { white-space: nowrap; }
   .cc__btns { display: flex; gap: 8px; flex-shrink: 0; }
   .cc__btn { padding: 10px 16px; font-size: 0.9rem; }

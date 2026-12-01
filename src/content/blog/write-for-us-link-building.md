@@ -2,6 +2,7 @@
 title: "Zašto Write for Us više ne radi: provjerili smo 172 stranice"
 description: "Provjerili smo 172 stranice koje Google daje za „write for us“: promet, ključne riječi, DR, padove prometa i linkove. Samo 41 prolazi. Kako odabrati stranicu za link."
 date: 2026-11-27
+updated: 2026-12-01
 translation: write-for-us-guest-posts
 image: /blog/write-for-us-link-building/naslovna.png
 imageAlt: "Zašto Write for Us više ne radi: 41 od 172 stranice ima promet iz svoje teme"
@@ -79,6 +80,8 @@ Za svaku domenu uzeli smo:
 - **povijest prometa** od siječnja 2024. (za 49 stranica s DR-om 50+ i 1.000 do 100.000 posjeta),
 - **sažetak backlinkova** (DataForSEO Backlinks: domene koje linkaju, izlazni linkovi, spam score).
 
+Za primjere iz članka 1. prosinca 2026. dodali smo i provjeru u **Ahrefsu**: organski promet, povijest prometa od 2024., broj domena koje linkaju na stranicu (referring domains) i broj domena na koje stranica linka (linked domains).
+
 Procjene prometa nisu podaci iz Google Analyticsa stranice, nego model alata. Za usporedbu stranica međusobno su dovoljno dobre; za točan broj posjeta treba pitati vlasnika.
 
 Svih 172 stranice, s URL-ovima koje smo gledali i brojkama za svaku, možete pregledati i filtrirati [niže u članku](#svih-172-stranice).
@@ -105,6 +108,10 @@ Tri obrasca koja smo vidjeli:
 
 Od 82 stranice s DR-om 50+ i barem 100 posjeta, 52 dobivaju manje od 20 % prometa iz svoje niše.
 
+**Pogledajte promet kategorije u koju ide vaš članak, ne cijele domene.** softwaresuggest.com prema Ahrefsu ima oko 119.000 posjeta mjesečno (DataForSEO procjenjuje 112.000, dakle alati se slažu). Ali dio weba /blog/, gdje završavaju gostujući članci, ima oko 1.100 posjeta. To je **0,9 % prometa domene**. Link u blogu ne dobiva snagu stranica koje rangiraju za „fastpeoplesearch“, nego snagu bloga s 498 ključnih riječi.
+
+U Ahrefsu to provjerite tako da u Site Explorer upišete adresu kategorije (npr. `softwaresuggest.com/blog/`) i odaberete način **Prefix**.
+
 ## 3. Promet mora doći s ključnih riječi vaše teme
 
 Link prenosi autoritet kad ga Google vidi na stranici koja je relevantna za temu na koju linka i koja za tu temu rangira. Stranica s prometom od kalkulatora za pretvaranje jedinica ne govori Googleu ništa o tome je li vaš klijent dobar izvor za računovodstveni softver.
@@ -123,16 +130,46 @@ DR se mijenja sporo, a promet se može srušiti u nekoliko mjeseci nakon Googleo
 
 Od 49 stranica s DR-om 50+ i 1.000 do 100.000 posjeta, kojima smo gledali povijest od siječnja 2024., 36 je palo više od 50 % u odnosu na svoj vrhunac, a 16 više od 80 %. Primjeri: nichepursuits.com (DR 74) sa 163.674 na 13.286, exercise.com (DR 75) sa 113.020 na 7.996, mindmajix.com (DR 62) s 40.784 na 1.587.
 
+Ahrefs, s drukčijim modelom, pokazuje isti smjer i još veće padove:
+
+| Stranica | Vrhunac (Ahrefs) | Studeni 2026. (Ahrefs) | Pad |
+|---|---|---|---|
+| nichepursuits.com | 268.310 (siječanj 2024.) | 653 | −99,8 % |
+| exercise.com | 113.834 (travanj 2024.) | 7.843 | −93 % |
+| mindmajix.com | 219.561 (veljača 2024.) | 9.531 | −96 % |
+
+Apsolutne brojke se između alata razlikuju, ali oba alata pokazuju pad veći od 90 %. Kad se dva neovisna izvora slažu u smjeru, signal je pouzdan.
+
 Dio pada je opći trend, jer AI odgovori u Googleu smanjuju klikove gotovo svima. Ali pad od 90 % bez oporavka nije trend, nego signal da Google stranici više ne vjeruje kao prije. Pravilo koje koristimo: preskačemo stranice s padom većim od 50 % u zadnjih 12 mjeseci ako se promet nije barem djelomično vratio.
 
 ## 5. Omjer izlaznih i ulaznih linkova
 
-Link farma prodaje linkove, pa ih ima puno više prema van nego prema sebi. Dva primjera iz uzorka:
+Link farma prodaje linkove, pa linka na puno više domena nego što ih linka na nju. Brojke iz Ahrefsa (1. prosinca 2026.):
 
-- **vocalmagazine.co.uk** (DR 36) na svojoj stranici objavljuje cjenik: guest post 50 $, „link insertion“ 40 $, „grey niche“ guest post 100 $. Prema DataForSEO-u na nju linka 10 domena, a s 547 njezinih stranica izlazi 1.842 vanjskih linkova.
-- **forums.hostsearch.com** (DR 68) ima spam score 44 i više od 840.000 vanjskih linkova.
+| Stranica | Domene koje linkaju na nju | Domene na koje ona linka (dofollow) | Izlazni linkovi (dofollow) |
+|---|---|---|---|
+| vocalmagazine.co.uk | 143 | 740 | 1.197 |
+| letsdiskuss.com | 2.250 | 1.273 | 80.777 |
+| forums.hostsearch.com | 5.544 | 0 | 0 od 8.048 |
 
-Kako provjeriti: u Ahrefsu usporedite **Linked domains** (na koliko domena stranica linka) i **Referring domains** (koliko domena linka na nju). Ako stranica linka na mnogo više domena nego što ih linka na nju, i to na teme koje nemaju veze jedna s drugom (kasino, kriptovalute, krediti i vrtlarstvo na istoj stranici), to je obrazac prodaje linkova. Otvorite i nekoliko zadnjih članaka: ako svaki ima 2 do 3 komercijalna linka na različite tvrtke, članak je napisan zbog linkova, ne zbog čitatelja.
+- **vocalmagazine.co.uk** (DR 36) na svojoj stranici objavljuje cjenik: guest post 50 $, „link insertion“ 40 $, „grey niche“ guest post 100 $. Linka na **5 puta više domena** nego što ih linka na nju. To je obrazac prodaje linkova.
+- **letsdiskuss.com** ima više domena koje linkaju na nju nego obrnuto, ali s njezinih stranica izlazi **gotovo 81.000 dofollow linkova** na 1.273 domene. Na stranicama pitanja i odgovora svaki odgovor može nositi link, pa je link među tisućama drugih.
+- **forums.hostsearch.com** (DR 68, spam score 44 u DataForSEO-u) prema Ahrefsu sve vanjske linkove ima s oznakom nofollow. Link koji biste tamo platili vjerojatno ne bi prenio ništa.
+
+Kako provjeriti: u Ahrefsu usporedite **Linked domains** (na koliko domena stranica linka) i **Referring domains** (koliko domena linka na nju). Ako stranica linka na više domena nego što ih linka na nju, i to na teme koje nemaju veze jedna s drugom (kasino, kriptovalute, krediti i vrtlarstvo na istoj stranici), to je obrazac prodaje linkova. Otvorite i nekoliko zadnjih članaka: ako svaki ima 2 do 3 komercijalna linka na različite tvrtke, članak je napisan zbog linkova, ne zbog čitatelja.
+
+### Kad se alati ne slažu
+
+U prvoj verziji članka omjer smo računali iz DataForSEO-a, koji je za vocalmagazine.co.uk pokazivao samo 10 domena koje linkaju. Ahrefs ih vidi 143. Razlike postoje i u prometu:
+
+| Stranica | DataForSEO | Ahrefs |
+|---|---|---|
+| technology.org | 28.938 | 182.390 |
+| gigwise.com | 61.522 | 31.266 |
+| softwaresuggest.com | 112.353 | 119.190 |
+| letsdiskuss.com | 12.041 | 27.246 |
+
+Svaki alat ima svoj indeks linkova i svoj model prometa. Zato odluku ne donosite na jednoj brojki iz jednog alata: gledajte omjere i smjer (pad, udio niše, linked/referring), i kad je stranica na granici, provjerite je u drugom alatu.
 
 ## 6. „Write for us“ je danas prodajna stranica
 

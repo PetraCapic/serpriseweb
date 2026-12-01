@@ -2,6 +2,7 @@
 title: "Why Write for Us No Longer Works: We Checked 172 Sites"
 description: "We checked 172 sites Google shows for “write for us”: traffic, keywords, DR, traffic drops and links. Only 41 pass. How to choose a site for a link."
 date: 2026-11-27
+updated: 2026-12-01
 lang: en
 path: /en/blog/write-for-us-guest-posts/
 translation: write-for-us-link-building
@@ -81,6 +82,8 @@ For each domain we pulled:
 - **traffic history** since January 2024 (for 49 sites with DR 50+ and 1,000 to 100,000 visits),
 - **a backlinks summary** (DataForSEO Backlinks: referring domains, outgoing links, spam score).
 
+On 1 December 2026 we added an **Ahrefs** check for the examples in the article: organic traffic, traffic history since 2024, the number of domains linking to the site (referring domains) and the number of domains it links to (linked domains).
+
 Traffic estimates are not the site's Google Analytics data but the tool's model. They are good enough to compare sites with each other; for an exact visit count, ask the owner.
 
 You can browse and filter all 172 sites, with the URLs we looked at and the numbers for each, [further down](#all-172-sites).
@@ -107,6 +110,10 @@ Three patterns we saw:
 
 Of 82 sites with DR 50+ and at least 100 visits, 52 get less than 20% of their traffic from their niche.
 
+**Look at the traffic of the section your article goes into, not the whole domain.** According to Ahrefs, softwaresuggest.com gets about 119,000 visits a month (DataForSEO estimates 112,000, so the tools agree). But the /blog/ section, where guest posts end up, gets about 1,100 visits. That is **0.9% of the domain's traffic**. A link in the blog does not get the strength of the pages ranking for "fastpeoplesearch", but the strength of a blog with 498 keywords.
+
+To check it in Ahrefs, enter the section URL in Site Explorer (for example `softwaresuggest.com/blog/`) and choose the **Prefix** mode.
+
 ## 3. Traffic has to come from your topic's keywords
 
 A link passes authority when Google sees it on a page that is relevant to the topic it links to and that ranks for that topic. A site whose traffic comes from a unit converter tells Google nothing about whether your client is a good source on accounting software.
@@ -125,16 +132,46 @@ DR changes slowly, while traffic can collapse within months of a Google update. 
 
 Of the 49 sites with DR 50+ and 1,000 to 100,000 visits whose history we pulled since January 2024, 36 fell more than 50% from their peak and 16 more than 80%. Examples: nichepursuits.com (DR 74) from 163,674 to 13,286, exercise.com (DR 75) from 113,020 to 7,996, mindmajix.com (DR 62) from 40,784 to 1,587.
 
+Ahrefs, with a different model, shows the same direction and even bigger drops:
+
+| Site | Peak (Ahrefs) | November 2026 (Ahrefs) | Drop |
+|---|---|---|---|
+| nichepursuits.com | 268,310 (January 2024) | 653 | −99.8% |
+| exercise.com | 113,834 (April 2024) | 7,843 | −93% |
+| mindmajix.com | 219,561 (February 2024) | 9,531 | −96% |
+
+The absolute numbers differ between tools, but both show a drop of more than 90%. When two independent sources agree on the direction, the signal is reliable.
+
 Part of the decline is a general trend, because AI answers in Google reduce clicks for almost everyone. But a 90% drop without recovery is not a trend; it is a sign that Google no longer trusts the site the way it did. Our rule: we skip sites with a drop of more than 50% in the last 12 months unless traffic has at least partly come back.
 
 ## 5. Outgoing versus incoming links
 
-A link farm sells links, so it has far more going out than coming in. Two examples from the sample:
+A link farm sells links, so it links to far more domains than link to it. Numbers from Ahrefs (1 December 2026):
 
-- **vocalmagazine.co.uk** (DR 36) publishes a price list on its site: guest post $50, “link insertion” $40, “grey niche” guest post $100. According to DataForSEO, 10 domains link to it, while its 547 pages carry 1,842 outgoing external links.
-- **forums.hostsearch.com** (DR 68) has a spam score of 44 and more than 840,000 external links.
+| Site | Domains linking to it | Domains it links to (dofollow) | Outgoing links (dofollow) |
+|---|---|---|---|
+| vocalmagazine.co.uk | 143 | 740 | 1,197 |
+| letsdiskuss.com | 2,250 | 1,273 | 80,777 |
+| forums.hostsearch.com | 5,544 | 0 | 0 of 8,048 |
+
+- **vocalmagazine.co.uk** (DR 36) publishes a price list on its site: guest post $50, “link insertion” $40, “grey niche” guest post $100. It links to **5 times more domains** than link to it. That is the link-selling pattern.
+- **letsdiskuss.com** has more domains linking to it than the other way round, but **almost 81,000 dofollow links** go out from its pages to 1,273 domains. On Q&A sites every answer can carry a link, so yours sits among thousands of others.
+- **forums.hostsearch.com** (DR 68, spam score 44 in DataForSEO) has every external link marked nofollow, according to Ahrefs. A link you paid for there would probably pass nothing.
 
 How to check: in Ahrefs, compare **Linked domains** (how many domains the site links to) with **Referring domains** (how many domains link to it). If a site links to many more domains than link to it, on topics unrelated to each other (casino, crypto, loans and gardening on the same site), that is the pattern of selling links. Open a few recent articles too: if each has 2 to 3 commercial links to different companies, the article was written for the links, not the reader.
+
+### When the tools disagree
+
+In the first version of this article we calculated the ratio from DataForSEO, which showed only 10 domains linking to vocalmagazine.co.uk. Ahrefs sees 143. Traffic differs too:
+
+| Site | DataForSEO | Ahrefs |
+|---|---|---|
+| technology.org | 28,938 | 182,390 |
+| gigwise.com | 61,522 | 31,266 |
+| softwaresuggest.com | 112,353 | 119,190 |
+| letsdiskuss.com | 12,041 | 27,246 |
+
+Every tool has its own link index and its own traffic model. So do not decide on one number from one tool: look at ratios and direction (drop, niche share, linked/referring), and when a site is borderline, check it in a second tool.
 
 ## 6. “Write for us” is a sales page now
 

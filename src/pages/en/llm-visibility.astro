@@ -7,18 +7,36 @@ import Cta from '../../components/Cta.astro';
 import { site } from '../../lib/site';
 import { enClients } from '../../lib/en';
 
+const updated = '2026-12-08';
+
 const faq = [
   {
+    q: 'What is LLM visibility?',
+    a: 'LLM visibility is how often, how prominently and how accurately AI assistants such as ChatGPT, Gemini, Perplexity, Microsoft Copilot and Google AI Overviews and AI Mode mention or cite a brand when people ask about its category. LLM optimization (also called GEO or AI SEO) is the work that increases it.',
+  },
+  {
     q: 'What is the difference between SEO and LLM visibility?',
-    a: 'Classic SEO targets positions in Google results. LLM visibility (also called GEO, generative engine optimization, or AI SEO) targets being mentioned and recommended inside AI answers. The foundations overlap: good content, a technically sound site and mentions on credible sources. Measurement and optimization are different.',
+    a: 'Classic SEO targets positions in Google results. LLM visibility targets being mentioned, cited and recommended inside AI answers. The foundations overlap: a crawlable site, pages that answer real questions and mentions on credible sources. What is different is how you measure it (mentions, citations and share of voice instead of rankings) and how much weight third-party sources carry.',
+  },
+  {
+    q: 'What is an LLM visibility score?',
+    a: 'A single number tools use to summarise visibility, usually the share of tracked prompts in which the brand is mentioned, sometimes weighted by position in the answer or sentiment. Every tool calculates it differently, so scores from two tools are not comparable. We report the components separately: mention rate, citation rate, share of voice against named competitors, and whether the description of the brand is correct.',
+  },
+  {
+    q: 'How do you measure LLM visibility?',
+    a: 'With two kinds of data. First-party reports from the platforms themselves: the Generative AI performance report in Google Search Console, AI Performance in Bing Webmaster Tools and Business Hub in ChatGPT. And a fixed set of prompts that we run repeatedly in each AI tool, because answers change from run to run and a single screenshot proves nothing.',
   },
   {
     q: 'Can you guarantee ChatGPT will recommend my brand?',
-    a: 'No, and nobody can honestly promise that, because AI answers depend on the model, the prompt and the moment. What we can do is systematically increase how often and how accurately a brand is mentioned, and measure it transparently every month.',
+    a: 'No, and nobody can honestly promise that, because AI answers depend on the model, the prompt, the user and the moment. What we can do is systematically increase how often and how accurately a brand is mentioned, show which sources caused the change and report it transparently every month.',
   },
   {
     q: 'Which AI tools do you track?',
-    a: 'By default ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity and Microsoft Copilot. We test prompts in English, German and other languages depending on the markets that matter to you.',
+    a: 'By default ChatGPT, Google AI Overviews and AI Mode, Gemini, Perplexity and Microsoft Copilot, and Claude on request. We test prompts in English, German and other languages depending on the markets that matter to you.',
+  },
+  {
+    q: 'Is GEO just SEO with a new name?',
+    a: 'Mostly it rests on the same foundations, and an agency that tells you otherwise is overselling. Two parts are genuinely new: measuring AI answers, which wobble between runs and need repeated sampling, and finding out which exact pages the AI cites in your niche, so mentions are earned where they actually change answers instead of wherever links are cheapest.',
   },
   {
     q: 'Can agencies resell LLM visibility?',
@@ -26,22 +44,24 @@ const faq = [
   },
   {
     q: 'How long until we see results?',
-    a: 'The initial audit and strategy take 2 to 3 weeks. After that we work monthly, without a long-term contract. First shifts in AI answers usually show within 1 to 2 months.',
+    a: 'The initial audit and strategy take 2 to 3 weeks. After that we work monthly, without a long-term contract. Fixes to crawlability and on-site answers can show within weeks, because answers that search the web pick them up quickly. Mentions on third-party sites usually take 1 to 3 months to show in answers, and changes to what a model "knows" without searching take longest.',
   },
 ];
 ---
 
 <Base
   lang="en"
-  title="LLM visibility: get recommended by ChatGPT, Gemini & AI Overviews"
-  description="LLM visibility (GEO, AI SEO) for brands and agencies: get mentioned and recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews. Audits, mention building and AI share-of-voice tracking, also white label."
+  title="LLM visibility: how it's measured and how we grow it | Serprise"
+  description="LLM visibility services for brands and agencies: we measure how ChatGPT, Gemini, Perplexity, Copilot and Google AI Overviews mention you, then earn citations on the sources they trust. Also white label."
   schema={[
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: 'LLM visibility',
-      alternateName: ['LLM optimization', 'AI SEO', 'Generative Engine Optimization', 'GEO'],
+      alternateName: ['LLM optimization', 'AI SEO', 'Generative Engine Optimization', 'GEO', 'AI visibility'],
       serviceType: 'Generative Engine Optimization',
+      description:
+        'Measurement and improvement of how AI assistants such as ChatGPT, Gemini, Perplexity, Microsoft Copilot and Google AI Overviews mention and cite a brand.',
       provider: { '@id': `${site.url}/#organization` },
       areaServed: ['GB', 'US', 'DE', 'EU'],
       inLanguage: 'en',
@@ -56,7 +76,7 @@ const faq = [
   <PageHero
     eyebrow="LLM visibility · GEO · AI SEO"
     title="Get recommended by <span class='grad-text'>ChatGPT, Gemini and Google AI</span>"
-    lead="Buyers increasingly don't search, they ask. If an AI assistant doesn't mention a brand when someone asks about its category, it recommends a competitor. We change that for brands and for agencies' clients."
+    lead="Buyers increasingly don't search, they ask. If an AI assistant doesn't mention a brand when someone asks about its category, it recommends a competitor. We measure what AI tools say about a brand, find the sources they rely on, and earn mentions there, for brands and for agencies' clients."
     ctaLabel="Get a free AI visibility check"
     ctaHref="/en/contact/"
   />
@@ -68,13 +88,18 @@ const faq = [
       <div>
         <h2>What is LLM visibility?</h2>
         <p>
-          LLM visibility measures how often and how accurately large language models such as ChatGPT, Gemini and Perplexity, and Google's AI
-          Overviews, mention a brand. LLM optimization is the work that increases it.
+          <strong>LLM visibility</strong> is how often, how prominently and how accurately large language models mention or cite a brand when
+          people ask about its category. That covers ChatGPT, Gemini, Perplexity, Microsoft Copilot and Claude, and Google's AI Overviews and AI
+          Mode. LLM optimization is the work that increases it, also called <strong>GEO</strong> (generative engine optimization) or
+          <strong>AI SEO</strong>.
         </p>
         <p>
-          It is also called <strong>GEO</strong> (generative engine optimization) or <strong>AI SEO</strong>. Because LLMs lean heavily on what
-          trusted third-party sites say, link building and digital PR are at the core of how we do it.
+          An AI answer comes from two places: what the model learned in training, and pages it retrieves from a search index at the moment of
+          the question. For the second, the assistant breaks the question into several narrower searches (query fan-out), reads the results and
+          cites some of them. A brand is visible when it shows up in those searches and on the pages the AI trusts, and when it is described the
+          same way everywhere.
         </p>
+        <p class="muted small">Last updated: {new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
       </div>
       <div class="card">
         <h3>Examples of prompts we track</h3>
@@ -84,46 +109,212 @@ const faq = [
           <li>"Welche Krankenversicherung ist die beste für Selbstständige?"</li>
           <li>"Recommend a yacht charter company in Croatia"</li>
         </ul>
-        <p class="muted">For every brand we define 30 to 100 prompts its real customers ask, in every relevant language.</p>
+        <p class="muted">For every brand we define 30 to 100 prompts its real customers ask, in every relevant language, and run each one several times, because answers change between runs.</p>
       </div>
     </div>
   </section>
 
   <section class="section section--alt">
     <div class="container">
-      <span class="eyebrow">What we do</span>
-      <h2>How we grow AI visibility</h2>
-      <div class="grid grid--3" style="margin-top:32px">
+      <span class="eyebrow">Measurement</span>
+      <h2>How LLM visibility is measured in 2026</h2>
+      <p class="muted lead-narrow">
+        Until this year, AI visibility could only be estimated by asking AI tools questions and counting mentions. Now the platforms publish
+        some of their own data. None of it is complete, so we combine all four sources.
+      </p>
+      <div class="grid two" style="margin-top:32px">
         <div class="card">
-          <div class="icon">01</div>
+          <h3>Google Search Console: Generative AI report</h3>
+          <p class="muted">
+            Impressions, clicks and CTR of your pages in AI Overviews and AI Mode, by page, country and device. Clicks were added in December
+            2026. It shows where Google's AI uses your pages, not what it says about your brand.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Bing Webmaster Tools: AI Performance</h3>
+          <p class="muted">
+            Citations of your pages in Microsoft Copilot and Bing's AI answers, plus the <em>grounding queries</em> the AI searched for before it
+            cited you. Since June 2026 also your citation share per grounding query (without competitor names) and period comparison. No click
+            data.
+          </p>
+        </div>
+        <div class="card">
+          <h3>ChatGPT: Business Hub</h3>
+          <p class="muted">
+            Launched in beta on 10 November 2026 for verified businesses: how often ChatGPT referenced your website (the brand name alone does
+            not count), clicks on links to it and your top discovery topics. It does not show the prompts behind a mention or any competitor
+            data. See our
+            <a href="/en/blog/chatgpt-business-hub-guide/">Business Hub guide</a>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Prompt tracking</h3>
+          <p class="muted">
+            The only source that shows what AI actually says about you next to competitors, in Perplexity, Gemini and Claude too. We run the same
+            prompts repeatedly and report the share of runs that mention you, not a single lucky screenshot.
+          </p>
+        </div>
+      </div>
+
+      <p class="muted small" style="margin-top:16px">
+        Sources: <a href="https://support.google.com/webmasters/answer/16984139" rel="noopener" target="_blank">Google Search Console Help</a>,
+        <a href="https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare" rel="noopener" target="_blank">Bing Webmaster Blog</a>,
+        <a href="https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" rel="noopener" target="_blank">OpenAI Help Center</a>.
+      </p>
+
+      <h3 style="margin-top:48px">The metrics we report</h3>
+      <div class="table-wrap">
+        <table class="mtable">
+          <thead>
+            <tr><th>Metric</th><th>What it tells you</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Mention rate</strong></td><td>Share of prompt runs in which the brand is named</td><td>Prompt tracking</td></tr>
+            <tr><td><strong>Citation rate</strong></td><td>How often your own pages are linked as a source</td><td>Prompt tracking, Bing, ChatGPT Business Hub</td></tr>
+            <tr><td><strong>AI share of voice</strong></td><td>Your mentions against named competitors for the same prompts</td><td>Prompt tracking</td></tr>
+            <tr><td><strong>Answer accuracy</strong></td><td>Whether the AI describes your services, prices and locations correctly</td><td>Prompt tracking, manual review</td></tr>
+            <tr><td><strong>Cited third-party pages</strong></td><td>Which publishers, comparisons and reviews the AI relies on in your niche</td><td>Prompt tracking, Bing grounding queries</td></tr>
+            <tr><td><strong>AI clicks and visits</strong></td><td>Whether visibility turns into traffic and leads</td><td>Search Console, Business Hub, <a href="/en/blog/ga4-ai-channel/">GA4 with an AI channel</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">What drives it</span>
+      <h2>What actually decides whether AI mentions a brand</h2>
+      <div class="grid two" style="margin-top:32px">
+        <div class="card">
+          <h3>1. The AI can read your pages</h3>
+          <p class="muted">
+            Most AI crawlers do not execute JavaScript, so a site that renders its content in the browser can look empty to them. Robots.txt
+            must also let the right bots in: blocking the search bots (OAI-SearchBot, PerplexityBot) removes you from live answers.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. You show up in the fan-out searches</h3>
+          <p class="muted">
+            Assistants rewrite one question into several narrower searches and read beyond the top three results. A brand that ranks for many of
+            those long-tail searches, "x vs y", "best x for y", "x pricing", gets into the answer more often than one that ranks first for a single
+            broad term. In November 2026 <a href="https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/" rel="noopener" target="_blank">Google said</a> its new Gemini 4 Hydrogen model "supercharges" fan-out in Search.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Others mention you</h3>
+          <p class="muted">
+            AI assistants repeat what independent sources say. In <a href="https://ahrefs.com/blog/ai-brand-visibility-correlations/" rel="noopener" target="_blank">Ahrefs' study of 75,000 brands</a>, branded web mentions correlated strongly with
+            visibility in ChatGPT (0.664), AI Mode (0.709) and AI Overviews (0.656), while backlinks showed only a very weak relationship. That is why
+            <a href="/en/link-building/">digital PR and link building</a> sit at the core of our work.
+          </p>
+        </div>
+        <div class="card">
+          <h3>4. Your pages give citable answers</h3>
+          <p class="muted">
+            In the original <a href="https://arxiv.org/abs/2311.09735" rel="noopener" target="_blank">GEO study</a> (Aggarwal et al., KDD 2024), adding quotations, statistics and cited sources raised a page's visibility in
+            generative answers by about 28% to 41%, while keyword stuffing lowered it. Clear facts, comparisons, prices and FAQs get quoted;
+            vague marketing copy does not.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">How we work</span>
+      <h2>Our LLM visibility process</h2>
+      <div class="steps steps5" style="margin-top:32px">
+        <div class="card">
           <h3>AI visibility audit</h3>
-          <p class="muted">We test key prompts across all major AI tools and record who gets mentioned, in which order, and which sources the AI relies on.</p>
+          <p class="muted">Weeks 1 to 3. We run your prompts across all major AI tools, record who gets mentioned and in which order, connect your Search Console, Bing and Business Hub data, and list every page the AI cites in your niche.</p>
         </div>
         <div class="card">
-          <div class="icon">02</div>
+          <h3>Technical and entity fixes</h3>
+          <p class="muted">Crawler access, server-side rendered content, structured data and one consistent description of the brand across its site, Google and Bing profiles, LinkedIn, directories and media.</p>
+        </div>
+        <div class="card">
+          <h3>Pages AI can quote</h3>
+          <p class="muted">We rewrite or add pages that answer the fan-out searches directly: comparisons, alternatives, pricing, use cases and FAQs, with facts a model can lift without guessing.</p>
+        </div>
+        <div class="card">
           <h3>Mentions on cited sources</h3>
-          <p class="muted">AI trusts what others say. Through <a href="/en/link-building/">link building and digital PR</a> we earn mentions on the publishers, comparisons and reviews LLMs cite.</p>
+          <p class="muted">We earn mentions on the publishers, comparisons and reviews the AI already cites for your prompts, not on random sites. You see the target list before we start.</p>
         </div>
         <div class="card">
-          <div class="icon">03</div>
-          <h3>Brand as an entity</h3>
-          <p class="muted">We align how the brand is described across its site, Google profile, LinkedIn, directories and media, so AI knows exactly who it is and what it does.</p>
-        </div>
-        <div class="card">
-          <div class="icon">04</div>
-          <h3>Content AI quotes</h3>
-          <p class="muted">We restructure pages to give clear, verifiable answers: comparisons, pricing, FAQs, guides and data that models like to cite.</p>
-        </div>
-        <div class="card">
-          <div class="icon">05</div>
-          <h3>Technical readiness</h3>
-          <p class="muted">Structured data (schema), access for AI crawlers, llms.txt, speed and a clean site structure.</p>
-        </div>
-        <div class="card">
-          <div class="icon">06</div>
           <h3>Monthly tracking</h3>
-          <p class="muted">AI share of voice, new mentions and competitor comparison, month after month. Available as an unbranded report for agencies.</p>
+          <p class="muted">Mention rate, share of voice and citations against competitors every month, with notes on what changed and why. Available as an unbranded report for agencies.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Before you hire anyone</span>
+      <h2>Six questions to ask an LLM visibility agency, including us</h2>
+      <p class="muted lead-narrow">
+        Many agencies now sell "AI visibility". These questions separate the work that moves AI answers from relabelled reporting.
+      </p>
+      <div class="grid two" style="margin-top:32px">
+        <div class="card">
+          <h3>Do you promise specific results?</h3>
+          <p class="muted">Anyone who guarantees a ChatGPT recommendation is guessing. Ask what they will change and how they will measure it instead.</p>
+        </div>
+        <div class="card">
+          <h3>How many times do you run each prompt?</h3>
+          <p class="muted">AI answers vary between runs. One run per prompt, or a set of screenshots, is an anecdote, not a measurement.</p>
+        </div>
+        <div class="card">
+          <h3>Which pages does AI cite in my niche today?</h3>
+          <p class="muted">A serious agency shows you this list in the audit. It is the target list for mentions, and it differs between ChatGPT, Google and Perplexity.</p>
+        </div>
+        <div class="card">
+          <h3>Can AI crawlers read my site?</h3>
+          <p class="muted">The first check should be whether your key pages are in the raw HTML. If they are not, no amount of content or PR fixes it.</p>
+        </div>
+        <div class="card">
+          <h3>How are the mentions earned?</h3>
+          <p class="muted">A fixed list of "AI citation partners" usually means paid placements on the same pages everyone buys. Those lose weight quickly, the same way guest post farms did in Google.</p>
+        </div>
+        <div class="card">
+          <h3>Do you use the platforms' own data?</h3>
+          <p class="muted">Search Console, Bing Webmaster Tools and ChatGPT Business Hub are free. An agency that ignores them is reporting only what its own tool can see.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Read more</span>
+      <h2>Guides from our LLM visibility work</h2>
+      <div class="grid grid--3" style="margin-top:32px">
+        <a class="card card--link" href="/en/blog/ai-visibility-check/">
+          <h3>Does ChatGPT mention your company?</h3>
+          <p class="muted">A 20-question check you can run yourself in an afternoon.</p>
+        </a>
+        <a class="card card--link" href="/en/blog/chatgpt-searches/">
+          <h3>See what ChatGPT searches for</h3>
+          <p class="muted">The method for finding fan-out searches and writing a page that gets cited.</p>
+        </a>
+        <a class="card card--link" href="/en/blog/digital-pr-ai-visibility/">
+          <h3>Digital PR for AI visibility</h3>
+          <p class="muted">How a PR article ends up in ChatGPT's answer.</p>
+        </a>
+        <a class="card card--link" href="/en/blog/chatgpt-business-hub-guide/">
+          <h3>ChatGPT Business Hub guide</h3>
+          <p class="muted">How to claim your business profile and read the mention data.</p>
+        </a>
+        <a class="card card--link" href="/en/blog/ga4-ai-channel/">
+          <h3>Track AI visits in GA4</h3>
+          <p class="muted">The default AI channel misses visits. A regex that fixes it.</p>
+        </a>
+        <a class="card card--link" href="/en/blog/ai-visibility-case-study-obituaries/">
+          <h3>Case study</h3>
+          <p class="muted">How a niche site got into ChatGPT's answers.</p>
+        </a>
       </div>
     </div>
   </section>
@@ -131,7 +322,7 @@ const faq = [
   <Faq items={faq} title="Frequently asked questions" />
   <Cta
     title="Let's see what AI says about your brand today"
-    text="Send us a website and its 3 main services. We'll test the prompts for free and show where the brand is mentioned, and where competitors are."
+    text="Send us a website and its 3 main services. We'll test the prompts for free and show where the brand is mentioned, which sources the AI cites, and where competitors appear instead."
     button="Get a free AI visibility check"
     href="/en/contact/"
   />
@@ -139,5 +330,19 @@ const faq = [
 
 <style>
   .intro { align-items: start; gap: 40px; }
-  .icon { font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+  .small { font-size: 0.85rem; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps5 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .lead-narrow { max-width: 760px; }
+  .table-wrap { overflow-x: auto; margin-top: 16px; }
+  .mtable { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .mtable th { text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 12px 14px; background: var(--bg-2); border-bottom: 1px solid var(--border); }
+  .mtable td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .mtable tr:last-child td { border-bottom: 0; }
+  @media (max-width: 640px) {
+    .mtable thead { display: none; }
+    .mtable tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .mtable td { display: block; border: 0; padding: 4px 14px; }
+  }
 </style>

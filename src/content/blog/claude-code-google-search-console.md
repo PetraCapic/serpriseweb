@@ -2,14 +2,14 @@
 title: "Kako spojiti Claude Code s Google Search Consoleom, korak po korak"
 description: "Servisni račun, jedna varijabla okruženja i Claude sam čita klikove, upite i stranice iz Search Consolea. Koraci, provjera i primjeri pitanja."
 date: 2026-11-01
-updated: 2026-11-28
+updated: 2026-12-10
 translation: claude-code-google-search-console-en
 image: /blog/claude-code-google-search-console/naslovna.png
 imageAlt: "Vodič: kako spojiti Claude Code s Google Search Consoleom"
 sources:
   - name: "Google Search Central: Search Analytics query (rowLimit, startRow)"
     url: "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
-  - name: "Google Search Central: Getting your performance data (50.000 redova dnevno)"
+  - name: "Google Search Central: Getting your performance data (50.000 redova po danu podataka)"
     url: "https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data"
   - name: "Search Console Help: izvoz podataka iz izvještaja (1.000 redova)"
     url: "https://support.google.com/webmasters/answer/12919797?hl=en"
@@ -17,6 +17,20 @@ sources:
     url: "https://cloud.google.com/resource-manager/docs/secure-by-default-organizations"
   - name: "Google Cloud: rješavanje grešaka pravila organizacije za servisne račune"
     url: "https://docs.cloud.google.com/iam/docs/troubleshoot-org-policies"
+  - name: "Google Search Central: Search Console API usage limits"
+    url: "https://developers.google.com/webmaster-tools/limits"
+  - name: "Google Search Central blog: performance data deep dive (50.000 redova, startRow)"
+    url: "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive"
+  - name: "Search Console Help: bulk data export to BigQuery"
+    url: "https://support.google.com/webmasters/answer/12917675"
+  - name: "Search Console Help: users and permissions"
+    url: "https://support.google.com/webmasters/answer/2451999"
+  - name: "Google Identity: OAuth 2.0 (refresh token expiration)"
+    url: "https://developers.google.com/identity/protocols/oauth2"
+  - name: "Google Workspace Admin Help: Google Cloud session control"
+    url: "https://support.google.com/a/answer/9368756"
+  - name: "Google Cloud SDK: gcloud auth application-default login"
+    url: "https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login"
 howto:
   name: "Kako spojiti Claude Code s Google Search Consoleom"
   totalTime: "PT20M"
@@ -134,6 +148,32 @@ Kod nas je odgovor izgledao ovako:
 
 ![Korak 7: tablica najčešćih grešaka pri spajanju i kako ih riješiti](/blog/claude-code-google-search-console/korak-4-greske.png)
 
+## Alternativa: OAuth umjesto servisnog računa
+
+Servisni račun je najjednostavniji kad imate jedan ili dva weba. Ako radite za više klijenata ili vam organizacija zabranjuje ključeve servisnih računa, isti API možete koristiti preko OAutha. Tada Claude čita podatke kao Google račun koji već ima pristup svojstvima.
+
+1. Napravite poseban Google račun samo za alate. Klijenti ga jednom dodaju kao korisnika u svoja svojstva, a vi više ne dodajete e-mail servisnog računa u svako svojstvo.
+2. U Google Cloudu otvorite **Google Auth Platform** (stari naziv: OAuth consent screen), pa **Clients**, **Create client** i tip **Desktop app**. Preuzmite JSON klijenta.
+3. Zamolite Claudea da napiše skriptu za prvu prijavu. Prijavite se tim računom u pregledniku i odobrite opseg `webmasters.readonly`. Ako Claude treba slati sitemapove, odobrite opseg `webmasters`, a račun mora imati ovlast Full ili Owner.
+4. JSON klijenta i refresh token spremite kao varijable okruženja, isto kao ključ u koraku 6.
+
+| | Servisni račun | OAuth |
+|---|---|---|
+| Pristup svojstvima | E-mail servisnog računa dodajete u svako svojstvo | Račun koji klijenti već dodaju |
+| Što čuvate | JSON ključ koji ne istječe | JSON klijenta i refresh token |
+| Organizacija zabranjuje ključeve | Ne može | Može |
+| Najbolje za | Jedan ili nekoliko vlastitih webova | Agenciju s puno klijenata |
+
+Na što paziti kod OAutha (prema Googleovoj dokumentaciji):
+
+- **Testing znači 7 dana.** Ako je aplikacija tipa External i ima status Testing, refresh token istječe za 7 dana. Za trajni pristup prebacite je u **In production**. Ako koristite Google Workspace, odaberite tip **Internal**, gdje ovog isteka nema.
+- **Token se može poništiti.** Prestaje raditi ako se ne koristi šest mjeseci. Po klijentu i Google računu vrijedi najviše 100 tokena, i novi bez upozorenja poništava najstariji.
+- **Ponovna prijava u Workspaceu.** Pravilo Google Cloud session control odnosi se na aplikacije koje traže Google Cloud opsege. Opseg samo za Search Console ga ne aktivira.
+- **gcloud ne pomaže.** Naredba `gcloud auth application-default login` s Googleovim zadanim klijentom ne daje opseg Search Consolea. Treba vam vlastiti klijent (`--client-id-file`).
+- **Gotovi MCP serveri.** Serveri za Search Console otvorenog koda, npr. [mcp-server-gsc](https://github.com/ahonn/mcp-server-gsc) i [mcp-gsc](https://github.com/AminForou/mcp-gsc), podržavaju oba načina. Googleov službeni MCP server za Search Console nismo našli.
+
+Jedan čitatelj nam je na LinkedInu napisao da ovako radi za više klijenata, s jednim računom samo za analitičke alate, i da mu tokeni nakon dva i pol mjeseca rade bez ponovne prijave. To je iskustvo jedne osobe, ali se slaže s dokumentacijom.
+
 ## Što pitati kad je spojeno
 
 Evo kako izgleda stvarni odgovor kad Claude ima pristup. Pitanje je bilo jedna rečenica, a Claude je sam napisao upit prema API-ju za četiri razdoblja.
@@ -151,7 +191,14 @@ U našem slučaju odgovor je bio jasan: gradske stranice su na poziciji 4 do 8 z
 
 - "Nacrtaj graf klikova po tjednu od srpnja i spremi ga kao PNG za blog."
 
-Granice koje vrijedi znati: izvoz iz sučelja Search Consolea daje najviše 1.000 redova, API vraća do 25.000 redova po upitu i najviše 50.000 redova dnevno po svojstvu i vrsti pretrage, a podaci sežu 16 mjeseci unatrag. Za velike webove Claude mora tražiti podatke u više stranica (startRow), što obično sam napravi ako mu kažete da web ima puno URL-ova. Zadnja dva do tri dana podataka su nepotpuna.
+Granice koje vrijedi znati:
+
+- **Izvoz iz sučelja** Search Consolea daje najviše 1.000 redova.
+- **Jedan upit prema API-ju** vraća do 25.000 redova. Za više redova Claude traži sljedeću stranicu (startRow).
+- **50.000 redova nije dnevna kvota čitanja.** To je granica podataka: za svaki dan u podacima i svaku vrstu pretrage (web, slike, vijesti) API daje najviše 50.000 redova, poredanih po klikovima. Google zato savjetuje da se podaci traže dan po dan. Čitatelj koji nam je ovo ispravio tako je za 16 mjeseci po danu, stranici, upitu, državi i uređaju u jednom prolazu dobio gotovo milijun redova.
+- **Kvota poziva je odvojena:** 1.200 upita u minuti po webu i po korisniku. Upiti za dugo razdoblje s puno dimenzija brže troše kvotu opterećenja; kad je potrošena, pričekajte 15 minuta.
+- **Podaci sežu 16 mjeseci unatrag** i obično stižu s 2 do 3 dana kašnjenja. S `dataState: all` dobijete i svježe dane, koji se još mijenjaju.
+- **Za velike webove** postoji Bulk data export u BigQuery. Nema granicu redova i sadrži sve osim anonimiziranih upita. Podaci kreću od dana postavljanja, bez starijih podataka, a Cloud projekt mora imati uključenu naplatu. Prvih 10 GiB pohrane i 1 TiB upita mjesečno je besplatno.
 
 ## Sljedeći korak
 

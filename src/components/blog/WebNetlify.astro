@@ -34,7 +34,7 @@
   </div>
   <div class="nf-bars" data-e="bars" aria-hidden="true"></div>
   <div class="nf-verdict" data-e="verdict" aria-live="polite"></div>
-  <p class="nf-note">Gruba procjena, gornja granica: preglednik dio datoteka sprema u predmemoriju, pa je stvarni promet obično manji. Točnu potrošnju vidite u Netlifyju pod Usage. Kad se 300 kredita potroši, Netlify pauzira web: posjetitelji vide poruku „Site not available”.</p>
+  <p class="nf-note">Gruba procjena, gornja granica: preglednik dio datoteka sprema u predmemoriju, pa je stvarni promet obično manji. Točnu potrošnju vidite u Netlifyju pod Usage. Kad se 300 kredita potroši, Netlify pauzira sve projekte na računu: posjetitelji vide stranicu „Site not available”.</p>
 </section>
 
 <section class="nf-card" data-mount="nf-dns">
@@ -158,7 +158,8 @@
         .join('');
       const issues: string[] = [];
       if (!site.endsWith('.netlify.app')) issues.push('Netlify adresa obično završava na .netlify.app. Kopirajte je iz Netlifyja (Project configuration, General).');
-      if (dom.endsWith('.hr')) issues.push('Za .hr domenu provjerite možete li je registrirati kod Cloudflarea. Ako ne, registrirajte je kod ovlaštenog .hr registrara, a DNS svejedno možete voditi na Cloudflareu.');
+      const tld = dom.split('.').pop() ?? '';
+      if (tld.length === 2 && !['ca','cc','co','fm','me','mx','nz','tv','uk','us'].includes(tld)) issues.push(`Cloudflare ne prodaje .${tld} domene. Kupite je kod ovlaštenog registrara, dodajte u Cloudflare i kod registrara upišite Cloudflareove nameservere; zapisi ispod ostaju isti.`);
       warn.hidden = !issues.length;
       warn.className = 'nf-verdict nf-warn';
       warn.innerHTML = issues.join('<br>');

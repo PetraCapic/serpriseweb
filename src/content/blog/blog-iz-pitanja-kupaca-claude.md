@@ -2,6 +2,7 @@
 title: "Kako pisati blog koji donosi promet: pitanja s Reddita, foruma i komentara, bolne točke i prompt za Claude"
 description: "Skupite pitanja kupaca s Reddita, foruma i društvenih mreža, izdvojite bolne točke, provjerite činjenice i dajte Claudeu prompt za članak s tablicama, alatima i slikama."
 date: 2026-12-10
+translation: blog-from-customer-questions-claude-en
 image: /blog/blog-iz-pitanja-kupaca-claude/naslovna.png
 imageAlt: "Vodič: blog iz pitanja kupaca, od komentara do članka s Claudeom"
 about:
@@ -66,7 +67,7 @@ U ovom vodiču je cijeli postupak koji koristimo: gdje skupiti pitanja, kako iz 
 
 Ključna riječ kaže što ljudi upisuju u Google. Pitanje na forumu kaže zašto to upisuju, što su već probali i gdje su zapeli. Iz toga dobijete podnaslove, primjere i odgovore koje članci na prvoj stranici obično preskaču.
 
-Isto savjetuju ljudi koji vode sadržaj u velikim timovima. Jake Ward u [popisu strategija](https://www.linkedin.com/posts/jakezward_10-seo-strategies-id-bet-my-life-on-today-activity-7510306570161811457-IurX) na prvo mjesto stavlja "najbolju stranicu na internetu za svaku bolnu točku koju vaš proizvod rješava", a na peto sadržaj "na jeziku kojim kupci govore u prodajnim razgovorima i podršci". Ryan Law iz Ahrefsa [piše](https://www.linkedin.com/posts/thinkingslow_if-i-was-starting-my-first-day-as-a-new-head-activity-7469755485517271040-s-vH) da bi kao novi voditelj sadržaja prvo iz razgovora s kupcima izvukao fraze koje se ponavljaju i koristio ih kao početne teme. To su mišljenja praktičara, ne istraživanja, ali se slažu s onim što Google traži: sadržaj napravljen prvenstveno za ljude.
+Isto savjetuju ljudi koji vode sadržaj u velikim timovima. Jake Ward u [popisu strategija](https://www.linkedin.com/posts/jakezward_10-seo-strategies-id-bet-my-life-on-today-activity-7510306570161811457-IurX) na prvo mjesto stavlja "najbolju stranicu na internetu za svaku bolnu točku s jasnom namjerom kupnje koju vaš proizvod rješava", a na peto sadržaj "na jeziku kojim kupci govore u prodajnim razgovorima i podršci". Ryan Law iz Ahrefsa [piše](https://www.linkedin.com/posts/thinkingslow_if-i-was-starting-my-first-day-as-a-new-head-activity-7469755485517271040-s-vH) da bi kao novi voditelj sadržaja već prvog dana iz razgovora s kupcima (Gong, Intercom, Slack) izvukao fraze koje se ponavljaju i koristio ih kao početne teme. To su mišljenja praktičara, ne istraživanja, ali se slažu s onim što Google traži: sadržaj napravljen prvenstveno za ljude.
 
 Ključne riječi i dalje trebate, ali za drugi posao: da provjerite traži li to dovoljno ljudi i kako formulirati naslov.
 
@@ -162,7 +163,7 @@ ChatGPT, Perplexity i Googleovi AI odgovori čitaju iste stranice kao i ljudi, a
 
 - **Prva rečenica odjeljka odgovara na podnaslov.** Bez uvoda prije odgovora.
 - **Sažetak na vrhu i česta pitanja na dnu**, s FAQ schemom.
-- **Brojke s izvorima.** U istraživanju koje je dalo ime GEO-u, dodavanje citata, statistike i izvora povećalo je vidljivost teksta u generativnim odgovorima za oko 28 do 41 % ([Aggarwal i sur., KDD 2024.](https://arxiv.org/abs/2311.09735)).
+- **Brojke s izvorima.** U istraživanju koje je dalo ime GEO-u, dodavanje citata, statistike i izvora povećalo je vidljivost teksta u generativnim odgovorima za oko 30 do 40 %, a gomilanje ključnih riječi ju je smanjilo ([Aggarwal i sur., KDD 2024.](https://arxiv.org/abs/2311.09735); mjereno na testnom skupu autora).
 - **Tekst u HTML-u**, ne generiran JavaScriptom.
 
 Više o tome u vodiču [LLM vidljivost](/blog/llm-vidljivost/) i u metodi [kako vidjeti što ChatGPT pretražuje](/blog/chatgpt-pretrage/).

@@ -2,6 +2,7 @@
 title: "Web stranica s Claude Codeom za jedno popodne: Netlify besplatno i domena s Cloudflarea, korak po korak"
 description: "Claude Code napiše web, Netlify ga besplatno objavi, Cloudflare proda domenu po cijeni registra. Svaki klik, DNS zapisi, dopuštenja, kalkulator troška i greške."
 date: 2026-12-10
+translation: claude-code-netlify-cloudflare-en
 image: /blog/claude-code-netlify-cloudflare/naslovna.png
 imageAlt: "Vodič: web stranica s Claude Codeom, Netlifyjem i domenom s Cloudflarea"
 about:
@@ -12,13 +13,13 @@ about:
     sameAs: "https://en.wikipedia.org/wiki/Cloudflare"
 faq:
   - q: "Je li Netlify stvarno besplatan za malu web stranicu?"
-    a: "Besplatni plan ima 300 kredita mjesečno i nikad se ne naplaćuje. Objava na produkciju troši 15 kredita, promet 20 kredita po GB, a 10.000 zahtjeva 2 kredita. Za malu statičnu stranicu s nekoliko tisuća posjeta to je obično dovoljno. Kad se krediti potroše, Netlify pauzira web i posjetitelji vide poruku „Site not available”."
+    a: "Besplatni plan ima 300 kredita mjesečno i nikad se ne naplaćuje. Objava na produkciju troši 15 kredita, promet 20 kredita po GB, a 10.000 zahtjeva 2 kredita. Za malu statičnu stranicu s nekoliko tisuća posjeta to je obično dovoljno. Kad se krediti potroše, Netlify pauzira sve projekte na računu i posjetitelji vide stranicu „Site not available”."
   - q: "Treba li mi plaćeni Claude da bih koristio Claude Code?"
     a: "Da. Claude Code nije uključen u besplatni plan. Najjeftiniji plan s Claude Codeom je Pro: 20 $ mjesečno ili 17 $ mjesečno uz godišnje plaćanje."
   - q: "Mogu li na Cloudflareu kupiti .hr domenu?"
-    a: "Cloudflare podržava više od 400 nastavaka domena, ali za mnoge nacionalne domene treba posebna akreditacija. Upišite željenu .hr domenu u pretragu u Cloudflareu. Ako je nema, registrirajte je kod ovlaštenog .hr registrara, a DNS možete svejedno voditi na Cloudflareu."
+    a: "Ne. Cloudflare prodaje više od 400 nastavaka domena, ali .hr nije među njima; od nacionalnih nudi samo nekoliko, poput .uk, .us, .ca i .co. Kupite .hr domenu kod ovlaštenog .hr registrara, a DNS svejedno možete voditi na Cloudflareu (besplatni plan)."
   - q: "Zašto DNS zapisi moraju biti DNS only, a ne Proxied?"
-    a: "Kad je zapis Proxied (narančasti oblak), promet prvo ide kroz Cloudflare i Netlify ne može izdati SSL certifikat za vašu domenu. Netlifyjeva podrška zato traži DNS only (sivi oblak) za domenu i www."
+    a: "Kad je zapis Proxied (narančasti oblak), promet prvo ide kroz Cloudflare. Netlify preporučuje da se proxy isključi, jer uz njega dolazi do problema sa SSL certifikatom i predmemorijom. Zato oba zapisa, za domenu i za www, ostavite na DNS only (sivi oblak)."
   - q: "Koliko traje dok domena proradi?"
     a: "Netlify navodi da promjena DNS-a može trajati i do jednog dana. Na Cloudflareu je obično gotovo u nekoliko minuta, a nakon toga Netlify sam izda certifikat za HTTPS."
   - q: "Smijem li Claudeu dopustiti sve bez pitanja?"
@@ -48,6 +49,20 @@ sources:
     url: "https://code.claude.com/docs/en/permission-modes"
   - name: "Claude: Pricing"
     url: "https://claude.com/pricing"
+  - name: "Cloudflare Docs: Pages limits"
+    url: "https://developers.cloudflare.com/pages/platform/limits/"
+  - name: "GitHub Docs: GitHub Pages limits"
+    url: "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  - name: "Vercel Docs: Hobby plan"
+    url: "https://vercel.com/docs/plans/hobby"
+  - name: "Render Docs: Deploy for free"
+    url: "https://render.com/docs/free"
+  - name: "Google Search Central: crawl budget"
+    url: "https://developers.google.com/crawling/docs/crawl-budget"
+  - name: "Netlify Docs: Manage multiple domains (www kao glavna domena)"
+    url: "https://docs.netlify.com/manage/domains/manage-domains/manage-multiple-domains/"
+  - name: "Cloudflare: TLD policies"
+    url: "https://www.cloudflare.com/tld-policies/"
 howto:
   name: "Kako napraviti web s Claude Codeom, objaviti ga na Netlifyju i spojiti domenu s Cloudflarea"
   anchor: "korak-1-pokrenite-claude-code"
@@ -71,7 +86,7 @@ U ovom vodiču je svaki klik: od prvog prompta do weba na vlastitoj domeni s HTT
 
 ## Ukratko
 
-- **Trošak:** Claude Pro 20 $ mjesečno (17 $ uz godišnje plaćanje), Netlify 0 € na besplatnom planu, domena po cijeni registra. Za .com to je cijena koju naplaćuje Verisign, bez dodatka.
+- **Trošak:** Claude Pro 20 $ mjesečno (17 $ uz godišnje plaćanje), Netlify 0 € na besplatnom planu, domena po cijeni registra. Za .com to je Verisignova cijena plus naknada ICANN-u, bez Cloudflareove marže.
 - **Što dobijete:** statičan web na `vasadomena.com` s HTTPS-om, obrascem za upit, sitemapom i automatskom objavom svake izmjene.
 - **Za koga nije:** webshop s plaćanjem, rezervacijski sustav ili web s korisničkim računima. To se može, ali ne za jedno popodne.
 
@@ -84,7 +99,7 @@ U ovom vodiču je svaki klik: od prvog prompta do weba na vlastitoj domeni s HTT
 
 ## Koliko to košta: kalkulator
 
-Netlify od 2025. naplaćuje kreditima. Besplatni plan ima **300 kredita mjesečno**, s tvrdom granicom: nikad vam ništa ne naplati, ali kad se krediti potroše, web se pauzira. Upišite svoje brojke:
+Netlify računi otvoreni od 4. rujna 2025. naplaćuju se kreditima (stariji računi ostaju na starim planovima). Besplatni plan ima **300 kredita mjesečno**, s tvrdom granicom: nikad vam ništa ne naplati, ali kad se krediti potroše, pauziraju se svi projekti na računu. Upišite svoje brojke:
 
 <div data-embed="nf-trosak"></div>
 
@@ -208,7 +223,7 @@ Cloudflare prodaje domene po cijeni koju plaća registru, a obnova je po istoj c
 - **Skriveni osobni podaci** u WHOIS-u, gdje to registar dopušta.
 - **Cloudflare DNS.** Domene kupljene na Cloudflareu moraju koristiti Cloudflareove nameservere, pa se DNS zapisi za Netlify dodaju u Cloudflareu.
 
-Za .hr domenu provjerite pretragu: za mnoge nacionalne domene Cloudflare treba posebnu akreditaciju. Ako .hr nije ponuđena, kupite je kod ovlaštenog .hr registrara, a DNS možete prebaciti na Cloudflare.
+**Cloudflare ne prodaje .hr domene.** Od nacionalnih nastavaka nudi samo nekoliko (npr. .uk, .us, .ca, .co). Za .hr kupite domenu kod ovlaštenog .hr registrara, dodajte je u Cloudflare (besplatni plan) i kod registrara upišite Cloudflareove nameservere. Ostatak vodiča je isti.
 
 ## Korak 7: spojite domenu s Netlifyjem
 
@@ -229,24 +244,37 @@ Ovo je jedini korak u kojem ljudi zapnu. Prvo Netlify, pa Cloudflare.
 Zašto baš tako:
 
 - **CNAME na `@` prema `apex-loadbalancer.netlify.com`.** Netlify za glavnu domenu preporučuje ALIAS, ANAME ili "spljošteni" CNAME. Cloudflare CNAME na glavnoj domeni sam spljošti, pa je ovo upravo to. Ako vam to iz bilo kojeg razloga ne radi, rezerva je A zapis prema `75.2.60.5`.
-- **DNS only, ne Proxied.** Narančasti oblak znači da promet ide kroz Cloudflare i Netlify tada ne može izdati SSL certifikat. Kliknite oblak dok ne postane siv.
+- **DNS only, ne Proxied.** Narančasti oblak znači da promet ide kroz Cloudflare. Netlify preporučuje da se to isključi, jer s proxyjem dolazi do problema sa SSL certifikatom i predmemorijom. Kliknite oblak dok ne postane siv.
 
 ## Korak 8: HTTPS i provjera
 
-Kad DNS proradi, Netlify sam izda besplatni SSL certifikat. Netlify navodi da promjena DNS-a može trajati do jednog dana, a s Cloudflareom je obično gotovo za nekoliko minuta.
+Kad DNS proradi, Netlify sam izda besplatni SSL certifikat (Let's Encrypt). Netlify navodi da promjena DNS-a može trajati do jednog dana; s Cloudflareom je DNS obično gotov za nekoliko minuta. Ako je zapis prije bio Proxied, certifikat nakon prebacivanja na DNS only zna kasniti i nekoliko dana.
 
-Provjerite tri adrese u pregledniku: `https://vasadomena.com`, `https://www.vasadomena.com` i `http://vasadomena.com`. Sve tri moraju završiti na istoj adresi s lokotom. U Netlifyju odaberite koja je glavna (s www ili bez) pod **Domain management**.
+Provjerite tri adrese u pregledniku: `https://vasadomena.com`, `https://www.vasadomena.com` i `http://vasadomena.com`. Sve tri moraju završiti na istoj adresi s lokotom. Za glavnu domenu (primary domain) u Netlifyju pod **Domain management** odaberite inačicu s **www**. Netlify to snažno preporučuje kad DNS nije kod njih, a adresa bez www tada samo preusmjerava na nju.
 
 ## Najčešće greške
 
 | Što vidite | Uzrok i rješenje |
 |---|---|
-| Certifikat stoji na "Waiting on DNS propagation" | Zapis je Proxied. Prebacite ga na DNS only i pričekajte. |
-| Greška 526 ili 525 u pregledniku | Isto: Cloudflare proxy ispred Netlifyja. DNS only. |
+| HTTPS ne radi ili certifikat ne stiže | Zapis je Proxied. Prebacite ga na DNS only i pričekajte; nakon toga zna trebati i nekoliko dana. |
 | www radi, glavna domena ne | Nedostaje zapis za `@`. Dodajte CNAME prema `apex-loadbalancer.netlify.com`. |
-| "Site not available" | Potrošeno je 300 kredita. Provjerite Usage u Netlifyju i smanjite broj objava. |
+| "Site not available" na svim webovima | Potrošeno je 300 kredita i Netlify je pauzirao cijeli račun. Provjerite Usage i smanjite broj objava. |
 | Netlify ne vidi domenu kao potvrđenu | Name zapisa je krivo upisan, npr. `www.vasadomena.com.vasadomena.com`. U Cloudflareu je dovoljno `www`. |
 | Claude ne vidi Netlify alate | U Claude.ai nije uključen code execution s mrežom, ili konektor nije spojen u ovom računu. |
+
+## Besplatne i jeftinije alternative Netlifyju
+
+Netlify nije jedini besplatni hosting za statičan web. Postupak s Claude Codeom i Cloudflare domenom je isti, mijenja se samo gdje se web objavljuje:
+
+| Hosting | Besplatno | Na što paziti |
+|---|---|---|
+| Netlify Free | 300 kredita mjesečno, obrasci, pregledi izmjena | Kad se krediti potroše, pauzira se cijeli račun |
+| Cloudflare Pages | 500 objava mjesečno, do 100 vlastitih domena po projektu | Domena i hosting na istom mjestu; nema ugrađenih obrazaca kao Netlify |
+| GitHub Pages | Web do 1 GB, meka granica 100 GB prometa mjesečno | GitHub navodi da nije za webshop, online posao ni SaaS |
+| Vercel Hobby | 100 GB prometa, 100 objava dnevno | Samo za nekomercijalnu, osobnu upotrebu |
+| Render, statična stranica | Statične stranice su besplatne | Besplatni **web servis** (ne statična stranica) se uspava |
+
+**Render i uspavani server.** Besplatni web servis na Renderu se ugasi nakon 15 minuta bez posjeta, a buđenje traje oko minutu. Render sam piše da besplatne servise ne treba koristiti za produkciju. Za SEO je to loše: Google navodi da sporije odgovore i greške servera dočeka manjim brojem posjeta crawlera, a istek veze tretira kao grešku servera. Za web tvrtke zato na Renderu koristite statičnu stranicu (Static Site), koja se ne uspava.
 
 ## Sljedeći koraci: kako dovesti prve posjete
 

@@ -12,7 +12,7 @@ imageAlt: "AI visibility case study: an obituary site, 67 visits from ChatGPT in
 
 In the 19 days before the change, osmrtnica.com.hr got 6 visits from ChatGPT. In the 12 days after, it got 67. In the same week, clicks from Google rose from 5,479 to 10,569.
 
-**Updated 10 December 2026:** Google's AI Overviews and AI Mode now bring the site up to 604 clicks a day, and in the week of 3 to 9 December it had 4.8 times as many Google clicks as the same week last year. Details are in [December 2026](#december-2026-up-to-600-clicks-a-day-from-googles-ai-answers).
+**Updated 10 December 2026:** Google's AI Overviews and AI Mode now bring the site up to 604 clicks a day, and in the week of 3 to 9 December it had 4.8 times as many Google clicks as the same week last year. In the same 12-question test, ChatGPT now cites it in 9 answers, up from 3 in November. Details are in [December 2026](#december-2026-up-to-600-clicks-a-day-from-googles-ai-answers).
 
 We did not write new content and we did not change the design. The main change was what crawlers receive when they open a page. Over the same period the site was also getting links from Croatian news sites (link building and PR articles), so we do not attribute the growth to a single change. Below is the exact list of changes, the figures from Search Console, GA4, Ahrefs and DataForSEO, and what we still do not know.
 
@@ -110,11 +110,29 @@ City obituary pages (/umrli/zagreb, /umrli/zadar, /umrli/rijeka) get the most cl
 
 What we should add: impressions in AI answers rose from an average of 2,868 a day (1 to 18 October) to 12,893 (3 to 9 December). So part of the growth is Google showing AI answers for these queries more often, not only citing the site more often. Link building and PR articles also ran over the same period. What does hold: AI clicks are growing faster than other Google clicks, and their share has almost tripled since September.
 
+### The same 12-question test, 10 December
+
+We asked ChatGPT, Google's AI Overview and AI Mode the same questions as on 1 November.
+
+![Results of the same 12 questions in ChatGPT, Google AI Overview and AI Mode, 10 December 2026](/blog/ai-visibility-case-study-obituaries/ai-test-december.png)
+
+| | 1 November | 10 December |
+| --- | --- | --- |
+| ChatGPT, cited with a link | 3 of 12 (mentioned in 5) | 9 of 12 |
+| Google AI Overview, cited | 3 of 10 | 6 of 12 |
+| Google AI Mode, cited | not measured | 7 of 12 |
+| Ahrefs: citations in Google AI Overviews | 61, on 41 pages | 635, on 269 pages |
+| Ahrefs: citations across all AI platforms | 146, on 69 pages | 890, on 307 pages |
+
+The site is now cited for 11 of the 12 questions in at least one of the three AI tools. The only question without a citation is the list of Zagreb cemeteries with opening hours, where everyone uses the city cemeteries' own site. For Zadar, Šibenik and Split, where ChatGPT did not cite it in November, it is now a linked source.
+
+The method is not identical. In November we queried the OpenAI API (gpt-5-mini with web search, location Zagreb); now we used answers from chatgpt.com via DataForSEO, with the location set to Croatia. AI answers vary from one query to the next, so this is one sample, not an average. Ahrefs' figures are its own estimate on its own query set.
+
 ## What we still do not know
 
 - We have no measurement of ChatGPT citations before the change. Before 19 October we only have GA4 visits, and they suggest there were almost no citations.
 - Ahrefs still estimates a drop in organic traffic (27,047 in the last week of October). Ahrefs calculates traffic from positions and search volumes and lags behind reality, while Search Console shows actual clicks.
-- We have not yet repeated the 12-question ChatGPT test with the same method. When we do, the results go here.
+- We repeated the 12-question test on 10 December, but with a different tool (answers from chatgpt.com instead of the OpenAI API). Next time we will use the same method and several answers per question.
 - We have not yet refreshed the GA4 figures for ChatGPT visits after October.
 
 ## How to check whether your site has the same problem

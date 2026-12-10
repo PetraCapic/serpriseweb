@@ -17,6 +17,8 @@ import BlackFriday from './BlackFriday.astro';
 import EmailNovinara from './EmailNovinara.astro';
 import WriteForUs from './WriteForUs.astro';
 import ExpiredDomains from './ExpiredDomains.astro';
+import WebNetlify from './WebNetlify.astro';
+import BlogBolovi from './BlogBolovi.astro';
 import { getPosts, formatDate, readingTime, postUrl } from '../../lib/blog';
 import { site, team } from '../../lib/site';
 
@@ -187,6 +189,8 @@ const schema = [
       {post.body?.includes('data-embed="email-generator"') && <EmailNovinara lang={lang} />}
       {post.body?.includes('data-embed="wfu-') && <WriteForUs lang={lang} />}
       {post.body?.includes('data-embed="exp-') && <ExpiredDomains lang={lang} />}
+      {post.body?.includes('data-embed="nf-') && <WebNetlify />}
+      {post.body?.includes('data-embed="bb-') && <BlogBolovi />}
       {/* Vidljiv FAQ iz frontmattera, osim ako ga članak već ima u tekstu */}
       {faq && !post.body?.includes(`## ${t.faq}`) && (
         <section class="article__faq" id={isEn ? 'faq' : 'cesta-pitanja'}>

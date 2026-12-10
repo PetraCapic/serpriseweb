@@ -1,0 +1,207 @@
+---
+// Interaktivni dodaci za vodič o izradi weba s Claude Codeom, Netlifyjem i Cloudflareom (HR).
+// <div data-embed="nf-prompt"></div>: generator prvog prompta za izradu weba.
+// <div data-embed="nf-trosak"></div>: procjena Netlify kredita na besplatnom planu.
+// <div data-embed="nf-dns"></div>: DNS zapisi za Cloudflare prema imenu Netlify projekta.
+// Sve radi u pregledniku; ništa se ne šalje.
+---
+<section class="nf-card" data-mount="nf-prompt">
+  <p class="nf-eyebrow">Alat</p>
+  <h3 class="nf-title">Složite prvi prompt za svoj web</h3>
+  <p class="nf-lead">Ispunite polja i kopirajte prompt u Claude Code. Što je opis konkretniji, to je prva verzija bliže onome što želite.</p>
+  <div class="nf-form">
+    <label class="nf-f">Što radite<input type="text" data-e="biz" maxlength="120" placeholder="npr. iznajmljujemo apartmane u Puli" /></label>
+    <label class="nf-f">Za koga<input type="text" data-e="who" maxlength="120" placeholder="npr. obitelji iz Njemačke i Austrije" /></label>
+    <label class="nf-f">Stranice (odvojene zarezom)<input type="text" data-e="pages" maxlength="200" value="Početna, Usluge, O nama, Kontakt" /></label>
+    <label class="nf-f">Jezik weba<select data-e="lang"><option>hrvatski</option><option>hrvatski i engleski</option><option>engleski</option><option>hrvatski, engleski i njemački</option></select></label>
+    <label class="nf-f">Glavna akcija posjetitelja<select data-e="cta"><option>pošalje upit preko obrasca</option><option>nazove</option><option>pošalje poruku na WhatsApp</option><option>rezervira termin</option></select></label>
+    <label class="nf-f">Stil<input type="text" data-e="style" maxlength="120" placeholder="npr. svijetao, puno fotografija, plava i bijela" /></label>
+  </div>
+  <pre class="nf-out" data-e="out"></pre>
+  <button type="button" class="nf-btn" data-e="copy">Kopiraj prompt</button>
+</section>
+
+<section class="nf-card" data-mount="nf-trosak">
+  <p class="nf-eyebrow">Kalkulator</p>
+  <h3 class="nf-title">Stane li vaš web u besplatni Netlify?</h3>
+  <p class="nf-lead">Besplatni plan ima 300 kredita mjesečno. Procjena koristi Netlifyjeve cijene: 15 kredita po objavi na produkciju, 20 po GB prometa i 2 na 10.000 zahtjeva.</p>
+  <div class="nf-form">
+    <label class="nf-f">Objava na produkciju mjesečno<input type="number" min="0" inputmode="numeric" data-e="deploys" value="8" /></label>
+    <label class="nf-f">Posjeta mjesečno<input type="number" min="0" inputmode="numeric" data-e="visits" value="2000" /></label>
+    <label class="nf-f">Stranica po posjeti<input type="number" min="1" step="0.5" inputmode="decimal" data-e="ppv" value="2" /></label>
+    <label class="nf-f">Težina stranice (MB)<input type="number" min="0.1" step="0.1" inputmode="decimal" data-e="mb" value="1.5" /></label>
+    <label class="nf-f">Zahtjeva po stranici<input type="number" min="1" inputmode="numeric" data-e="req" value="15" /></label>
+  </div>
+  <div class="nf-bars" data-e="bars" aria-hidden="true"></div>
+  <div class="nf-verdict" data-e="verdict" aria-live="polite"></div>
+  <p class="nf-note">Gruba procjena, gornja granica: preglednik dio datoteka sprema u predmemoriju, pa je stvarni promet obično manji. Točnu potrošnju vidite u Netlifyju pod Usage. Kad se 300 kredita potroši, Netlify pauzira web: posjetitelji vide poruku „Site not available”.</p>
+</section>
+
+<section class="nf-card" data-mount="nf-dns">
+  <p class="nf-eyebrow">Alat</p>
+  <h3 class="nf-title">DNS zapisi za Cloudflare</h3>
+  <p class="nf-lead">Upišite domenu i adresu koju vam je dao Netlify. Dobit ćete točno ona dva zapisa koja treba dodati u Cloudflare.</p>
+  <div class="nf-form">
+    <label class="nf-f">Vaša domena<input type="text" data-e="domain" maxlength="100" placeholder="npr. apartmani-pula.com" /></label>
+    <label class="nf-f">Netlify adresa<input type="text" data-e="site" maxlength="100" placeholder="npr. sunny-apartmani.netlify.app" /></label>
+  </div>
+  <div class="nf-scroll">
+    <table class="nf-table">
+      <thead><tr><th>Type</th><th>Name</th><th>Target</th><th>Proxy status</th></tr></thead>
+      <tbody data-e="rows"></tbody>
+    </table>
+  </div>
+  <div class="nf-verdict" data-e="warn" hidden></div>
+</section>
+
+<script>
+  const place = (name: string) => {
+    const el = document.querySelector<HTMLElement>(`[data-mount="${name}"]`);
+    const slot = document.querySelector(`[data-embed="${name}"]`);
+    if (el && slot) slot.replaceWith(el);
+    else if (el) el.remove();
+    return el && slot ? el : null;
+  };
+  const val = (root: HTMLElement, k: string) => root.querySelector<HTMLInputElement>(`[data-e="${k}"]`)!.value.trim();
+  const copyBtn = (btn: HTMLButtonElement, text: () => string, label: string) =>
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text()); btn.textContent = 'Kopirano'; setTimeout(() => (btn.textContent = label), 1600); } catch {}
+    });
+
+  const p = place('nf-prompt');
+  if (p) {
+    const out = p.querySelector<HTMLElement>('[data-e="out"]')!;
+    const draw = () => {
+      const biz = val(p, 'biz') || '[što radite]';
+      const who = val(p, 'who') || '[tko su vaši kupci]';
+      const pages = val(p, 'pages') || 'Početna, Kontakt';
+      const style = val(p, 'style') || 'čist i pregledan';
+      const lang = val(p, 'lang');
+      const cta = val(p, 'cta');
+      out.textContent = [
+        `Napravi web stranicu za posao: ${biz}.`,
+        `Kupci su: ${who}. Glavni cilj weba je da posjetitelj ${cta}.`,
+        `Stranice: ${pages}. Jezik: ${lang}.`,
+        `Stil: ${style}. Neka web dobro izgleda na mobitelu.`,
+        '',
+        'Tehnički zahtjevi:',
+        '- statičan web (HTML i CSS, ili Astro), bez baze i bez prijave',
+        '- sav tekst u HTML-u, ne generiran JavaScriptom, da ga tražilice i AI alati mogu pročitati',
+        '- naslov (title) i meta opis za svaku stranicu, jedan H1 po stranici',
+        '- obrazac za upit preko Netlify Forms, sa zaštitom od spama',
+        '- sitemap.xml, robots.txt i stranica 404',
+        '- slike komprimirane, s alt tekstom',
+        '',
+        'Gdje nemaš podatak (cijene, adresa, telefon), ostavi jasno označeno mjesto [UPIŠI] i ne izmišljaj.',
+        'Kad završiš, pokreni web lokalno i reci mi kako ga otvoriti u pregledniku.',
+      ].join('\n');
+    };
+    p.querySelectorAll('input,select').forEach((x) => x.addEventListener('input', draw));
+    copyBtn(p.querySelector<HTMLButtonElement>('[data-e="copy"]')!, () => out.textContent ?? '', 'Kopiraj prompt');
+    draw();
+  }
+
+  const t = place('nf-trosak');
+  if (t) {
+    const n = (k: string) => Math.max(0, Number(val(t, k).replace(',', '.')) || 0);
+    const bars = t.querySelector<HTMLElement>('[data-e="bars"]')!;
+    const verdict = t.querySelector<HTMLElement>('[data-e="verdict"]')!;
+    const fmt = (x: number) => Math.round(x).toLocaleString('hr-HR');
+    const run = () => {
+      const views = n('visits') * n('ppv');
+      const dep = n('deploys') * 15;
+      const gb = (views * n('mb')) / 1024;
+      const bw = gb * 20;
+      const rq = ((views * n('req')) / 10000) * 2;
+      const total = dep + bw + rq;
+      const parts = [
+        ['Objave', dep, 'nf-c1'],
+        ['Promet', bw, 'nf-c2'],
+        ['Zahtjevi', rq, 'nf-c3'],
+      ] as const;
+      const scale = Math.max(300, total);
+      bars.innerHTML =
+        `<div class="nf-track">${parts.map(([, v, c]) => `<span class="${c}" style="width:${(v / scale) * 100}%"></span>`).join('')}` +
+        `<i class="nf-limit" style="left:${(300 / scale) * 100}%"></i></div>` +
+        `<div class="nf-legend">${parts.map(([l, v, c]) => `<span><b class="${c}"></b>${l}: ${fmt(v)}</span>`).join('')}<span>Granica: 300</span></div>`;
+      const level = total <= 240 ? 'ok' : total <= 300 ? 'warn' : 'bad';
+      const maxDeploys = Math.max(0, Math.floor((300 - bw - rq) / 15));
+      const msg =
+        level === 'ok'
+          ? `Oko <b>${fmt(total)}</b> od 300 kredita (${(Math.round(gb * 10) / 10).toLocaleString('hr-HR')} GB prometa). Besplatni plan je dovoljan.`
+          : level === 'warn'
+            ? `Oko <b>${fmt(total)}</b> od 300 kredita. Stane, ali tijesno. Uz ovaj promet stane najviše ${maxDeploys} objava mjesečno: skupite izmjene i objavljujte ih zajedno.`
+            : `Oko <b>${fmt(total)}</b> kredita, više od 300. Smanjite težinu stranica (slike u WebP, manje skripti) i broj objava ili računajte s plaćenim planom.`;
+      verdict.className = `nf-verdict nf-${level}`;
+      verdict.innerHTML = msg;
+    };
+    t.querySelectorAll('input').forEach((x) => x.addEventListener('input', run));
+    run();
+  }
+
+  const d = place('nf-dns');
+  if (d) {
+    const rows = d.querySelector<HTMLElement>('[data-e="rows"]')!;
+    const warn = d.querySelector<HTMLElement>('[data-e="warn"]')!;
+    const clean = (s: string) => s.toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const run = () => {
+      const dom = clean(val(d, 'domain')) || 'vasadomena.com';
+      let site = clean(val(d, 'site')) || 'ime-projekta.netlify.app';
+      if (!site.includes('.')) site += '.netlify.app';
+      const rec = [
+        ['CNAME', '@', 'apex-loadbalancer.netlify.com', dom],
+        ['CNAME', 'www', site, `www.${dom}`],
+      ];
+      rows.innerHTML = rec
+        .map(([ty, nm, tg, full]) => `<tr><td data-l="Type">${ty}</td><td data-l="Name"><code>${esc(nm)}</code> <small>(${esc(full)})</small></td><td data-l="Target"><code>${esc(tg)}</code></td><td data-l="Proxy"><span class="nf-grey">DNS only</span></td></tr>`)
+        .join('');
+      const issues: string[] = [];
+      if (!site.endsWith('.netlify.app')) issues.push('Netlify adresa obično završava na .netlify.app. Kopirajte je iz Netlifyja (Project configuration, General).');
+      if (dom.endsWith('.hr')) issues.push('Za .hr domenu provjerite možete li je registrirati kod Cloudflarea. Ako ne, registrirajte je kod ovlaštenog .hr registrara, a DNS svejedno možete voditi na Cloudflareu.');
+      warn.hidden = !issues.length;
+      warn.className = 'nf-verdict nf-warn';
+      warn.innerHTML = issues.join('<br>');
+    };
+    d.querySelectorAll('input').forEach((x) => x.addEventListener('input', run));
+    run();
+  }
+</script>
+
+<style is:global>
+  .nf-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 1.6em 0; background: var(--surface); }
+  .nf-eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .nf-title { margin: 0 0 6px; font-size: 1.2rem; }
+  .nf-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .nf-note { font-size: 0.85rem; color: var(--muted); margin: 10px 0 0; }
+  .nf-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .nf-f { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+  .nf-f input, .nf-f select { font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg, #fff); color: var(--text, inherit); min-width: 0; width: 100%; box-sizing: border-box; }
+  .nf-out { white-space: pre-wrap; background: #102b43; color: #e8eef5; border-radius: 10px; padding: 14px 16px; font: 0.85rem/1.5 ui-monospace, Menlo, monospace; margin: 8px 0; overflow-x: auto; }
+  .nf-btn { font: inherit; font-size: 0.9rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg, #fff); color: inherit; cursor: pointer; }
+  .nf-verdict { border-radius: 10px; padding: 12px 14px; font-size: 0.95rem; margin-top: 10px; }
+  .nf-ok { background: #e8f5ec; color: #14532d; }
+  .nf-warn { background: #fff6e0; color: #713f12; }
+  .nf-bad { background: #fdecec; color: #7f1d1d; }
+  .nf-track { position: relative; display: flex; height: 18px; border-radius: 999px; background: var(--bg-2, #eef1f5); overflow: visible; }
+  .nf-track span { display: block; height: 100%; }
+  .nf-track span:first-child { border-radius: 999px 0 0 999px; }
+  .nf-limit { position: absolute; top: -5px; bottom: -5px; width: 2px; background: #b91c1c; }
+  .nf-c1 { background: #1d4ed8; } .nf-c2 { background: #0f766e; } .nf-c3 { background: #a16207; }
+  .nf-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  .nf-legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .nf-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .nf-card table.nf-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0; border: 0; }
+  .nf-card table.nf-table th { text-align: left; padding: 8px 10px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border: 0; border-bottom: 1px solid var(--border); background: none; }
+  .nf-card table.nf-table td { padding: 8px 10px; border: 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .nf-card table.nf-table tr:last-child td { border-bottom: 0; }
+  .nf-card table.nf-table small { color: var(--muted); }
+  .nf-grey { display: inline-block; font-size: 0.78rem; border-radius: 999px; padding: 1px 8px; background: #e5e7eb; color: #374151; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .nf-card table.nf-table thead { display: none; }
+    .nf-card table.nf-table tr { display: block; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+    .nf-card table.nf-table td { display: block; border: 0; padding: 2px 6px; }
+    .nf-card table.nf-table td::before { content: attr(data-l) ': '; color: var(--muted); font-size: 0.75rem; }
+  }
+  @media (prefers-color-scheme: dark) { .nf-ok { background: #14351f; color: #bbf7d0; } .nf-warn { background: #3a2c0a; color: #fde68a; } .nf-bad { background: #3b1414; color: #fecaca; } }
+</style>

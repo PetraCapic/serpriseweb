@@ -1,8 +1,8 @@
 ---
 title: "Case Study: How an Obituary Site Got Into ChatGPT's Answers"
-description: "AI visibility case study: a site with 35,000 monthly clicks was serving ChatGPT an empty page. After one technical change, ChatGPT visits rose from 6 to 67 in 12 days."
+description: "AI visibility case study: an obituary site served crawlers an empty page. After one technical change: up to 604 clicks a day from Google AI answers, 4.8x last year."
 date: 2026-11-01
-updated: 2026-11-06
+updated: 2026-12-10
 lang: en
 path: /en/blog/ai-visibility-case-study-obituaries/
 translation: case-study-ai-vidljivost-osmrtnice
@@ -11,6 +11,8 @@ imageAlt: "AI visibility case study: an obituary site, 67 visits from ChatGPT in
 ---
 
 In the 19 days before the change, osmrtnica.com.hr got 6 visits from ChatGPT. In the 12 days after, it got 67. In the same week, clicks from Google rose from 5,479 to 10,569.
+
+**Updated 10 December 2026:** Google's AI Overviews and AI Mode now bring the site up to 604 clicks a day, and in the week of 3 to 9 December it had 4.8 times as many Google clicks as the same week last year. Details are in [December 2026](#december-2026-up-to-600-clicks-a-day-from-googles-ai-answers).
 
 We did not write new content and we did not change the design. The main change was what crawlers receive when they open a page. Over the same period the site was also getting links from Croatian news sites (link building and PR articles), so we do not attribute the growth to a single change. Below is the exact list of changes, the figures from Search Console, GA4, Ahrefs and DataForSEO, and what we still do not know.
 
@@ -85,11 +87,35 @@ The site was mentioned in 5 of the 12 answers, and in 3 it was a linked source. 
 
 The same day we checked Google's AI Overview for 10 queries via DataForSEO. The site was cited for 3: "osmrtnice šibenik" (obituaries Šibenik), "digitalni memorijal" (digital memorial) and "virtualna svijeća" (virtual candle). Ahrefs records 59 citations of the site in Google AI Overviews, across 40 different pages.
 
+## December 2026: up to 600 clicks a day from Google's AI answers
+
+Since June 2026 Search Console has a Generative AI report: clicks and impressions from AI Overviews and AI Mode, with data from 18 May. We pulled the figures for osmrtnica.com.hr through the API on 10 December.
+
+![Clicks from Google's AI answers per day, May to December 2026, with a jump after 19 October](/blog/ai-visibility-case-study-obituaries/genai-clicks.png)
+
+| Period | Clicks from AI answers per day | Share of all Google clicks |
+| --- | --- | --- |
+| September 2026 | 54 | 5.4% |
+| 1 to 18 October (before the change) | 84 | 10.0% |
+| 10 November to 9 December | 362 | 13.5% |
+| 3 to 9 December | 469 | 14.1% |
+
+- **Best day:** 7 December, 604 clicks from AI answers. The next day, 593.
+- **Last 30 days:** 10,861 clicks from AI Overviews and AI Mode.
+- **All Google clicks:** 23,284 from 3 to 9 December. The same week in 2025 had 4,806.
+
+![Clicks from AI answers by page type, 10 November to 9 December 2026](/blog/ai-visibility-case-study-obituaries/genai-pages.png)
+
+City obituary pages (/umrli/zagreb, /umrli/zadar, /umrli/rijeka) get the most clicks from AI answers, followed by the blog and funerals by city. These are exactly the pages that were empty to crawlers until 19 October.
+
+What we should add: impressions in AI answers rose from an average of 2,868 a day (1 to 18 October) to 12,893 (3 to 9 December). So part of the growth is Google showing AI answers for these queries more often, not only citing the site more often. Link building and PR articles also ran over the same period. What does hold: AI clicks are growing faster than other Google clicks, and their share has almost tripled since September.
+
 ## What we still do not know
 
 - We have no measurement of ChatGPT citations before the change. Before 19 October we only have GA4 visits, and they suggest there were almost no citations.
 - Ahrefs still estimates a drop in organic traffic (27,047 in the last week of October). Ahrefs calculates traffic from positions and search volumes and lags behind reality, while Search Console shows actual clicks.
-- Only two weeks have passed. We are repeating the same test on 1 December and will add the results to this article.
+- We have not yet repeated the 12-question ChatGPT test with the same method. When we do, the results go here.
+- We have not yet refreshed the GA4 figures for ChatGPT visits after October.
 
 ## How to check whether your site has the same problem
 

@@ -2,12 +2,15 @@
 title: "Claude Code u praksi: 17 dana, 86 promjena i 2,2 puta više klikova"
 description: "Kako smo s Claude Codeom vodili SEO, programmatic stranice i praćenje konverzija na portalu osmrtnica.com.hr. Popis aktivnosti, alati, brojke iz Search Consolea i plan."
 date: 2026-11-01
+updated: 2026-12-10
 translation: claude-code-case-study-obituaries
 image: /blog/claude-code-case-study-osmrtnice/naslovna.png
 imageAlt: "Case study: što smo s Claude Codeom napravili na portalu za osmrtnice, 2,2 puta više klikova s Googlea"
 ---
 
 U 12 dana prije 19. listopada portal osmrtnica.com.hr dobio je 9.584 klika s Googlea. U 12 dana poslije dobio ih je 20.857. U istim danima prošle godine broj klikova se nije mijenjao (8.144 i 8.205).
+
+**Ažurirano 10. prosinca 2026.:** rast se nastavio. U zadnjih 12 dana (28. studenog do 9. prosinca) portal je dobio 37.274 klika s Googlea, 3,9 puta više nego u 12 dana prije 19. listopada. U istim danima 2025. bilo ih je 7.805. Klikove iz Googleovih AI odgovora, do 604 dnevno, opisali smo u [case studyju AI vidljivosti](/blog/case-study-ai-vidljivost-osmrtnice/#prosinac-2026-do-600-klikova-dnevno-iz-googleovih-ai-odgovora).
 
 Sve promjene na portalu od 16. listopada napravljene su u Claude Codeu: 86 spojenih pull requestova u 17 dana. U ovom članku je popis svega što smo radili, kako smo Claude Code spojili sa Search Consoleom, Google Analyticsom, Tag Managerom i Metom, što je donijelo rezultat, a što nije, i što radimo dalje.
 

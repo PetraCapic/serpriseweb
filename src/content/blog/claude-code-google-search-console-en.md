@@ -2,7 +2,7 @@
 title: "How to Connect Claude Code to Google Search Console, Step by Step"
 description: "Connect Claude Code to Google Search Console with a service account and one environment variable, so Claude reads clicks, queries and pages itself."
 date: 2026-11-01
-updated: 2026-11-28
+updated: 2026-12-10
 lang: en
 path: /en/blog/claude-code-google-search-console/
 translation: claude-code-google-search-console
@@ -11,7 +11,7 @@ imageAlt: "Guide: how to connect Claude Code to Google Search Console"
 sources:
   - name: "Google Search Central: Search Analytics query (rowLimit, startRow)"
     url: "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
-  - name: "Google Search Central: Getting your performance data (50,000 rows a day)"
+  - name: "Google Search Central: Getting your performance data (50,000 rows per day of data)"
     url: "https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data"
   - name: "Search Console Help: export data from a report (1,000 rows)"
     url: "https://support.google.com/webmasters/answer/12919797?hl=en"
@@ -19,6 +19,20 @@ sources:
     url: "https://cloud.google.com/resource-manager/docs/secure-by-default-organizations"
   - name: "Google Cloud: troubleshoot organization policy errors for service accounts"
     url: "https://docs.cloud.google.com/iam/docs/troubleshoot-org-policies"
+  - name: "Google Search Central: Search Console API usage limits"
+    url: "https://developers.google.com/webmaster-tools/limits"
+  - name: "Google Search Central blog: performance data deep dive (50,000 rows, startRow)"
+    url: "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive"
+  - name: "Search Console Help: bulk data export to BigQuery"
+    url: "https://support.google.com/webmasters/answer/12917675"
+  - name: "Search Console Help: users and permissions"
+    url: "https://support.google.com/webmasters/answer/2451999"
+  - name: "Google Identity: OAuth 2.0 (refresh token expiration)"
+    url: "https://developers.google.com/identity/protocols/oauth2"
+  - name: "Google Workspace Admin Help: Google Cloud session control"
+    url: "https://support.google.com/a/answer/9368756"
+  - name: "Google Cloud SDK: gcloud auth application-default login"
+    url: "https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login"
 howto:
   name: "How to connect Claude Code to Google Search Console"
   totalTime: "PT20M"
@@ -136,6 +150,32 @@ For us, the answer looked like this:
 
 ![Step 7: table of the most common connection errors and how to fix them](/blog/claude-code-google-search-console/step-4-errors.png)
 
+## Alternative: OAuth instead of a service account
+
+A service account is simplest when you have one or two sites. If you work for many clients, or your organisation blocks service account keys, you can use the same API through OAuth. Claude then reads the data as a Google account that already has access to the properties.
+
+1. Create a separate Google account just for tools. Clients add it as a user to their properties once, and you no longer add a service account email to every property.
+2. In Google Cloud open **Google Auth Platform** (formerly OAuth consent screen), then **Clients**, **Create client** and type **Desktop app**. Download the client JSON.
+3. Ask Claude to write a script for the first sign-in. Sign in with that account in the browser and approve the `webmasters.readonly` scope. If Claude should submit sitemaps, approve `webmasters`, and the account needs Full or Owner permission.
+4. Store the client JSON and the refresh token as environment variables, just like the key in step 6.
+
+| | Service account | OAuth |
+|---|---|---|
+| Access to properties | You add the service account email to every property | An account clients already add |
+| What you store | A JSON key that never expires | Client JSON and a refresh token |
+| Organisation blocks keys | Won't work | Works |
+| Best for | One or a few of your own sites | An agency with many clients |
+
+What to watch for with OAuth (per Google's documentation):
+
+- **Testing means 7 days.** If the app is External with publishing status Testing, the refresh token expires in 7 days. For lasting access, move it to **In production**. On Google Workspace, choose the **Internal** user type, which has no such expiry.
+- **Tokens can be invalidated.** A token stops working if unused for six months. There is a limit of 100 tokens per client and Google account, and a new one silently invalidates the oldest.
+- **Workspace re-login.** The Google Cloud session control policy applies to apps that request Google Cloud scopes. A Search Console-only scope does not trigger it.
+- **gcloud won't do it.** `gcloud auth application-default login` with Google's default client does not grant the Search Console scope. You need your own client (`--client-id-file`).
+- **Ready-made MCP servers.** Open-source Search Console servers such as [mcp-server-gsc](https://github.com/ahonn/mcp-server-gsc) and [mcp-gsc](https://github.com/AminForou/mcp-gsc) support both methods. We found no official Google MCP server for Search Console.
+
+A reader told us on LinkedIn that they work this way for many clients, with one account just for analytics tools, and that their tokens still work after two and a half months without a re-login. That is one person's experience, but it matches the documentation.
+
 ## What to ask once it is connected
 
 Here is what a real answer looks like when Claude has access. The question was one sentence, and Claude wrote the API query for four periods itself.
@@ -153,7 +193,14 @@ In our case the answer was clear: the city pages sit at positions 4 to 8 for que
 
 - "Draw a chart of clicks per week since July and save it as a PNG for the blog."
 
-Limits worth knowing: an export from the Search Console interface gives at most 1,000 rows, the API returns up to 25,000 rows per request and at most 50,000 rows a day per property and search type, and data goes back 16 months. For large sites Claude has to request the data in several pages (startRow), which it usually does on its own if you tell it the site has a lot of URLs. The last two to three days of data are incomplete.
+Limits worth knowing:
+
+- **An export from the Search Console interface** gives at most 1,000 rows.
+- **One API request** returns up to 25,000 rows. For more, Claude requests the next page (startRow).
+- **50,000 rows is not a daily read quota.** It is a cap on the data: for each day in the data and each search type (web, image, news) the API exposes at most 50,000 rows, sorted by clicks. That is why Google advises querying one day at a time. The reader who corrected us pulled almost a million rows in one run this way, for 16 months by date, page, query, country and device.
+- **The call quota is separate:** 1,200 queries per minute per site and per user. Long date ranges with many dimensions use up the load quota faster; if you hit it, wait 15 minutes.
+- **Data goes back 16 months** and usually arrives with a 2 to 3 day delay. With `dataState: all` you also get fresh days, which can still change.
+- **For large sites** there is the Bulk data export to BigQuery. It has no row limit and includes everything except anonymised queries. It starts from the day you set it up, with no older data, and the Cloud project needs billing enabled. The first 10 GiB of storage and 1 TiB of queries a month are free.
 
 ## Next step
 

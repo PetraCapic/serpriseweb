@@ -2,6 +2,7 @@
 title: "Claude Code in Practice: 17 Days, 86 Changes and 2.2 Times More Clicks"
 description: "Claude Code case study: how we ran SEO, programmatic pages and conversion tracking on osmrtnica.com.hr. Activities, tools, Search Console figures and the plan."
 date: 2026-11-01
+updated: 2026-12-10
 lang: en
 path: /en/blog/claude-code-case-study-obituaries/
 translation: claude-code-case-study-osmrtnice
@@ -10,6 +11,8 @@ imageAlt: "Case study: what we built with Claude Code on an obituary site, 2.2 t
 ---
 
 In the 12 days before 19 October, osmrtnica.com.hr got 9,584 clicks from Google. In the 12 days after, it got 20,857. On the same days last year, the number of clicks did not change (8,144 and 8,205).
+
+**Updated 10 December 2026:** the growth continued. In the last 12 days (28 November to 9 December) the site got 37,274 clicks from Google, 3.9 times as many as in the 12 days before 19 October. On the same days in 2025 it had 7,805. Clicks from Google's AI answers, up to 604 a day, are covered in the [AI visibility case study](/en/blog/ai-visibility-case-study-obituaries/#december-2026-up-to-600-clicks-a-day-from-googles-ai-answers).
 
 Every change to the site since 16 October was made in Claude Code: 86 merged pull requests in 17 days. This article lists everything we did, how we connected Claude Code to Search Console, Google Analytics, Tag Manager and Meta, what delivered results and what did not, and what we are doing next.
 

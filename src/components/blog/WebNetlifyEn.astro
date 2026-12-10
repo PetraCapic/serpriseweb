@@ -1,0 +1,208 @@
+---
+// Interactive add-ons for the Claude Code, Netlify and Cloudflare website guide (EN).
+// <div data-embed="nf-prompt"></div>: generator prvog prompta za izradu weba.
+// <div data-embed="nf-trosak"></div>: procjena Netlify kredita na besplatnom planu.
+// <div data-embed="nf-dns"></div>: DNS zapisi za Cloudflare prema imenu Netlify projekta.
+// Everything runs in the browser; nothing is sent anywhere.
+---
+<section class="nf-card" data-mount="nf-prompt">
+  <p class="nf-eyebrow">Tool</p>
+  <h3 class="nf-title">Build the first prompt for your website</h3>
+  <p class="nf-lead">Fill in the fields and copy the prompt into Claude Code. The more specific the description, the closer the first version gets to what you want.</p>
+  <div class="nf-form">
+    <label class="nf-f">What you do<input type="text" data-e="biz" maxlength="120" placeholder="e.g. we rent holiday apartments in Pula" /></label>
+    <label class="nf-f">For whom<input type="text" data-e="who" maxlength="120" placeholder="e.g. families from Germany and Austria" /></label>
+    <label class="nf-f">Pages (comma separated)<input type="text" data-e="pages" maxlength="200" value="Home, Services, About, Contact" /></label>
+    <label class="nf-f">Website language<select data-e="lang"><option>English</option><option>English and German</option><option>English and Spanish</option><option>English, German and French</option></select></label>
+    <label class="nf-f">Main visitor action<select data-e="cta"><option>sends an enquiry through a form</option><option>calls</option><option>sends a WhatsApp message</option><option>books an appointment</option></select></label>
+    <label class="nf-f">Style<input type="text" data-e="style" maxlength="120" placeholder="e.g. light, lots of photos, blue and white" /></label>
+  </div>
+  <pre class="nf-out" data-e="out"></pre>
+  <button type="button" class="nf-btn" data-e="copy">Copy prompt</button>
+</section>
+
+<section class="nf-card" data-mount="nf-trosak">
+  <p class="nf-eyebrow">Calculator</p>
+  <h3 class="nf-title">Does your site fit Netlify's free plan?</h3>
+  <p class="nf-lead">The free plan has 300 credits a month. The estimate uses Netlify's rates: 15 credits per production deploy, 20 per GB of bandwidth and 2 per 10,000 requests.</p>
+  <div class="nf-form">
+    <label class="nf-f">Production deploys per month<input type="number" min="0" inputmode="numeric" data-e="deploys" value="8" /></label>
+    <label class="nf-f">Visits per month<input type="number" min="0" inputmode="numeric" data-e="visits" value="2000" /></label>
+    <label class="nf-f">Pages per visit<input type="number" min="1" step="0.5" inputmode="decimal" data-e="ppv" value="2" /></label>
+    <label class="nf-f">Page weight (MB)<input type="number" min="0.1" step="0.1" inputmode="decimal" data-e="mb" value="1.5" /></label>
+    <label class="nf-f">Requests per page<input type="number" min="1" inputmode="numeric" data-e="req" value="15" /></label>
+  </div>
+  <div class="nf-bars" data-e="bars" aria-hidden="true"></div>
+  <div class="nf-verdict" data-e="verdict" aria-live="polite"></div>
+  <p class="nf-note">A rough upper estimate: browsers cache part of the files, so real bandwidth is usually lower. Your actual usage is in Netlify under Usage. When the 300 credits run out, Netlify pauses every project on the account and visitors see a "Site not available" page.</p>
+</section>
+
+<section class="nf-card" data-mount="nf-dns">
+  <p class="nf-eyebrow">Tool</p>
+  <h3 class="nf-title">DNS records for Cloudflare</h3>
+  <p class="nf-lead">Enter your domain and the address Netlify gave you. You get exactly the two records to add in Cloudflare.</p>
+  <div class="nf-form">
+    <label class="nf-f">Your domain<input type="text" data-e="domain" maxlength="100" placeholder="e.g. pula-apartments.com" /></label>
+    <label class="nf-f">Netlify address<input type="text" data-e="site" maxlength="100" placeholder="e.g. sunny-apartments.netlify.app" /></label>
+  </div>
+  <div class="nf-scroll">
+    <table class="nf-table">
+      <thead><tr><th>Type</th><th>Name</th><th>Target</th><th>Proxy status</th></tr></thead>
+      <tbody data-e="rows"></tbody>
+    </table>
+  </div>
+  <div class="nf-verdict" data-e="warn" hidden></div>
+</section>
+
+<script>
+  const place = (name: string) => {
+    const el = document.querySelector<HTMLElement>(`[data-mount="${name}"]`);
+    const slot = document.querySelector(`[data-embed="${name}"]`);
+    if (el && slot) slot.replaceWith(el);
+    else if (el) el.remove();
+    return el && slot ? el : null;
+  };
+  const val = (root: HTMLElement, k: string) => root.querySelector<HTMLInputElement>(`[data-e="${k}"]`)!.value.trim();
+  const copyBtn = (btn: HTMLButtonElement, text: () => string, label: string) =>
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text()); btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = label), 1600); } catch {}
+    });
+
+  const p = place('nf-prompt');
+  if (p) {
+    const out = p.querySelector<HTMLElement>('[data-e="out"]')!;
+    const draw = () => {
+      const biz = val(p, 'biz') || '[what you do]';
+      const who = val(p, 'who') || '[who your customers are]';
+      const pages = val(p, 'pages') || 'Home, Contact';
+      const style = val(p, 'style') || 'clean and simple';
+      const lang = val(p, 'lang');
+      const cta = val(p, 'cta');
+      out.textContent = [
+        `Build a website for this business: ${biz}.`,
+        `Customers: ${who}. The main goal of the site is that the visitor ${cta}.`,
+        `Pages: ${pages}. Language: ${lang}.`,
+        `Style: ${style}. It must look good on a phone.`,
+        '',
+        'Technical requirements:',
+        '- a static site (HTML and CSS, or Astro), no database and no login',
+        '- all text in the HTML, not generated by JavaScript, so search engines and AI tools can read it',
+        '- a title and meta description for every page, one H1 per page',
+        '- an enquiry form using Netlify Forms, with spam protection',
+        '- sitemap.xml, robots.txt and a 404 page',
+        '- compressed images with alt text',
+        '',
+        'Where you lack a fact (prices, address, phone), leave a clearly marked [FILL IN] placeholder and do not make anything up.',
+        'When you finish, run the site locally and tell me how to open it in the browser.',
+      ].join('\n');
+    };
+    p.querySelectorAll('input,select').forEach((x) => x.addEventListener('input', draw));
+    copyBtn(p.querySelector<HTMLButtonElement>('[data-e="copy"]')!, () => out.textContent ?? '', 'Kopiraj prompt');
+    draw();
+  }
+
+  const t = place('nf-trosak');
+  if (t) {
+    const n = (k: string) => Math.max(0, Number(val(t, k).replace(',', '.')) || 0);
+    const bars = t.querySelector<HTMLElement>('[data-e="bars"]')!;
+    const verdict = t.querySelector<HTMLElement>('[data-e="verdict"]')!;
+    const fmt = (x: number) => Math.round(x).toLocaleString('en-GB');
+    const run = () => {
+      const views = n('visits') * n('ppv');
+      const dep = n('deploys') * 15;
+      const gb = (views * n('mb')) / 1024;
+      const bw = gb * 20;
+      const rq = ((views * n('req')) / 10000) * 2;
+      const total = dep + bw + rq;
+      const parts = [
+        ['Deploys', dep, 'nf-c1'],
+        ['Bandwidth', bw, 'nf-c2'],
+        ['Requests', rq, 'nf-c3'],
+      ] as const;
+      const scale = Math.max(300, total);
+      bars.innerHTML =
+        `<div class="nf-track">${parts.map(([, v, c]) => `<span class="${c}" style="width:${(v / scale) * 100}%"></span>`).join('')}` +
+        `<i class="nf-limit" style="left:${(300 / scale) * 100}%"></i></div>` +
+        `<div class="nf-legend">${parts.map(([l, v, c]) => `<span><b class="${c}"></b>${l}: ${fmt(v)}</span>`).join('')}<span>Limit: 300</span></div>`;
+      const level = total <= 240 ? 'ok' : total <= 300 ? 'warn' : 'bad';
+      const maxDeploys = Math.max(0, Math.floor((300 - bw - rq) / 15));
+      const msg =
+        level === 'ok'
+          ? `About <b>${fmt(total)}</b> of 300 credits (${(Math.round(gb * 10) / 10).toLocaleString('en-GB')} GB of bandwidth). The free plan is enough.`
+          : level === 'warn'
+            ? `About <b>${fmt(total)}</b> of 300 credits. It fits, but only just. With this traffic you can make at most ${maxDeploys} deploys a month: batch your changes and deploy them together.`
+            : `About <b>${fmt(total)}</b> credits, more than 300. Make pages lighter (WebP images, fewer scripts), deploy less often, or plan for a paid plan.`;
+      verdict.className = `nf-verdict nf-${level}`;
+      verdict.innerHTML = msg;
+    };
+    t.querySelectorAll('input').forEach((x) => x.addEventListener('input', run));
+    run();
+  }
+
+  const d = place('nf-dns');
+  if (d) {
+    const rows = d.querySelector<HTMLElement>('[data-e="rows"]')!;
+    const warn = d.querySelector<HTMLElement>('[data-e="warn"]')!;
+    const clean = (s: string) => s.toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const run = () => {
+      const dom = clean(val(d, 'domain')) || 'yourdomain.com';
+      let site = clean(val(d, 'site')) || 'project-name.netlify.app';
+      if (!site.includes('.')) site += '.netlify.app';
+      const rec = [
+        ['CNAME', '@', 'apex-loadbalancer.netlify.com', dom],
+        ['CNAME', 'www', site, `www.${dom}`],
+      ];
+      rows.innerHTML = rec
+        .map(([ty, nm, tg, full]) => `<tr><td data-l="Type">${ty}</td><td data-l="Name"><code>${esc(nm)}</code> <small>(${esc(full)})</small></td><td data-l="Target"><code>${esc(tg)}</code></td><td data-l="Proxy"><span class="nf-grey">DNS only</span></td></tr>`)
+        .join('');
+      const issues: string[] = [];
+      if (!site.endsWith('.netlify.app')) issues.push('The Netlify address usually ends in .netlify.app. Copy it from Netlify (Project configuration, General).');
+      const tld = dom.split('.').pop() ?? '';
+      if (tld.length === 2 && !['ca','cc','co','fm','me','mx','nz','tv','uk','us'].includes(tld)) issues.push(`Cloudflare does not sell .${tld} domains. Buy it from another registrar, add it to Cloudflare and set Cloudflare's nameservers at the registrar; the records below stay the same.`);
+      warn.hidden = !issues.length;
+      warn.className = 'nf-verdict nf-warn';
+      warn.innerHTML = issues.join('<br>');
+    };
+    d.querySelectorAll('input').forEach((x) => x.addEventListener('input', run));
+    run();
+  }
+</script>
+
+<style is:global>
+  .nf-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 1.6em 0; background: var(--surface); }
+  .nf-eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .nf-title { margin: 0 0 6px; font-size: 1.2rem; }
+  .nf-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .nf-note { font-size: 0.85rem; color: var(--muted); margin: 10px 0 0; }
+  .nf-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .nf-f { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+  .nf-f input, .nf-f select { font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg, #fff); color: var(--text, inherit); min-width: 0; width: 100%; box-sizing: border-box; }
+  .nf-out { white-space: pre-wrap; background: #102b43; color: #e8eef5; border-radius: 10px; padding: 14px 16px; font: 0.85rem/1.5 ui-monospace, Menlo, monospace; margin: 8px 0; overflow-x: auto; }
+  .nf-btn { font: inherit; font-size: 0.9rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg, #fff); color: inherit; cursor: pointer; }
+  .nf-verdict { border-radius: 10px; padding: 12px 14px; font-size: 0.95rem; margin-top: 10px; }
+  .nf-ok { background: #e8f5ec; color: #14532d; }
+  .nf-warn { background: #fff6e0; color: #713f12; }
+  .nf-bad { background: #fdecec; color: #7f1d1d; }
+  .nf-track { position: relative; display: flex; height: 18px; border-radius: 999px; background: var(--bg-2, #eef1f5); overflow: visible; }
+  .nf-track span { display: block; height: 100%; }
+  .nf-track span:first-child { border-radius: 999px 0 0 999px; }
+  .nf-limit { position: absolute; top: -5px; bottom: -5px; width: 2px; background: #b91c1c; }
+  .nf-c1 { background: #1d4ed8; } .nf-c2 { background: #0f766e; } .nf-c3 { background: #a16207; }
+  .nf-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  .nf-legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .nf-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .nf-card table.nf-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0; border: 0; }
+  .nf-card table.nf-table th { text-align: left; padding: 8px 10px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border: 0; border-bottom: 1px solid var(--border); background: none; }
+  .nf-card table.nf-table td { padding: 8px 10px; border: 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .nf-card table.nf-table tr:last-child td { border-bottom: 0; }
+  .nf-card table.nf-table small { color: var(--muted); }
+  .nf-grey { display: inline-block; font-size: 0.78rem; border-radius: 999px; padding: 1px 8px; background: #e5e7eb; color: #374151; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .nf-card table.nf-table thead { display: none; }
+    .nf-card table.nf-table tr { display: block; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+    .nf-card table.nf-table td { display: block; border: 0; padding: 2px 6px; }
+    .nf-card table.nf-table td::before { content: attr(data-l) ': '; color: var(--muted); font-size: 0.75rem; }
+  }
+  @media (prefers-color-scheme: dark) { .nf-ok { background: #14351f; color: #bbf7d0; } .nf-warn { background: #3a2c0a; color: #fde68a; } .nf-bad { background: #3b1414; color: #fecaca; } }
+</style>

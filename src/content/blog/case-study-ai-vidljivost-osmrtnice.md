@@ -1,14 +1,16 @@
 ---
 title: "Case study: kako je portal za osmrtnice ušao u odgovore ChatGPT-a"
-description: "Portal s 35.000 klikova mjesečno ChatGPT-u je slao praznu stranicu. Nakon jedne tehničke promjene posjeti s ChatGPT-a narasli su sa 6 na 67 u 12 dana."
+description: "Portal za osmrtnice crawlerima je slao praznu stranicu. Nakon tehničke promjene: do 604 klika dnevno iz Googleovih AI odgovora i 4,8 puta više klikova nego lani."
 date: 2026-11-01
 translation: ai-visibility-case-study-obituaries
-updated: 2026-11-06
+updated: 2026-12-10
 image: /blog/case-study-ai-vidljivost-osmrtnice/naslovna.png
 imageAlt: "Case study AI vidljivosti: portal za osmrtnice, 67 posjeta s ChatGPT-a u 12 dana"
 ---
 
 U 19 dana prije promjene portal osmrtnica.com.hr dobio je 6 posjeta s ChatGPT-a. U 12 dana poslije dobio ih je 67. U istom tjednu klikovi s Googlea porasli su s 5.479 na 10.569.
+
+**Ažurirano 10. prosinca 2026.:** Googleovi AI pregledi i AI Mode sada portalu donose do 604 klika dnevno, a u tjednu od 3. do 9. prosinca klikova s Googlea bilo je 4,8 puta više nego isti tjedan lani. ChatGPT ga u istom testu od 12 pitanja sada citira u 9 odgovora, a u studenom u 3. Detalji su u odjeljku [Prosinac 2026.](#prosinac-2026-do-600-klikova-dnevno-iz-googleovih-ai-odgovora)
 
 Nismo pisali nove tekstove i nismo mijenjali dizajn. Glavna promjena bila je ono što crawleri dobiju kad otvore stranicu. U istom razdoblju portal je dobivao i linkove s hrvatskih portala (link building i PR objave), pa rast ne pripisujemo samo jednoj promjeni. Ovo je točan popis promjena, brojke iz Search Consolea, GA4, Ahrefsa i DataForSEO-a te ono što još ne znamo.
 
@@ -83,11 +85,53 @@ Portal je spomenut u 5 od 12 odgovora, a u 3 je izvor s linkom. Za "Sprovodi dan
 
 Isti dan provjerili smo Google AI pregled za 10 upita preko DataForSEO-a. Portal je citiran za 3: "osmrtnice šibenik", "digitalni memorijal" i "virtualna svijeća". Ahrefs bilježi 59 citata portala u Google AI pregledima, na 40 različitih stranica.
 
+## Prosinac 2026.: do 600 klikova dnevno iz Googleovih AI odgovora
+
+Search Console od lipnja 2026. ima izvještaj Generative AI: klikove i pojavljivanja iz AI pregleda (AI Overviews) i AI Modea, s podacima od 18. svibnja. Za osmrtnica.com.hr podatke smo povukli preko API-ja 10. prosinca.
+
+![Klikovi iz Googleovih AI odgovora po danu od svibnja do prosinca 2026., sa skokom nakon 19. listopada](/blog/case-study-ai-vidljivost-osmrtnice/genai-klikovi.png)
+
+| Razdoblje | Klikova iz AI odgovora dnevno | Udio u svim klikovima s Googlea |
+| --- | --- | --- |
+| Rujan 2026. | 54 | 5,4 % |
+| 1. do 18. listopada (prije promjene) | 84 | 10,0 % |
+| 10. studenog do 9. prosinca | 362 | 13,5 % |
+| 3. do 9. prosinca | 469 | 14,1 % |
+
+- **Najbolji dan:** 7. prosinca, 604 klika iz AI odgovora. Dan poslije 593.
+- **U zadnjih 30 dana:** 10.861 klik iz AI pregleda i AI Modea.
+- **Ukupno s Googlea:** od 3. do 9. prosinca 23.284 klika. Isti tjedan 2025. bilo ih je 4.806.
+
+![Klikovi iz AI odgovora po vrsti stranice od 10. studenog do 9. prosinca 2026.](/blog/case-study-ai-vidljivost-osmrtnice/genai-stranice.png)
+
+Najviše klikova iz AI odgovora dobivaju gradske stranice s osmrtnicama (/umrli/zagreb, /umrli/zadar, /umrli/rijeka), zatim blog i sprovodi po gradu. To su upravo stranice koje su do 19. listopada crawlerima bile prazne.
+
+Što pritom treba reći: pojavljivanja u AI odgovorima porasla su s prosječno 2.868 dnevno (1. do 18. listopada) na 12.893 (3. do 9. prosinca). Dio rasta zato je i to što Google za ove upite češće prikazuje AI odgovor, a ne samo to što portal češće citira. Usporedno su trajali i link building i PR članci. Ono što se ne mijenja: AI klikovi rastu brže od ostalih klikova s Googlea, pa im se udio od rujna gotovo utrostručio.
+
+### Isti test s 12 pitanja, 10. prosinca
+
+Ista pitanja kao 1. studenog postavili smo ChatGPT-u, Googleovom AI pregledu i AI Modeu.
+
+![Rezultati istih 12 pitanja u ChatGPT-u, Google AI pregledu i AI Modeu, 10.12.2026.](/blog/case-study-ai-vidljivost-osmrtnice/ai-test-prosinac.png)
+
+| | 1. studenog | 10. prosinca |
+| --- | --- | --- |
+| ChatGPT, citiran s linkom | 3 od 12 (spomenut u 5) | 9 od 12 |
+| Google AI pregled, citiran | 3 od 10 | 6 od 12 |
+| Google AI Mode, citiran | nije mjereno | 7 od 12 |
+| Ahrefs: citati u Google AI pregledima | 61, na 41 stranici | 635, na 269 stranica |
+| Ahrefs: citati na svim AI platformama | 146, na 69 stranica | 890, na 307 stranica |
+
+Portal je sada citiran za 11 od 12 pitanja u barem jednom od tri AI alata. Jedino pitanje bez citata je popis zagrebačkih groblja s radnim vremenom, gdje svi uzimaju stranicu Gradskih groblja. Za Zadar, Šibenik i Split, gdje ga ChatGPT u studenom nije navodio, sada je izvor s linkom.
+
+Metoda nije potpuno ista. U studenom smo pitali OpenAI API (gpt-5-mini s web pretragom, lokacija Zagreb), a sada odgovore s chatgpt.com preko DataForSEO-a, s lokacijom Hrvatska. AI odgovori se mijenjaju od pitanja do pitanja, pa je ovo jedan uzorak, ne prosjek. Ahrefsove brojke su njihova procjena na njihovom skupu upita.
+
 ## Što još ne znamo
 
 - Nemamo mjerenje citata u ChatGPT-u prije promjene. Prije 19.10. imamo samo GA4 posjete, a one govore da citata gotovo nije bilo.
 - Ahrefs i dalje procjenjuje pad organskog prometa (27.047 u zadnjem tjednu listopada). Ahrefs promet računa iz pozicija i volumena i kasni za stvarnim stanjem, a Search Console pokazuje stvarne klikove.
-- Prošla su tek dva tjedna. Isti test ponavljamo 1. prosinca i rezultate dodajemo u ovaj članak.
+- Test s 12 pitanja ponovili smo 10. prosinca, ali drugim alatom (odgovori s chatgpt.com umjesto OpenAI API-ja). Sljedeći put koristimo istu metodu i više odgovora po pitanju.
+- GA4 podatke o posjetima s ChatGPT-a nakon listopada još nismo osvježili.
 
 ## Kako provjeriti ima li vaš web isti problem
 

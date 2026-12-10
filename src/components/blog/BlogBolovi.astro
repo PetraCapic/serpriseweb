@@ -1,0 +1,172 @@
+---
+// Interaktivni dodaci za vodič o pisanju bloga iz pitanja kupaca (HR).
+// <div data-embed="bb-bolovi"></div>: iz zalijepljenih komentara izdvaja pitanja, bolne točke i fraze koje se ponavljaju.
+// <div data-embed="bb-prompt"></div>: generator prompta za Claude koji piše članak s izvorima i vizualima.
+// Sve radi u pregledniku; ništa se ne šalje.
+---
+<section class="bb-card" data-mount="bb-bolovi">
+  <p class="bb-eyebrow">Alat</p>
+  <h3 class="bb-title">Iz komentara do bolnih točaka</h3>
+  <p class="bb-lead">Zalijepite komentare, objave ili pitanja (jedno po retku ili kako ste ih kopirali). Alat izdvoji pitanja, rečenice s problemom i riječi koje se ponavljaju. Tekst ostaje u vašem pregledniku.</p>
+  <textarea class="bb-ta" data-e="in" rows="8" placeholder="Zalijepite komentare ovdje..."></textarea>
+  <div class="bb-row">
+    <button type="button" class="bb-btn" data-e="demo">Primjer (izmišljeni komentari)</button>
+    <button type="button" class="bb-btn" data-e="clear">Očisti</button>
+  </div>
+  <div class="bb-res" data-e="res" hidden>
+    <div class="bb-stats" data-e="stats"></div>
+    <div class="bb-cols">
+      <div><h4>Pitanja</h4><ol data-e="q"></ol></div>
+      <div><h4>Bolne točke</h4><ol data-e="p"></ol></div>
+    </div>
+    <h4>Riječi i fraze koje se ponavljaju</h4>
+    <div class="bb-tags" data-e="tags"></div>
+    <button type="button" class="bb-btn" data-e="copy">Kopiraj kao brief</button>
+  </div>
+</section>
+
+<section class="bb-card" data-mount="bb-prompt">
+  <p class="bb-eyebrow">Alat</p>
+  <h3 class="bb-title">Prompt za Claude: članak iz briefa</h3>
+  <p class="bb-lead">Upišite temu i zalijepite pitanja iz briefa. Prompt traži izvore za svaku brojku, odgovore na pitanja čitatelja i vizuale koji pomažu, a ne ukrašavaju.</p>
+  <div class="bb-form">
+    <label class="bb-f">Tema i radni naslov<input type="text" data-e="topic" maxlength="140" placeholder="npr. Koliko košta cijepljenje psa i što je obvezno" /></label>
+    <label class="bb-f">Čitatelj<input type="text" data-e="reader" maxlength="140" placeholder="npr. vlasnik prvog psa u Hrvatskoj" /></label>
+    <label class="bb-f">Ton<select data-e="tone"><option>obraćanje s „vi”, stručno i jednostavno</option><option>obraćanje s „ti”, mirno i konkretno</option><option>izravno, s malo humora</option></select></label>
+    <label class="bb-f">Izvori koje prihvaćate<input type="text" data-e="src" maxlength="200" value="službene stranice, propisi, studije, objavljeni cjenici" /></label>
+  </div>
+  <label class="bb-f bb-wide">Pitanja i bolne točke iz briefa<textarea class="bb-ta" data-e="qs" rows="5" placeholder="Jedno pitanje po retku"></textarea></label>
+  <fieldset class="bb-checks">
+    <legend>Vizuali i dodaci</legend>
+    <label><input type="checkbox" data-v="tablica" checked /> tablica usporedbe</label>
+    <label><input type="checkbox" data-v="brojke" checked /> okvir „u brojkama”</label>
+    <label><input type="checkbox" data-v="alat" checked /> interaktivni alat (kalkulator, provjera)</label>
+    <label><input type="checkbox" data-v="snimke" /> snimke zaslona koraka</label>
+    <label><input type="checkbox" data-v="shema" /> shema postupka</label>
+  </fieldset>
+  <pre class="bb-out" data-e="out"></pre>
+  <button type="button" class="bb-btn" data-e="copy">Kopiraj prompt</button>
+</section>
+
+<script>
+  const place = (name: string) => {
+    const el = document.querySelector<HTMLElement>(`[data-mount="${name}"]`);
+    const slot = document.querySelector(`[data-embed="${name}"]`);
+    if (el && slot) { slot.replaceWith(el); return el; }
+    el?.remove();
+    return null;
+  };
+  const copyBtn = (btn: HTMLButtonElement, text: () => string, label: string) =>
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text()); btn.textContent = 'Kopirano'; setTimeout(() => (btn.textContent = label), 1600); } catch {}
+    });
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  const b = place('bb-bolovi');
+  if (b) {
+    const $ = (k: string) => b.querySelector<HTMLElement>(`[data-e="${k}"]`)!;
+    const ta = $('in') as HTMLTextAreaElement;
+    const DEMO = [
+      'Koliko zapravo košta cijepljenje psa? Veterinar mi je rekao jednu cijenu, a susjed plaća duplo manje.',
+      'Je li cijepljenje protiv bjesnoće obvezno svake godine ili svake tri?',
+      'Ne znam koja cjepiva su obvezna, a koja su samo preporuka. Nitko mi to ne zna objasniti.',
+      'Kupio sam štene prije tjedan dana i nemam pojma kad ga smijem izvesti van.',
+      'Problem je što svaka ambulanta ima drukčiji cjenik, a na webu nitko ne objavljuje cijene.',
+      'Koliko košta čipiranje? I treba li to napraviti prije cijepljenja?',
+      'Bojim se da će štene reagirati na cjepivo, prošli pas je bio letargičan dva dana.',
+      'Zašto je cijepljenje kod nas skuplje nego u Sloveniji?',
+      'Kad smije štene van nakon cijepljenja? Svatko kaže nešto drugo.',
+      'Isplati li se kombinirano cjepivo ili je bolje odvojeno?',
+    ].join('\n');
+    const STOP = new Set('i u na je se da a ne za od do s sa o to ili ali kao što sam si smo su bi mi ti on ona ono oni me te ga ju ih li pa po iz pri bez kad kada koji koja koje kojeg koliko nije ima nema već još samo jer ako tako sve svi taj ta te ovo ovaj ova moj moja moje mu joj nam vam njih može mogu biti bio bila bilo the a an and or to of in is it for on with i my me you we this that be are was have do not but so'.split(' '));
+    const PAIN = /\b(ne znam|nemam pojma|problem|ne radi|ne mogu|bojim se|strah|skup|skupo|skuplje|preskup|zbunjen|nitko|svatko kaže|ne razumijem|frustr|muči|ljut|razočar|prevar|gubim|izgubio|izgubila|ne isplati|ne vrijedi|wish|struggl|confus|frustrat|can'?t|don'?t know|expensive|afraid|worried|annoy)/i;
+    const run = () => {
+      const raw = ta.value.trim();
+      if (!raw) { $('res').hidden = true; return; }
+      const sents = raw.split(/\n+|(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.length > 8);
+      const qs = sents.filter((s) => s.endsWith('?') || /^(kako|koliko|zašto|što|kada|kad|gdje|je li|da li|treba li|smije li|isplati li|koji|koja|koje|how|why|what|when|where|is|can|should)\b/i.test(s));
+      const pains = sents.filter((s) => PAIN.test(s) && !qs.includes(s));
+      const words = raw.toLowerCase().replace(/[^\p{L}\s'-]/gu, ' ').split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w));
+      const count = new Map<string, number>();
+      words.forEach((w) => count.set(w, (count.get(w) ?? 0) + 1));
+      for (let i = 0; i < words.length - 1; i++) { const bi = `${words[i]} ${words[i + 1]}`; count.set(bi, (count.get(bi) ?? 0) + 0.99); }
+      const top = [...count].filter(([, c]) => c >= 2).sort((x, y) => y[1] - x[1]).slice(0, 18);
+      $('stats').innerHTML = `<span><b>${sents.length}</b> rečenica</span><span><b>${qs.length}</b> pitanja</span><span><b>${pains.length}</b> bolnih točaka</span>`;
+      $('q').innerHTML = qs.slice(0, 12).map((s) => `<li>${esc(s)}</li>`).join('') || '<li class="bb-muted">Nema pitanja.</li>';
+      $('p').innerHTML = pains.slice(0, 12).map((s) => `<li>${esc(s)}</li>`).join('') || '<li class="bb-muted">Nema jasnih bolnih točaka.</li>';
+      $('tags').innerHTML = top.map(([w, c]) => `<span class="bb-tag">${esc(w)} <small>${Math.round(c)}</small></span>`).join('') || '<span class="bb-muted">Premalo teksta za ponavljanja.</span>';
+      $('res').hidden = false;
+      (b as any)._brief = ['PITANJA:', ...qs.map((s) => `- ${s}`), '', 'BOLNE TOČKE:', ...pains.map((s) => `- ${s}`), '', 'RIJEČI KOJE KUPCI KORISTE:', top.map(([w]) => w).join(', ')].join('\n');
+    };
+    ta.addEventListener('input', run);
+    $('demo').addEventListener('click', () => { ta.value = DEMO; run(); });
+    $('clear').addEventListener('click', () => { ta.value = ''; run(); });
+    copyBtn($('copy') as HTMLButtonElement, () => (b as any)._brief ?? '', 'Kopiraj kao brief');
+  }
+
+  const p = place('bb-prompt');
+  if (p) {
+    const v = (k: string) => p.querySelector<HTMLInputElement>(`[data-e="${k}"]`)!.value.trim();
+    const out = p.querySelector<HTMLElement>('[data-e="out"]')!;
+    const VIS: Record<string, string> = {
+      tablica: 'barem jedna tablica gdje čitatelj uspoređuje (cijene, opcije, rokove)',
+      brojke: 'okvir „u brojkama” s 3 do 4 provjerene brojke i oznakom izvora',
+      alat: 'jedan interaktivni alat koji čitatelju izračuna ili provjeri nešto za njegov slučaj (opiši ulaze, izlaz i formulu)',
+      snimke: 'snimke zaslona za svaki korak gdje čitatelj klika (označi što treba snimiti, ne izmišljaj sučelje)',
+      shema: 'jedna jednostavna shema postupka od početka do kraja',
+    };
+    const draw = () => {
+      const qs = v('qs').split('\n').map((s) => s.trim()).filter(Boolean);
+      const vis = [...p.querySelectorAll<HTMLInputElement>('[data-v]')].filter((c) => c.checked).map((c) => `- ${VIS[c.dataset.v!]}`);
+      out.textContent = [
+        `Napiši članak za blog: ${v('topic') || '[tema]'}.`,
+        `Čitatelj: ${v('reader') || '[tko čita]'}. Ton: ${v('tone')}.`,
+        '',
+        'Članak mora odgovoriti na ova pitanja čitatelja (iz komentara i foruma; to su iskustva ljudi, ne činjenice):',
+        ...(qs.length ? qs.map((q) => `- ${q}`) : ['- [zalijepi pitanja iz briefa]']),
+        '',
+        'Pravila:',
+        `- svaku brojku, cijenu i tvrdnju provjeri u izvorniku (${v('src') || 'službeni izvori'}) i navedi izvor s linkom; što ne možeš potvrditi, izostavi`,
+        '- ne prenosi rečenice iz komentara i ne navodi korisnička imena',
+        '- prva rečenica svakog odjeljka izravno odgovara na podnaslov; podnaslovi su pitanja koja ljudi stvarno postavljaju',
+        '- na početku odjeljak „Ukratko” s 3 do 5 natuknica, na kraju „Česta pitanja” s 5 do 6 pitanja',
+        '- kratki odlomci, konkretni koraci, primjeri i greške koje treba izbjeći',
+        '',
+        'Vizuali i dodaci (samo ako čitatelju pomažu):',
+        ...(vis.length ? vis : ['- bez dodatnih vizuala']),
+        '',
+        'Na kraju mi daj popis tvrdnji koje nisi uspio potvrditi i popis izvora koje si otvorio.',
+      ].join('\n');
+    };
+    p.querySelectorAll('input,select,textarea').forEach((x) => x.addEventListener('input', draw));
+    copyBtn(p.querySelector<HTMLButtonElement>('[data-e="copy"]')!, () => out.textContent ?? '', 'Kopiraj prompt');
+    draw();
+  }
+</script>
+
+<style is:global>
+  .bb-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 1.6em 0; background: var(--surface); }
+  .bb-eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .bb-title { margin: 0 0 6px; font-size: 1.2rem; }
+  .bb-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .bb-card h4 { font-size: 0.95rem; margin: 14px 0 6px; }
+  .bb-ta { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.95rem; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg, #fff); color: inherit; resize: vertical; }
+  .bb-row { display: flex; gap: 8px; margin: 8px 0; }
+  .bb-btn { font: inherit; font-size: 0.9rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg, #fff); color: inherit; cursor: pointer; }
+  .bb-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.9rem; color: var(--muted); margin: 10px 0 0; }
+  .bb-stats b { color: var(--text, inherit); font-size: 1.15rem; }
+  .bb-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 20px; }
+  .bb-cols ol { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+  .bb-cols li { margin-bottom: 6px; }
+  .bb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .bb-tag { font-size: 0.85rem; background: var(--bg-2, #eef1f5); border-radius: 999px; padding: 3px 10px; }
+  .bb-tag small { color: var(--muted); }
+  .bb-muted { color: var(--muted); }
+  .bb-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .bb-f { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+  .bb-f input, .bb-f select { font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg, #fff); color: var(--text, inherit); min-width: 0; width: 100%; box-sizing: border-box; }
+  .bb-wide { margin-bottom: 12px; }
+  .bb-checks { border: 0; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; }
+  .bb-checks legend { font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+  .bb-out { white-space: pre-wrap; background: #102b43; color: #e8eef5; border-radius: 10px; padding: 14px 16px; font: 0.85rem/1.5 ui-monospace, Menlo, monospace; margin: 8px 0; overflow-x: auto; }
+</style>

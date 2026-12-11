@@ -22,6 +22,7 @@ import BlogBolovi from './BlogBolovi.astro';
 import WebNetlifyEn from './WebNetlifyEn.astro';
 import BlogBoloviEn from './BlogBoloviEn.astro';
 import AiPortali from './AiPortali.astro';
+import Advent from './Advent.astro';
 import { getPosts, formatDate, readingTime, postUrl } from '../../lib/blog';
 import { site, team } from '../../lib/site';
 
@@ -195,6 +196,7 @@ const schema = [
       {post.body?.includes('data-embed="nf-') && (isEn ? <WebNetlifyEn /> : <WebNetlify />)}
       {post.body?.includes('data-embed="bb-') && (isEn ? <BlogBoloviEn /> : <BlogBolovi />)}
       {post.body?.includes('data-embed="aip-') && <AiPortali />}
+      {post.body?.includes('data-embed="adv-') && <Advent />}
       {/* Vidljiv FAQ iz frontmattera, osim ako ga članak već ima u tekstu */}
       {faq && !post.body?.includes(`## ${t.faq}`) && (
         <section class="article__faq" id={isEn ? 'faq' : 'cesta-pitanja'}>

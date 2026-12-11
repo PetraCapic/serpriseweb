@@ -1,0 +1,484 @@
+---
+// Interaktivni dodaci istraživanja „Advent u Hrvatskoj 2026.” (HR).
+// Svaki dio se seli na mjesto svog data-embed u tekstu:
+//   adv-karta     karta Hrvatske: veličina kruga = potražnja, klik otvara karticu grada
+//   adv-ljestvica ljestvica gradova (ukupno, na 1.000 stanovnika, rast)
+//   adv-krivulja  mjesečne pretrage i Google Trends za odabrani grad
+//   adv-strani    tko iz koje zemlje traži koji advent
+//   adv-europa    hrvatski adventi uz europske
+//   adv-ai        koje advente preporučuju ChatGPT i Googleov AI
+//   adv-mreze     reakcije na objave turističkih zajednica
+//   adv-objave    karusel najboljih objava
+//   adv-novac     javno objavljeni iznosi i trošak po pretrazi
+// Bez JavaScripta ljestvica, tablice i karusel ostaju vidljivi.
+import D from '../../data/advent-2026.json';
+
+const C: any[] = D.cities;
+const fmt = (n: number) => Math.round(n).toLocaleString('hr-HR');
+const top = C.slice(0, 25);
+const maxS = Math.max(...C.map((c) => c.s25));
+const r0 = (v: number) => 4 + Math.sqrt(v / maxS) * 30;
+const LBL = new Set(['Zagreb', 'Varaždin', 'Zadar', 'Split', 'Osijek', 'Karlovac', 'Pula', 'Poreč', 'Opatija', 'Dubrovnik', 'Šibenik', 'Slavonski Brod', 'Bjelovar']);
+
+// Strani interes: 14 gradova × 8 zemalja (zbroj studeni + prosinac 2025.)
+const CC = [['SI', 'Slovenija'], ['AT', 'Austrija'], ['DE', 'Njemačka'], ['IT', 'Italija'], ['HU', 'Mađarska'], ['UK', 'UK'], ['BA', 'BiH'], ['RS', 'Srbija']];
+const FO = C.filter((c) => c.fo);
+const foMax = Math.max(...FO.flatMap((c) => Object.values(c.fo) as number[]));
+
+// Europa
+const euHR = [
+  ['Ljubljana', 'advent ljubljana', D.eu_hr['advent ljubljana']?.dec25],
+  ['Graz', 'advent graz', D.eu_hr['advent graz']?.dec25],
+  ['Budimpešta', 'advent budimpešta', D.eu_hr['advent budimpešta']?.dec25],
+  ['Beč', 'advent beč', D.eu_hr['advent beč']?.dec25],
+].filter((x) => x[2]) as [string, string, number][];
+const hrDec = (c: string, kw: string) => [c, kw, C.find((x) => x.c === c)?.m['2025-12']] as [string, string, number];
+const euCmp = [...euHR, hrDec('Zagreb', 'advent zagreb i inačice'), hrDec('Varaždin', 'advent varaždin i inačice'), hrDec('Osijek', 'advent osijek i inačice')].sort((a, b) => b[2] - a[2]);
+const euW = [
+  ['Strasbourg', 'strasbourg christmas market', D.eu_w['strasbourg christmas market']?.dec25],
+  ['Beč', 'vienna christmas market', D.eu_w['vienna christmas market']?.dec25],
+  ['Köln', 'cologne christmas market', D.eu_w['cologne christmas market']?.dec25],
+  ['Prag', 'prague christmas market', D.eu_w['prague christmas market']?.dec25],
+  ['Salzburg', 'salzburg christmas market', D.eu_w['salzburg christmas market']?.dec25],
+  ['Budimpešta', 'budapest christmas market', D.eu_w['budapest christmas market']?.dec25],
+  ['Zagreb', 'zagreb christmas market', D.eu_w['zagreb christmas market']?.dec25],
+  ['Ljubljana', 'ljubljana christmas market', D.eu_w['ljubljana christmas market']?.dec25],
+  ['Graz', 'graz christmas market', D.eu_w['graz christmas market']?.dec25],
+].filter((x) => x[2]).sort((a: any, b: any) => b[2] - a[2]) as [string, string, number][];
+
+// AI
+const aiCnt: Record<string, number> = {};
+for (const [k, v] of Object.entries(D.ai.per) as [string, string[]][]) if (!k.endsWith('-7')) for (const c of v) aiCnt[c] = (aiCnt[c] || 0) + 1;
+const aiRows = C.slice(0, 20).map((c, i) => ({ c: c.c, rank: i + 1, ai: aiCnt[c.c] || 0 }));
+const ENG = [['chatgpt', 'ChatGPT'], ['aio', 'AI pregled'], ['aimode', 'AI Mode']];
+
+// Mreže: Instagram, medijan reakcija po objavi o adventu na 1.000 pratitelja
+const IG = D.acc.filter((a: any) => a.net === 'Instagram' && a.per1k != null && a.advent >= 5 && a.followers >= 1000).sort((a: any, b: any) => b.per1k - a.per1k);
+const FB = D.acc.filter((a: any) => a.net === 'Facebook' && a.advent >= 5).sort((a: any, b: any) => b.med - a.med);
+const igMax = Math.max(...IG.map((a: any) => a.per1k));
+
+// Novac: ručno složeno iz izvještaja, programa rada i medija; „cijeli” = iznos pokriva cijeli advent koliko je javno poznato
+const S = (c: string, y: number) => { const x = C.find((v) => v.c === c); return y === 2024 ? x.s24 : x.s25; };
+const NOV = [
+  { c: 'Dubrovnik', y: '2025./26.', eur: 1300000, sy: 2025, what: 'Zimski festival, ukupno (dio pokrivaju sponzori)', who: 'Grad, izjava za HRT', full: true, url: 'https://glashrvatske.hrt.hr/en/culture/dubrovnik-winter-festival-without-advent-stands-on-stradun-12442696' },
+  { c: 'Zagreb', y: '2025.', eur: 700000, sy: 2025, what: 'ukupni troškovi organizacije', who: 'direktorica TZ-a, izjava za HRT', full: true, url: 'https://glashrvatske.hrt.hr/en/culture/what-does-this-year-s-zagreb-advent-bring-it-s-returning-to-the-upper-town-12426172' },
+  { c: 'Šibenik', y: '2025.', eur: 451500, sy: 2025, what: 'Adventura, samo dio koji plaća Tvrđava kulture', who: 'financijski plan ustanove', full: false, url: 'https://www.tvrdjava-kulture.hr/media/33309/rebalans-i2025-obrazlozenje.pdf' },
+  { c: 'Samobor', y: '2025.', eur: 442909, sy: 2025, what: 'ukupni trošak Adventa', who: 'izvješće TZ-a', full: true, url: 'https://www.samobor.hr/storage/upload/doc_library/izvjesce_o_radu_tz_i_izvrsenju_programa_rada_za_2025_s_financijskim_izvjestajem_finalno_9210.pdf' },
+  { c: 'Osijek', y: '2024.', eur: 321971, sy: 2024, what: 'Advent i doček Nove godine, izvršenje (plan 2026.: 350.000 €)', who: 'izvješće TZ-a', full: true, url: 'https://www.tzosijek.hr/dokumenti/Izvje%C5%A1%C4%87e%20o%20izvr%C5%A1enju%20Godi%C5%A1njeg%20programa%20rada%20TZGO%20za%202024.%20godinu.pdf' },
+  { c: 'Velika Gorica', y: '2025.', eur: 312666, sy: 2025, what: 'Advent u Gorici, izvršenje', who: 'izvješće TZ-a', full: true, url: 'https://www.tzvg.hr/uploads/content/221/document/1/godinje_izvjece_za_2025.pdf' },
+  { c: 'Varaždin', y: '2025.', eur: 246645, sy: 2025, what: 'samo Grad: donacija TZ-u i potpore izlagačima', who: 'izvješće Grada', full: false, url: 'https://varazdin.hr/upload/2026/05/0307_izvjesce_o_izvrsenju_programa_za_poticanje_go_6a144c731d5b9.pdf' },
+  { c: 'Trogir', y: '2026. (plan)', eur: 229000, sy: 2025, what: 'Zimska Adventura i ukrašavanje grada', who: 'program rada TZ-a', full: true, url: 'https://api.visittrogir.hr/wp-content/uploads/2025/12/Program-rada-i-financijski-plan-TZG-Trogira-za-2026.pdf' },
+  { c: 'Rijeka', y: '2026.', eur: 193080, sy: 2025, what: 'samo Grad TZ-u za ukrase i rasvjetu', who: 'odluka gradonačelnika, Novi list', full: false, url: 'https://www.novilist.hr/?p=1782646' },
+  { c: 'Crikvenica', y: '2024.', eur: 170000, sy: 2024, what: 'cijeli program nakon što ga je preuzela TZ', who: 'rebalans programa TZ-a', full: true, url: 'https://rivieracrikvenica.com/sites/default/files/rebalans_2024_finalno.pdf' },
+  { c: 'Opatija', y: '2025. (plan)', eur: 93000, sy: 2025, what: 'samo dio TZ-a', who: 'program rada TZ-a', full: false, url: 'https://opatija-tourism.hr/storage/userfiles/files/Program%20rada%202025.pdf' },
+].map((r) => ({ ...r, s: S(r.c, r.sy), per: r.full ? r.eur / S(r.c, r.sy) : null }));
+
+const typ = (q: any) => (q.net === 'Instagram' ? 'Instagram' : 'Facebook') + ' · ' + q.type;
+---
+
+<section class="adv-card" data-adv="karta" aria-labelledby="adv-karta-t">
+  <p class="adv-eyebrow">Interaktivna karta</p>
+  <h3 class="adv-title" id="adv-karta-t">Koliko se traži advent u svakom gradu</h3>
+  <p class="adv-lead">Krug je veći što se advent više traži. Kliknite grad za njegovu karticu.</p>
+  <div class="adv-tabs" role="group" aria-label="Mjera na karti">
+    <button type="button" data-m="s25" aria-pressed="true">Ukupno</button>
+    <button type="button" data-m="p1k" aria-pressed="false">Na 1.000 stanovnika</button>
+    <button type="button" data-m="g" aria-pressed="false">Rast 2025.</button>
+    <button type="button" data-m="gn" aria-pressed="false">Studeni 2026.</button>
+  </div>
+  <div class="adv-mapwrap">
+    <svg viewBox={`0 0 ${D.map.W} ${D.map.H}`} class="adv-map" role="img" aria-label="Karta Hrvatske s krugovima za 48 gradova">
+      <path d={D.map.hr} class="adv-land" />
+      {C.filter((c) => c.xy).sort((a, b) => b.s25 - a.s25).map((c) => (
+        <g class="adv-dot" data-c={c.c} tabindex="0" role="button" aria-label={`${c.c}: ${fmt(c.s25)} pretraga`}>
+          <circle cx={c.xy[0]} cy={c.xy[1]} r={r0(c.s25)} />
+          {LBL.has(c.c) && <text x={c.xy[0] + r0(c.s25) + 3} y={c.xy[1] + 4}>{c.c}</text>}
+        </g>
+      ))}
+    </svg>
+    <div class="adv-legend" data-legend>Pretrage u studenom i prosincu 2025. (Google, Hrvatska)</div>
+  </div>
+  <label class="adv-sel">Ili odaberite grad
+    <select data-pick>
+      {[...C].sort((a, b) => a.c.localeCompare(b.c, 'hr')).map((c) => <option value={c.c} selected={c.c === 'Varaždin'}>{c.c}</option>)}
+    </select>
+  </label>
+  <div class="adv-city" data-city aria-live="polite"></div>
+  <p class="adv-note">Pretrage: Google Ads preko DataForSEO-a, zbroj svih inačica upita („advent zagreb”, „advent u zagrebu”, „zagreb advent 2025.” …), studeni + prosinac 2025. Stanovnici: DZS, popis 2021. Studeni 2026. uspoređen je sa studenim 2025.</p>
+</section>
+
+<section class="adv-card" data-adv="ljestvica" aria-labelledby="adv-lj-t">
+  <p class="adv-eyebrow">Ljestvica</p>
+  <h3 class="adv-title" id="adv-lj-t">25 najtraženijih adventa</h3>
+  <div class="adv-tabs" role="group" aria-label="Mjera">
+    <button type="button" data-m="s25" aria-pressed="true">Ukupno</button>
+    <button type="button" data-m="p1k" aria-pressed="false">Na 1.000 stanovnika</button>
+    <button type="button" data-m="g" aria-pressed="false">Rast 2025.</button>
+    <button type="button" data-m="gn" aria-pressed="false">Studeni 2026.</button>
+  </div>
+  <ol class="adv-bars" data-bars>
+    {top.map((c) => (
+      <li><span>{c.c}</span><span class="adv-bar"><i style={`width:${(c.s25 / maxS) * 100}%`}></i></span><b>{fmt(c.s25)}</b></li>
+    ))}
+  </ol>
+  <p class="adv-note" data-ljnote>Pretrage u studenom i prosincu 2025.</p>
+</section>
+
+<section class="adv-card" data-adv="krivulja" aria-labelledby="adv-kr-t">
+  <p class="adv-eyebrow">Kroz vrijeme</p>
+  <h3 class="adv-title" id="adv-kr-t">Kad ljudi počnu tražiti advent i raste li interes</h3>
+  <div class="adv-form">
+    <label class="adv-sel">Grad
+      <select data-a>{C.slice(0, 30).map((c) => <option selected={c.c === 'Split'}>{c.c}</option>)}</select>
+    </label>
+    <label class="adv-sel">Usporedi s
+      <select data-b><option value="">(ništa)</option>{C.slice(0, 30).map((c) => <option selected={c.c === 'Zagreb'}>{c.c}</option>)}</select>
+    </label>
+  </div>
+  <div class="adv-plot" data-line></div>
+  <h4>Google Trends: prosinac svake godine <small>(100 = najjači prosinac tog grada od 2021.; 2026. do 10.12.)</small></h4>
+  <div class="adv-trends" data-trends></div>
+  <p class="adv-note">Crta: mjesečne pretrage iz Google Adsa (zaokružene). Trends pokazuje odnos unutar istog grada, ne između gradova.</p>
+</section>
+
+<section class="adv-card" data-adv="strani" aria-labelledby="adv-st-t">
+  <p class="adv-eyebrow">Inozemstvo</p>
+  <h3 class="adv-title" id="adv-st-t">Tko iz koje zemlje traži koji hrvatski advent</h3>
+  <p class="adv-lead">Pretrage u studenom i prosincu 2025., na jezicima tih zemalja i na engleskom. Tamnije polje = više pretraga.</p>
+  <div class="adv-scroll">
+    <table class="adv-heat">
+      <thead><tr><th>Grad</th>{CC.map(([k, n]) => <th title={n}>{k}</th>)}</tr></thead>
+      <tbody>
+        {FO.map((c) => (
+          <tr><th>{c.c}</th>{CC.map(([k]) => { const v = c.fo[k] || 0; return <td style={`--a:${Math.sqrt(v / foMax).toFixed(3)}`} title={`${c.c}, ${k}: ${fmt(v)}`}>{v >= 1000 ? (v / 1000).toFixed(1).replace('.', ',') + ' tis.' : fmt(v)}</td>; })}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="adv-note">SI Slovenija, AT Austrija, DE Njemačka, IT Italija, HU Mađarska, UK Ujedinjeno Kraljevstvo, BA BiH, RS Srbija. Google Ads preko DataForSEO-a.</p>
+</section>
+
+<section class="adv-card" data-adv="europa" aria-labelledby="adv-eu-t">
+  <p class="adv-eyebrow">Europa</p>
+  <h3 class="adv-title" id="adv-eu-t">Hrvatski adventi uz europske</h3>
+  <div class="adv-cols">
+    <div>
+      <h4>Što Hrvati traže u prosincu <small>(pretrage iz Hrvatske, prosinac 2025.)</small></h4>
+      <ol class="adv-mini">
+        {euCmp.map(([c, kw, v]) => <li class={['Zagreb', 'Varaždin', 'Osijek'].includes(c) ? 'is-hr' : ''}><span>{c} <small>{kw}</small></span><b>{fmt(v)}</b><i style={`width:${(v / euCmp[0][2]) * 100}%`}></i></li>)}
+      </ol>
+    </div>
+    <div>
+      <h4>Što traži svijet <small>(„… christmas market”, sve zemlje, prosinac 2025.)</small></h4>
+      <ol class="adv-mini">
+        {euW.map(([c, kw, v]) => <li class={c === 'Zagreb' ? 'is-hr' : ''}><span>{c} <small>{kw}</small></span><b>{fmt(v)}</b><i style={`width:${(v / euW[0][2]) * 100}%`}></i></li>)}
+      </ol>
+    </div>
+  </div>
+  <p class="adv-note">Svjetske brojke su samo za engleski upit. „Advent zagreb” u svijetu ima još {fmt(D.eu_w['advent zagreb']?.dec25 || 0)} pretraga u prosincu 2025., „weihnachtsmarkt wien” {fmt(D.eu_w['weihnachtsmarkt wien']?.dec25 || 0)}.</p>
+</section>
+
+<section class="adv-card" data-adv="ai" aria-labelledby="adv-ai-t">
+  <p class="adv-eyebrow">AI preporuke</p>
+  <h3 class="adv-title" id="adv-ai-t">Koje advente preporučuju ChatGPT i Googleov AI</h3>
+  <p class="adv-lead">U koliko je od {D.ai.n} AI odgovora grad spomenut (7 pitanja o adventima u Hrvatskoj, tri alata), uz mjesto po pretragama.</p>
+  <ol class="adv-bars adv-bars--ai">
+    {aiRows.map((r) => <li><span>{r.c}</span><span class="adv-bar"><i style={`width:${(r.ai / D.ai.n) * 100}%`}></i></span><b>{r.ai}</b><small>pretrage #{r.rank}</small></li>)}
+  </ol>
+  <label class="adv-sel">Pogledajte odgovore za pitanje
+    <select data-q>{D.ai.q.map((q: string, i: number) => <option value={i}>{q}</option>)}</select>
+  </label>
+  <div class="adv-qa" data-qa></div>
+  <p class="adv-note">Upiti poslani 11.12.2026. preko DataForSEO-a (chatgpt.com, Google AI pregled, Google AI Mode; Hrvatska, hrvatski). Za dva upita Google nije prikazao AI odgovor. Gradovi su navedeni redom kojim se pojavljuju u odgovoru.</p>
+</section>
+
+<section class="adv-card" data-adv="mreze" aria-labelledby="adv-mr-t">
+  <p class="adv-eyebrow">Društvene mreže</p>
+  <h3 class="adv-title" id="adv-mr-t">Čije objave o adventu ljudi najviše prate</h3>
+  <p class="adv-lead">Instagram: medijan reakcija (lajkovi + komentari) po objavi o adventu, na 1.000 pratitelja. Objave od 1.11.2026. do 11.12.2026.</p>
+  <ol class="adv-bars adv-bars--ig">
+    {IG.map((a: any) => <li class={a.eu ? 'is-eu' : ''}><span>{a.city} <small>@{a.acc}</small></span><span class="adv-bar"><i style={`width:${(a.per1k / igMax) * 100}%`}></i></span><b>{String(a.per1k).replace('.', ',')}</b><small>{fmt(a.followers)} prat. · {a.advent} obj.</small></li>)}
+  </ol>
+  <p class="adv-note">Sivo: europski gradovi za usporedbu. Uključeni su računi s barem 1.000 pratitelja i 5 objava o adventu. Manji računi uvijek imaju više reakcija po pratitelju, pa ljestvicu čitajte zajedno s veličinom računa.</p>
+  <h4>Facebook: medijan reakcija po objavi o adventu <small>(lajkovi + komentari + dijeljenja; zadnjih do 40 objava)</small></h4>
+  <div class="adv-scroll">
+    <table class="adv-t">
+      <thead><tr><th>Stranica</th><th>Grad</th><th>Objave o adventu</th><th>Medijan</th><th>Najbolja</th></tr></thead>
+      <tbody>{FB.map((a: any) => <tr class={a.eu ? 'is-eu' : ''}><td>{a.acc}</td><td>{a.city}</td><td>{a.advent}</td><td>{fmt(a.med)}</td><td>{fmt(a.best)}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="adv-note">Doseg (koliko je ljudi vidjelo objavu) nije javan; vide ga samo vlasnici stranica. Zato mjerimo javne reakcije. Prikupljeno preko Apifyja 11.12.2026.</p>
+</section>
+
+<section class="adv-card" data-adv="objave" aria-labelledby="adv-ob-t">
+  <p class="adv-eyebrow">Najbolje objave</p>
+  <h3 class="adv-title" id="adv-ob-t">12 objava o adventu s najviše reakcija</h3>
+  <p class="adv-lead">Službeni računi hrvatskih turističkih zajednica i adventa, od 1.11.2026. Najviše dvije po računu.</p>
+  <div class="adv-car" data-car>
+    <button type="button" class="adv-car__btn" data-dir="-1" aria-label="Prethodna">‹</button>
+    <ol class="adv-car__track" data-track>
+      {D.car.map((q: any, i: number) => (
+        <li class="adv-post">
+          <p class="adv-post__top"><b>#{i + 1} {q.city}</b><small>{typ(q)} · {q.date.split('-').reverse().join('.')}.</small></p>
+          <p class="adv-post__acc">{q.net === 'Instagram' ? '@' : ''}{q.acc}</p>
+          <p class="adv-post__txt">{q.text.length > 160 ? q.text.slice(0, 157) + '…' : q.text}</p>
+          <dl class="adv-post__m">
+            <div><dt>Lajkovi</dt><dd>{fmt(q.likes)}</dd></div>
+            <div><dt>Komentari</dt><dd>{fmt(q.comments)}</dd></div>
+            {q.shares != null && <div><dt>Dijeljenja</dt><dd>{fmt(q.shares)}</dd></div>}
+            {q.views && <div><dt>Pregledi</dt><dd>{fmt(q.views)}</dd></div>}
+          </dl>
+          <a href={q.url} target="_blank" rel="noopener nofollow">Otvori objavu ↗</a>
+        </li>
+      ))}
+    </ol>
+    <button type="button" class="adv-car__btn" data-dir="1" aria-label="Sljedeća">›</button>
+  </div>
+  <p class="adv-note">Prikazujemo tekst i brojke, a fotografije i videa ostaju na izvornim objavama.</p>
+</section>
+
+<section class="adv-card" data-adv="novac" aria-labelledby="adv-no-t">
+  <p class="adv-eyebrow">Novac</p>
+  <h3 class="adv-title" id="adv-no-t">Javno objavljeni iznosi za advent</h3>
+  <p class="adv-lead">Samo iznosi koje smo našli u izvješćima, programima rada, proračunima ili izjavama. Iznosi ne pokrivaju uvijek isto, pa trošak po pretrazi računamo samo gdje iznos pokriva cijeli advent.</p>
+  <div class="adv-scroll">
+    <table class="adv-t">
+      <thead><tr><th>Grad</th><th>Godina</th><th>Iznos</th><th>Što pokriva</th><th>€ po pretrazi</th></tr></thead>
+      <tbody>
+        {NOV.map((r) => (
+          <tr><td>{r.c}</td><td>{r.y}</td><td>{fmt(r.eur)} €</td><td>{r.what} <small><a href={r.url} target="_blank" rel="noopener">{r.who}</a></small></td><td>{r.per ? r.per.toFixed(1).replace('.', ',') + ' €' : <span class="adv-muted">dio troška</span>}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="adv-note">€ po pretrazi = iznos ÷ pretrage u studenom i prosincu iste godine (za plan 2026. uzete su pretrage 2025.). To nije ocjena uspjeha: advent posjećuju i ljudi koji ga nikad ne traže na Googleu.</p>
+</section>
+
+<script define:vars={{ C, D_ai: D.ai, maxS }}>
+  const $ = (r, s) => r.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const fmt = (n) => Math.round(n).toLocaleString('hr-HR');
+  const pct = (n) => (n > 0 ? '+' : '') + n + ' %';
+  const by = Object.fromEntries(C.map((c) => [c.c, c]));
+  document.querySelectorAll('[data-adv]').forEach((el) => {
+    const slot = document.querySelector(`[data-embed="adv-${el.dataset.adv}"]`);
+    if (slot) slot.replaceWith(el); else el.remove();
+  });
+  const press = (g, b) => g.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  const M = {
+    s25: { l: 'Pretrage u studenom i prosincu 2025.', f: (c) => c.s25, v: (c) => fmt(c.s25) },
+    p1k: { l: 'Pretrage na 1.000 stanovnika (studeni i prosinac 2025.)', f: (c) => c.p1k, v: (c) => fmt(c.p1k) },
+    g: { l: 'Promjena pretraga: studeni i prosinac 2025. prema 2024.', f: (c) => c.g, v: (c) => pct(c.g) },
+    gn: { l: 'Promjena pretraga: studeni 2026. prema studenom 2025.', f: (c) => c.gn, v: (c) => pct(c.gn) },
+  };
+  const spark = (m, w = 300, h = 60) => {
+    const ks = Object.keys(m).filter((k) => k >= '2023-01'), vs = ks.map((k) => m[k] || 0), mx = Math.max(...vs) || 1;
+    const pts = vs.map((v, i) => `${(i / (vs.length - 1)) * w},${h - 4 - (v / mx) * (h - 8)}`).join(' ');
+    return `<svg viewBox="0 0 ${w} ${h}" class="adv-spark" aria-hidden="true"><polyline points="${pts}" /></svg>`;
+  };
+
+  // Karta
+  const k = document.querySelector('[data-adv="karta"]');
+  if (k) {
+    const bt = [...k.querySelectorAll('[data-m]')], dots = [...k.querySelectorAll('.adv-dot')];
+    const card = $(k, '[data-city]'), pick = $(k, '[data-pick]');
+    const show = (name) => {
+      const c = by[name]; if (!c) return;
+      dots.forEach((d) => d.classList.toggle('is-on', d.dataset.c === name));
+      pick.value = name;
+      const rank = [...C].sort((a, b) => b.s25 - a.s25).findIndex((x) => x.c === name) + 1;
+      const fo = c.fo ? Object.entries(c.fo).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k2, v]) => `${k2} ${fmt(v)}`).join(', ') : null;
+      const bud = c.bud ? c.bud.map((b) => `${b.y}: ${fmt(b.eur)} €`).join('; ') : null;
+      card.innerHTML = `<h4>${esc(c.c)} <small>#${rank} po pretragama</small></h4>
+        <dl class="adv-kv">
+          <div><dt>Pretrage XI–XII 2025.</dt><dd>${fmt(c.s25)}</dd></div>
+          <div><dt>Na 1.000 stanovnika</dt><dd>${c.p1k != null ? fmt(c.p1k) : '–'}</dd></div>
+          <div><dt>2025. prema 2024.</dt><dd>${c.g != null ? pct(c.g) : '–'}</dd></div>
+          <div><dt>Studeni 2026. prema 2025.</dt><dd>${c.gn != null ? pct(c.gn) : '–'}</dd></div>
+          <div><dt>AI odgovori (od ${D_ai.n})</dt><dd>${c.ai}</dd></div>
+          ${c.serp ? `<div><dt>Prvi na Googleu za „advent ${esc(c.c.toLowerCase())}”</dt><dd>${esc(c.serp[0])}${c.serp[1] ? ' (službena)' : ''}</dd></div>` : ''}
+          ${fo ? `<div><dt>Najviše stranih pretraga</dt><dd>${fo}</dd></div>` : ''}
+          ${c.pos ? `<div><dt>Posjećenost</dt><dd>${esc(c.pos[0])} <a href="${esc(c.pos[2])}" target="_blank" rel="noopener">${esc(c.pos[1])}</a></dd></div>` : ''}
+          ${bud ? `<div><dt>Javni iznosi</dt><dd>${bud} <small>(vidi tablicu „Novac”)</small></dd></div>` : ''}
+        </dl>
+        <p class="adv-muted">Mjesečne pretrage od 2023.</p>${spark(c.m)}`;
+    };
+    const draw = (m) => {
+      const mm = M[m], vals = C.map(mm.f).filter((v) => v != null), mx = Math.max(...vals.map(Math.abs)) || 1;
+      dots.forEach((d) => {
+        const c = by[d.dataset.c], v = mm.f(c), circ = d.querySelector('circle'), t = d.querySelector('text');
+        const size = m === 's25' || m === 'p1k' ? v : c.s25, smax = m === 'p1k' ? mx : maxS;
+        const r = 4 + Math.sqrt(Math.max(size || 0, 0) / smax) * 30;
+        circ.setAttribute('r', r.toFixed(1));
+        if (t) t.setAttribute('x', (+circ.getAttribute('cx') + r + 3).toFixed(1));
+        d.classList.toggle('is-up', (m === 'g' || m === 'gn') && v > 5);
+        d.classList.toggle('is-down', (m === 'g' || m === 'gn') && v < -5);
+        d.setAttribute('aria-label', `${c.c}: ${v != null ? mm.v(c) : 'nema podatka'}`);
+      });
+      $(k, '[data-legend]').innerHTML = esc(mm.l) + (m === 'g' || m === 'gn' ? ' · <span class="adv-up">zeleno: rast</span>, <span class="adv-down">crveno: pad</span>, veličina: ukupne pretrage' : '');
+    };
+    bt.forEach((b) => b.addEventListener('click', () => { press(bt, b); draw(b.dataset.m); }));
+    dots.forEach((d) => {
+      d.addEventListener('click', () => show(d.dataset.c));
+      d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(d.dataset.c); } });
+    });
+    pick.addEventListener('change', () => show(pick.value));
+    show('Varaždin');
+  }
+
+  // Ljestvica
+  const lj = document.querySelector('[data-adv="ljestvica"]');
+  if (lj) {
+    const bt = [...lj.querySelectorAll('[data-m]')];
+    const top = [...C].sort((a, b) => b.s25 - a.s25).slice(0, 25);
+    const draw = (m) => {
+      const mm = M[m], rows = [...top].filter((c) => mm.f(c) != null).sort((a, b) => mm.f(b) - mm.f(a));
+      const mx = Math.max(...rows.map((c) => Math.abs(mm.f(c)))) || 1;
+      $(lj, '[data-bars]').innerHTML = rows.map((c) => { const v = mm.f(c); return `<li class="${v < 0 ? 'is-neg' : ''}"><span>${esc(c.c)}</span><span class="adv-bar"><i style="width:${(Math.abs(v) / mx) * 100}%"></i></span><b>${mm.v(c)}</b></li>`; }).join('');
+      $(lj, '[data-ljnote]').textContent = mm.l + '. Ljestvica uključuje 25 gradova s najviše pretraga.';
+    };
+    bt.forEach((b) => b.addEventListener('click', () => { press(bt, b); draw(b.dataset.m); }));
+  }
+
+  // Krivulja
+  const kr = document.querySelector('[data-adv="krivulja"]');
+  if (kr) {
+    const sa = $(kr, '[data-a]'), sb = $(kr, '[data-b]');
+    const draw = () => {
+      const A = by[sa.value], B = sb.value && sb.value !== sa.value ? by[sb.value] : null;
+      const ks = Object.keys(A.m).filter((x) => x >= '2023-01').sort();
+      const W = 640, H = 240, L = 52, R = 12, T = 12, Bm = 28;
+      const mx = Math.max(...ks.map((x) => Math.max(A.m[x] || 0, B ? B.m[x] || 0 : 0))) || 1;
+      const sx = (i) => L + (i / (ks.length - 1)) * (W - L - R), sy = (v) => T + (1 - v / mx) * (H - T - Bm);
+      const line = (c, cls) => `<polyline class="${cls}" points="${ks.map((x, i) => `${sx(i).toFixed(1)},${sy(c.m[x] || 0).toFixed(1)}`).join(' ')}" />`;
+      const grid = [0, 0.5, 1].map((f) => `<line x1="${L}" x2="${W - R}" y1="${sy(mx * f)}" y2="${sy(mx * f)}" class="adv-grid"/><text x="${L - 6}" y="${sy(mx * f) + 4}" text-anchor="end" class="adv-ax">${fmt(mx * f)}</text>`).join('');
+      const yrs = ks.map((x, i) => (x.endsWith('-01') ? `<text x="${sx(i)}" y="${H - 8}" class="adv-ax">${x.slice(0, 4)}.</text>` : '')).join('');
+      $(kr, '[data-line]').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mjesečne pretrage za advent: ${esc(A.c)}${B ? ' i ' + esc(B.c) : ''}">${grid}${yrs}${B ? line(B, 'adv-l2') : ''}${line(A, 'adv-l1')}</svg>
+        <p class="adv-key"><span class="adv-k1"></span>${esc(A.c)} ${B ? `<span class="adv-k2"></span>${esc(B.c)}` : ''}</p>`;
+      const tr = (c) => !c.tr ? '<p class="adv-muted">Za ovaj grad Trends nema dovoljno podataka.</p>' :
+        `<ol class="adv-tbar">${[2021, 2022, 2023, 2024, 2025, 2026].map((y) => { const v = c.tr[`${y}-12`]; return `<li><i style="height:${v || 0}%"></i><b>${v ?? '–'}</b><small>${y}.</small></li>`; }).join('')}</ol>`;
+      $(kr, '[data-trends]').innerHTML = `<div><h5>${esc(A.c)}</h5>${tr(A)}</div>${B ? `<div><h5>${esc(B.c)}</h5>${tr(B)}</div>` : ''}`;
+    };
+    sa.addEventListener('change', draw); sb.addEventListener('change', draw); draw();
+  }
+
+  // AI odgovori po pitanju
+  const ai = document.querySelector('[data-adv="ai"]');
+  if (ai) {
+    const sq = $(ai, '[data-q]');
+    const E = [['chatgpt', 'ChatGPT'], ['aio', 'AI pregled'], ['aimode', 'AI Mode']];
+    const draw = () => {
+      const i = sq.value;
+      $(ai, '[data-qa]').innerHTML = `<dl class="adv-qa__dl">${E.map(([k2, l]) => { const v = D_ai.per[`${k2}-${i}`] || []; return `<dt>${l}</dt><dd>${v.length ? v.map((c) => `<span class="adv-chip">${esc(c)}</span>`).join('') : '<span class="adv-muted">nema AI odgovora</span>'}</dd>`; }).join('')}</dl>`;
+    };
+    sq.addEventListener('change', draw); draw();
+  }
+
+  // Karusel
+  const car = document.querySelector('[data-adv="objave"]');
+  if (car) {
+    const tr = $(car, '[data-track]');
+    car.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => {
+      const w = tr.querySelector('li')?.getBoundingClientRect().width || 280;
+      tr.scrollBy({ left: +b.dataset.dir * (w + 12), behavior: 'smooth' });
+    }));
+  }
+</script>
+
+<style is:global>
+  .adv-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 1.6em 0; background: var(--surface); }
+  .adv-eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .adv-title { margin: 0 0 6px; font-size: 1.2rem; }
+  .adv-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .adv-note { font-size: 0.82rem; color: var(--muted); margin: 12px 0 0; }
+  .adv-muted { color: var(--muted); }
+  .adv-card h4 { font-size: 0.95rem; margin: 14px 0 8px; }
+  .adv-card h4 small { color: var(--muted); font-weight: 400; }
+  .adv-card h5 { font-size: 0.85rem; margin: 0 0 4px; }
+  .adv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .adv-tabs button { font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .adv-tabs button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .adv-mapwrap { position: relative; }
+  .adv-map { width: 100%; height: auto; display: block; max-height: 560px; }
+  .adv-land { fill: var(--bg-2); stroke: #c9d3e0; stroke-width: 1; }
+  .adv-dot { cursor: pointer; outline: none; }
+  .adv-dot circle { fill: var(--accent); fill-opacity: 0.55; stroke: #fff; stroke-width: 1.2; transition: r 0.35s, fill 0.2s; }
+  .adv-dot text { font-size: 12px; fill: var(--text); font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
+  .adv-dot.is-up circle { fill: var(--ok); }
+  .adv-dot.is-down circle { fill: #c0392b; }
+  .adv-dot:hover circle, .adv-dot:focus-visible circle { fill-opacity: 0.9; }
+  .adv-dot.is-on circle { fill-opacity: 0.95; stroke: var(--navy); stroke-width: 2.5; }
+  .adv-legend { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .adv-up { color: var(--ok); font-weight: 600; } .adv-down { color: #c0392b; font-weight: 600; }
+  .adv-sel { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); font-weight: 500; margin: 10px 0; }
+  .adv-sel select { font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); width: 100%; min-width: 0; box-sizing: border-box; }
+  .adv-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 12px; }
+  .adv-city { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--bg-2); }
+  .adv-city h4 { margin: 0 0 8px; font-size: 1.05rem; }
+  .adv-kv { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 16px; }
+  .adv-kv div { min-width: 0; }
+  .adv-kv dt { font-size: 0.75rem; color: var(--muted); }
+  .adv-kv dd { margin: 0; font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
+  .adv-kv dd a, .adv-kv dd small { font-weight: 400; font-size: 0.8rem; }
+  .adv-city p { margin: 10px 0 2px; font-size: 0.8rem; }
+  .adv-spark { width: 100%; max-width: 420px; height: 60px; display: block; }
+  .adv-spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .adv-card .adv-bars { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+  .adv-card .adv-bars li { margin: 0; display: grid; grid-template-columns: minmax(90px, 140px) 1fr 70px; align-items: center; gap: 8px; font-size: 0.88rem; }
+  .adv-card .adv-bars--ai li, .adv-card .adv-bars--ig li { grid-template-columns: minmax(90px, 200px) 1fr 44px 120px; }
+  .adv-bars li span small { color: var(--muted); font-size: 0.75rem; display: block; overflow-wrap: anywhere; }
+  .adv-bars li > small { color: var(--muted); font-size: 0.78rem; }
+  .adv-bars b { text-align: right; font-variant-numeric: tabular-nums; }
+  .adv-bar { background: var(--bg-2); border-radius: 4px; height: 14px; overflow: hidden; }
+  .adv-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.3s; }
+  .adv-bars li.is-neg .adv-bar i { background: #9fb1c4; }
+  .adv-bars li.is-eu .adv-bar i { background: #9fb1c4; }
+  @media (max-width: 560px) {
+    .adv-card .adv-bars--ai li, .adv-card .adv-bars--ig li { grid-template-columns: minmax(80px, 130px) 1fr 40px; }
+    .adv-bars li > small { display: none; }
+  }
+  .adv-plot svg { width: 100%; height: auto; display: block; }
+  .adv-grid { stroke: var(--border); }
+  .adv-ax { font-size: 11px; fill: var(--muted); }
+  .adv-l1 { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+  .adv-l2 { fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-dasharray: 4 3; }
+  .adv-key { font-size: 0.82rem; display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; margin: 4px 0 0; }
+  .adv-k1, .adv-k2 { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid var(--accent); margin-right: 4px; }
+  .adv-k2 { border-top: 2px dashed var(--navy); }
+  .adv-trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; }
+  .adv-card .adv-tbar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; height: 110px; }
+  .adv-tbar li { margin: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 0.75rem; }
+  .adv-tbar i { display: block; width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 1px; }
+  .adv-tbar li:last-child i { background: repeating-linear-gradient(45deg, var(--accent), var(--accent) 3px, #e98f8f 3px, #e98f8f 6px); }
+  .adv-tbar small { color: var(--muted); }
+  .adv-scroll { overflow-x: auto; }
+  .adv-heat { border-collapse: separate; border-spacing: 3px; font-size: 0.8rem; min-width: 560px; width: 100%; }
+  .adv-heat th { text-align: left; font-weight: 600; padding: 4px 6px; white-space: nowrap; }
+  .adv-heat thead th { text-align: center; color: var(--muted); }
+  .adv-heat td { text-align: center; padding: 6px 4px; border-radius: 4px; background: rgba(186, 37, 37, var(--a)); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .adv-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px; }
+  .adv-card .adv-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .adv-card .adv-mini li { margin: 0; display: grid; grid-template-columns: 1fr 64px; grid-template-areas: 'l v' 'b b'; gap: 2px 8px; font-size: 0.85rem; }
+  .adv-mini li span { grid-area: l; } .adv-mini li span small { color: var(--muted); font-size: 0.74rem; }
+  .adv-mini li b { grid-area: v; text-align: right; font-variant-numeric: tabular-nums; }
+  .adv-mini li i { grid-area: b; display: block; height: 8px; border-radius: 4px; background: #9fb1c4; min-width: 2px; }
+  .adv-mini li.is-hr i { background: var(--accent); }
+  .adv-qa__dl { margin: 0; display: grid; grid-template-columns: 90px 1fr; gap: 6px 10px; font-size: 0.85rem; }
+  .adv-qa__dl dt { color: var(--muted); } .adv-qa__dl dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .adv-chip { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 9px; font-size: 0.8rem; font-weight: 600; }
+  .adv-t { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 520px; }
+  .adv-t th, .adv-t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .adv-t td small { display: block; color: var(--muted); font-size: 0.75rem; }
+  .adv-t tr.is-eu td { color: var(--muted); }
+  .adv-car { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 6px; }
+  .adv-car__btn { font: inherit; font-size: 1.4rem; line-height: 1; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .adv-card .adv-car__track { list-style: none; margin: 0; padding: 4px 2px 10px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; min-width: 0; }
+  .adv-post { margin: 0; scroll-snap-align: start; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg); display: flex; flex-direction: column; gap: 6px; }
+  .adv-post p { margin: 0; }
+  .adv-post__top { display: flex; flex-direction: column; } .adv-post__top small, .adv-post__acc { color: var(--muted); font-size: 0.78rem; overflow-wrap: anywhere; }
+  .adv-post__txt { font-size: 0.86rem; flex: 1; overflow-wrap: anywhere; }
+  .adv-post__m { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 10px; }
+  .adv-post__m dt { font-size: 0.72rem; color: var(--muted); } .adv-post__m dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .adv-post a { font-size: 0.85rem; font-weight: 600; }
+  @media (max-width: 520px) { .adv-car { grid-template-columns: 1fr; } .adv-car__btn { display: none; } }
+</style>

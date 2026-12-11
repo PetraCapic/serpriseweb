@@ -1,0 +1,427 @@
+---
+// Interaktivni dodaci istraživanja „Koje hrvatske portale citiraju ChatGPT i Google AI” (HR).
+// Svaki dio se seli na svoje mjesto u tekstu:
+//   <div data-embed="aip-ljestvica"></div>  ljestvica portala s izborom alata i mjere
+//   <div data-embed="aip-scatter"></div>    AI citati prema prometu, linkovima ili DR-u
+//   <div data-embed="aip-izvori"></div>     koje vrste izvora AI alati citiraju
+//   <div data-embed="aip-teme"></div>       tko drži koju temu
+//   <div data-embed="aip-pitanja"></div>    pretraživač svih 302 pitanja (podaci se učitavaju tek na zahtjev)
+//   <div data-embed="aip-robots"></div>     provjera robots.txt za AI crawlere (radi u pregledniku)
+// Bez JavaScripta ljestvica i graf ostaju vidljivi (SVG i HTML), a tablice u tekstu ostaju obične tablice.
+import data from '../../data/ai-portali.json';
+
+const P = data.portals;
+const fmt = (n: number) => n.toLocaleString('hr-HR');
+const E = [
+  { k: 'tot', l: 'Svi alati' },
+  { k: 'gpt', l: 'ChatGPT' },
+  { k: 'aio', l: 'AI pregled' },
+  { k: 'aim', l: 'AI Mode' },
+] as const;
+const nAns = data.nans.chatgpt + data.nans.aio + data.nans.aimode;
+
+// Spearmanova korelacija (rangovi s prosjekom za izjednačene vrijednosti), za oznake na grafu.
+const rank = (v: number[]) => {
+  const s = v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]);
+  const r = new Array(v.length).fill(0);
+  for (let i = 0; i < s.length; ) {
+    let j = i;
+    while (j + 1 < s.length && s[j + 1][0] === s[i][0]) j++;
+    for (let k = i; k <= j; k++) r[s[k][1]] = (i + j) / 2;
+    i = j + 1;
+  }
+  return r;
+};
+const pear = (a: number[], b: number[]) => {
+  const n = a.length, ma = a.reduce((x, y) => x + y) / n, mb = b.reduce((x, y) => x + y) / n;
+  let c = 0, va = 0, vb = 0;
+  for (let i = 0; i < n; i++) { c += (a[i] - ma) * (b[i] - mb); va += (a[i] - ma) ** 2; vb += (b[i] - mb) ** 2; }
+  return c / Math.sqrt(va * vb);
+};
+const sp = (k: string) => pear(rank(P.map((p: any) => p[k])), rank(P.map((p) => p.tot)));
+const X = [
+  { k: 'tr', l: 'Promet', axis: 'Organski promet mjesečno (Ahrefs, log. skala)', log: true },
+  { k: 'rd', l: 'Domene koje linkaju', axis: 'Domene koje linkaju, bez spama (DataForSEO, log. skala)', log: true },
+  { k: 'rdq', l: 'Domene s 1.000+ posjeta', axis: 'Domene koje linkaju i imaju 1.000+ posjeta mjesečno (log. skala)', log: true },
+  { k: 'dr', l: 'Domain Rating', axis: 'Domain Rating (Ahrefs)', log: false },
+].map((x) => ({ ...x, r: sp(x.k) }));
+
+// Graf: dimenzije i skale za početni prikaz (promet); JS ga crta ponovno za druge mjere.
+const W = 640, H = 380, L = 46, R = 84, T = 16, B = 44;
+const anchorEnd = (x: number) => x > W - 40;
+const yMax = Math.ceil(Math.max(...P.map((p) => p.tot)) / 50) * 50;
+const sx = (v: number, k: string) => {
+  const vals = P.map((p: any) => p[k]);
+  const log = k !== 'dr';
+  const lo = log ? Math.log10(Math.min(...vals) * 0.8) : 40, hi = log ? Math.log10(Math.max(...vals) * 1.2) : 95;
+  const x = log ? Math.log10(v) : v;
+  return L + ((x - lo) / (hi - lo)) * (W - L - R);
+};
+const sy = (v: number) => T + (1 - v / yMax) * (H - T - B);
+// Imena samo uz portale o kojima tekst govori; ostali imaju ime u oblačiću (title).
+const LABEL = ['index.hr', 'jutarnji.hr', 'tportal.hr', '24sata.hr', 'vecernji.hr', 'hrt.hr', 'story.hr', 'krenizdravo.dnevnik.hr', 'net.hr', 'dnevnik.hr', 'n1info.hr'];
+
+const CAT = [
+  { k: 'top20', l: '20 najvećih portala' },
+  { k: 'media', l: 'Ostali hrvatski mediji' },
+  { k: 'inst', l: 'Institucije (vlada, zavodi, HZZO…)' },
+  { k: 'wiki', l: 'Wikipedia' },
+  { k: 'social', l: 'Društvene mreže' },
+  { k: 'other', l: 'Ostalo (blogovi, trgovine, strani webovi)' },
+  { k: 'none', l: 'Bez ijednog izvora' },
+];
+const ENG = [
+  { k: 'chatgpt', l: 'ChatGPT' },
+  { k: 'aio', l: 'Google AI pregled' },
+  { k: 'aimode', l: 'Google AI Mode' },
+];
+const pct = (a: number, b: number) => Math.round((a / b) * 100);
+const themes = data.themes.filter((t: string) => data.thn[t] >= 40);
+---
+<section class="aip-card" data-aip="ljestvica">
+  <p class="aip-eyebrow">Ljestvica · 20 portala</p>
+  <h3 class="aip-title">Koliko je puta koji portal citiran u AI odgovorima</h3>
+  <p class="aip-lead">Broj odgovora u kojima je portal naveden kao izvor, od {fmt(nAns)} odgovora na 302 pitanja (dva kruga). Odaberite alat ili prebacite na citate na 100.000 posjeta, da veličina portala ne odlučuje.</p>
+  <div class="aip-tabs" role="group" aria-label="Alat">
+    {E.map((e, i) => <button type="button" data-eng={e.k} aria-pressed={i === 0 ? 'true' : 'false'}>{e.l}</button>)}
+  </div>
+  <div class="aip-tabs" role="group" aria-label="Mjera">
+    <button type="button" data-mode="n" aria-pressed="true">Broj odgovora</button>
+    <button type="button" data-mode="per" aria-pressed="false">Na 100.000 posjeta</button>
+  </div>
+  <ol class="aip-bars" data-bars>
+    {[...P].sort((a, b) => b.tot - a.tot).map((p, i) => (
+      <li data-d={p.d}>
+        <span class="aip-bars__n">{p.n}</span>
+        <span class="aip-bars__bar"><i style={`width:${(p.tot / P.reduce((m, x) => Math.max(m, x.tot), 0)) * 100}%`}></i></span>
+        <b class="aip-bars__v">{p.tot}</b>
+        <small class="aip-bars__r" title="Mjesto po prometu">promet #{p.trRank}{p.trRank - (i + 1) >= 3 ? ' ↑' : (i + 1) - p.trRank >= 3 ? ' ↓' : ''}</small>
+      </li>
+    ))}
+  </ol>
+  <p class="aip-note">↑ portal je u AI odgovorima barem 3 mjesta više nego po prometu, ↓ barem 3 mjesta niže. Mjereno 10. i 11. prosinca 2026., lokacija Hrvatska. Promet: Ahrefs, listopad 2026.</p>
+</section>
+
+<section class="aip-card" data-aip="scatter">
+  <p class="aip-eyebrow">Graf · što ide uz AI vidljivost</p>
+  <h3 class="aip-title">Linkovi objašnjavaju više od veličine portala</h3>
+  <p class="aip-lead">Svaka točka je portal. Okomito je broj AI odgovora s citatom, vodoravno odabrana mjera. Što su točke bliže zamišljenoj dijagonali, to mjera bolje prati AI vidljivost (ρ je Spearmanova korelacija).</p>
+  <div class="aip-tabs" role="group" aria-label="Mjera na vodoravnoj osi">
+    {X.map((x, i) => <button type="button" data-x={x.k} aria-pressed={i === 0 ? 'true' : 'false'}>{x.l} <small>ρ {x.r.toFixed(2).replace('.', ',')}</small></button>)}
+  </div>
+  <div class="aip-plot">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Graf: AI citati portala prema prometu" data-svg>
+      {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+        <g>
+          <line x1={L} x2={W - R} y1={sy(yMax * f)} y2={sy(yMax * f)} class="aip-grid" />
+          <text x={L - 6} y={sy(yMax * f) + 4} text-anchor="end" class="aip-ax">{Math.round(yMax * f)}</text>
+        </g>
+      ))}
+      <text x={L} y={H - 8} class="aip-ax" data-axis>{X[0].axis}</text>
+      <g data-pts>
+        {P.map((p) => (
+          <g class="aip-pt" data-d={p.d} transform={`translate(${sx(p.tr, 'tr')},${sy(p.tot)})`}>
+            <circle r="6"><title>{`${p.n}: ${p.tot} odgovora, promet ${fmt(p.tr)}`}</title></circle>
+            {LABEL.includes(p.d) && (anchorEnd(sx(p.tr, 'tr')) ? <text x="-9" y="4" text-anchor="end">{p.n}</text> : <text x="9" y="4">{p.n}</text>)}
+          </g>
+        ))}
+      </g>
+    </svg>
+  </div>
+  <p class="aip-note" data-xnote>Uz kontrolu prometa (parcijalna korelacija) domene koje linkaju ostaju povezane s AI vidljivošću (0,47), DR slabo (0,19), a broj ključnih riječi gotovo nikako (0,05). Na 20 portala to je smjer, ne dokaz.</p>
+</section>
+
+<section class="aip-card" data-aip="izvori">
+  <p class="aip-eyebrow">Usporedba · izvori po alatu</p>
+  <h3 class="aip-title">Što ChatGPT i Google citiraju umjesto portala</h3>
+  <p class="aip-lead">Postotak odgovora u kojima je citiran barem jedan izvor te vrste. Jedan odgovor može imati više vrsta izvora, pa zbroj prelazi 100 %.</p>
+  <div class="aip-multi">
+    {ENG.map((e) => (
+      <div>
+        <h4>{e.l} <small>{fmt((data.nans as any)[e.k])} odgovora</small></h4>
+        <ul class="aip-mini">
+          {CAT.map((c) => {
+            const v = pct(((data.ans as any)[e.k][c.k] ?? 0), (data.nans as any)[e.k]);
+            return <li class={c.k === 'top20' ? 'is-top' : ''}><span>{c.l}</span><i style={`width:${v}%`}></i><b>{v} %</b></li>;
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="aip-note">Institucije, mediji i društvene mreže razvrstani su po domeni (popis od 335 hrvatskih portala iz naše baze i službene domene .gov.hr i zavoda). Razvrstavanje je strojno, pa su postoci približni.</p>
+</section>
+
+<section class="aip-card" data-aip="teme">
+  <p class="aip-eyebrow">Teme · tko drži koju temu</p>
+  <h3 class="aip-title">Za recepte jedan portal, za mirovine institucije</h3>
+  <p class="aip-lead">Odaberite temu i vidite koje izvore AI tada citira i koji je portal najčešće u odgovorima.</p>
+  <label class="aip-sel">Tema
+    <select data-theme>
+      {themes.map((t: string) => <option value={t}>{t} ({data.thn[t]} odgovora)</option>)}
+    </select>
+  </label>
+  <div class="aip-cols">
+    <div><h4>Vrste izvora</h4><ul class="aip-mini" data-tcats></ul></div>
+    <div><h4>Portali u odgovorima</h4><ol class="aip-mini aip-mini--rank" data-tportals></ol></div>
+  </div>
+</section>
+
+<section class="aip-card" data-aip="pitanja">
+  <p class="aip-eyebrow">Alat · 302 pitanja</p>
+  <h3 class="aip-title">Pretražite pitanja i provjerite tko je citiran</h3>
+  <p class="aip-lead">Upišite riječ (npr. „mirovina”, „sarma”, „Hajduk”) ili odaberite portal. Za svako pitanje vidite koje je portale i druge izvore citirao svaki alat u dva kruga.</p>
+  <div class="aip-form">
+    <label class="aip-sel">Riječ<input type="search" data-q placeholder="npr. sarma" /></label>
+    <label class="aip-sel">Tema<select data-qt><option value="">Sve teme</option>{data.themes.map((t: string) => <option value={t}>{t}</option>)}</select></label>
+    <label class="aip-sel">Portal<select data-qp><option value="">Svi portali</option>{[...P].sort((a, b) => a.n.localeCompare(b.n, 'hr')).map((p) => <option value={p.d}>{p.n}</option>)}</select></label>
+  </div>
+  <p class="aip-count" data-qc>Učitavam pitanja…</p>
+  <ul class="aip-qs" data-ql></ul>
+  <button type="button" class="aip-btn" data-qmore hidden>Prikaži još</button>
+</section>
+
+<section class="aip-card" data-aip="robots">
+  <p class="aip-eyebrow">Alat · robots.txt</p>
+  <h3 class="aip-title">Koje AI crawlere vaš robots.txt blokira?</h3>
+  <p class="aip-lead">Otvorite vasadomena.hr/robots.txt, kopirajte sadržaj i zalijepite ga ovdje. Provjera radi u vašem pregledniku; ništa se ne šalje.</p>
+  <textarea class="aip-ta" data-rin rows="7" placeholder="User-agent: *&#10;Disallow: /admin/"></textarea>
+  <div class="aip-row">
+    <label class="aip-sel aip-sel--inline">Putanja <input type="text" data-rpath value="/" /></label>
+    <button type="button" class="aip-btn" data-rdemo>Primjer (izmišljeni robots.txt)</button>
+  </div>
+  <table class="aip-rt" data-rout hidden>
+    <thead><tr><th>Crawler</th><th>Čemu služi</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="aip-note">Provjera čita samo robots.txt. Cloudflare i drugi vatrozidi mogu crawlere blokirati i kad ih robots.txt pušta; to se vidi u postavkama vatrozida, ne ovdje.</p>
+</section>
+
+<script define:vars={{ P, X, CAT, tc: data.tc, thn: data.thn, th: data.th, W, H, L, R, T, B, yMax }}>
+  const $ = (root, s) => root.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const fmt = (n) => Math.round(n).toLocaleString('hr-HR');
+  const NAME = Object.fromEntries(P.map((p) => [p.d, p.n]));
+  // Svaki dio ide na mjesto svog data-embed u tekstu; ako ga članak nema, dio se uklanja.
+  document.querySelectorAll('[data-aip]').forEach((el) => {
+    const slot = document.querySelector(`[data-embed="aip-${el.dataset.aip}"]`);
+    if (slot) slot.replaceWith(el); else el.remove();
+  });
+  const press = (group, btn) => group.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+  // 1. Ljestvica
+  const lj = document.querySelector('[data-aip="ljestvica"]');
+  if (lj) {
+    let eng = 'tot', mode = 'n';
+    const eb = [...lj.querySelectorAll('[data-eng]')], mb = [...lj.querySelectorAll('[data-mode]')];
+    const draw = () => {
+      const val = (p) => (mode === 'n' ? p[eng] : (p[eng] / p.tr) * 1e5);
+      const rows = [...P].sort((a, b) => val(b) - val(a));
+      const max = Math.max(...rows.map(val)) || 1;
+      $(lj, '[data-bars]').innerHTML = rows.map((p, i) => {
+        const d = p.trRank - (i + 1);
+        const arrow = d >= 3 ? ' ↑' : d <= -3 ? ' ↓' : '';
+        const v = mode === 'n' ? fmt(val(p)) : val(p).toFixed(1).replace('.', ',');
+        return `<li><span class="aip-bars__n">${esc(p.n)}</span><span class="aip-bars__bar"><i style="width:${(val(p) / max) * 100}%"></i></span><b class="aip-bars__v">${v}</b><small class="aip-bars__r" title="Mjesto po prometu">promet #${p.trRank}${arrow}</small></li>`;
+      }).join('');
+    };
+    eb.forEach((b) => b.addEventListener('click', () => { eng = b.dataset.eng; press(eb, b); draw(); }));
+    mb.forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; press(mb, b); draw(); }));
+  }
+
+  // 2. Graf
+  const sc = document.querySelector('[data-aip="scatter"]');
+  if (sc) {
+    const xb = [...sc.querySelectorAll('[data-x]')];
+    const move = (k) => {
+      const x = X.find((v) => v.k === k);
+      const vals = P.map((p) => p[k]);
+      const lo = x.log ? Math.log10(Math.min(...vals) * 0.8) : 40, hi = x.log ? Math.log10(Math.max(...vals) * 1.2) : 95;
+      const sx = (v) => L + (((x.log ? Math.log10(v) : v) - lo) / (hi - lo)) * (W - L - R);
+      const sy = (v) => T + (1 - v / yMax) * (H - T - B);
+      sc.querySelectorAll('.aip-pt').forEach((g) => {
+        const p = P.find((q) => q.d === g.dataset.d);
+        g.setAttribute('transform', `translate(${sx(p[k])},${sy(p.tot)})`);
+        const tx = g.querySelector('text');
+        if (tx) { const right = sx(p[k]) > W - 40; tx.setAttribute('text-anchor', right ? 'end' : 'start'); tx.setAttribute('x', right ? '-9' : '9'); }
+        g.querySelector('title').textContent = `${p.n}: ${p.tot} odgovora, ${x.l.toLowerCase()} ${fmt(p[k])}`;
+      });
+      $(sc, '[data-axis]').textContent = x.axis;
+      $(sc, '[data-svg]').setAttribute('aria-label', `Graf: AI citati portala prema mjeri ${x.l}`);
+    };
+    xb.forEach((b) => b.addEventListener('click', () => { press(xb, b); move(b.dataset.x); }));
+  }
+
+  // 4. Teme
+  const tm = document.querySelector('[data-aip="teme"]');
+  if (tm) {
+    const sel = $(tm, '[data-theme]');
+    const draw = () => {
+      const t = sel.value, n = thn[t], c = tc[t] || {}, pr = th[t] || {};
+      $(tm, '[data-tcats]').innerHTML = CAT.map((k) => {
+        const v = Math.round(((c[k.k] || 0) / n) * 100);
+        return `<li class="${k.k === 'top20' ? 'is-top' : ''}"><span>${esc(k.l)}</span><i style="width:${v}%"></i><b>${v} %</b></li>`;
+      }).join('');
+      const top = Object.entries(pr).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const max = top.length ? top[0][1] : 1;
+      $(tm, '[data-tportals]').innerHTML = top.length
+        ? top.map(([d, v]) => `<li><span>${esc(NAME[d])}</span><i style="width:${(v / max) * 100}%"></i><b>${v}</b></li>`).join('')
+        : '<li class="aip-muted">Nijedan od 20 portala.</li>';
+    };
+    sel.addEventListener('change', draw);
+    draw();
+  }
+
+  // 5. Pretraživač pitanja (podaci se učitavaju kad dio dođe na ekran)
+  const pq = document.querySelector('[data-aip="pitanja"]');
+  if (pq) {
+    let Q = null, shown = 20;
+    const EN = { chatgpt: 'ChatGPT', aio: 'AI pregled', aimode: 'AI Mode' };
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+    const draw = () => {
+      if (!Q) return;
+      const w = norm($(pq, '[data-q]').value.trim()), t = $(pq, '[data-qt]').value, p = $(pq, '[data-qp]').value;
+      const res = Q.filter((q) => (!w || norm(q.q + ' ' + q.g).includes(w)) && (!t || q.t === t) && (!p || Object.values(q.e).some((e) => e.p.includes(p))));
+      $(pq, '[data-qc]').textContent = `${res.length} od ${Q.length} pitanja`;
+      $(pq, '[data-ql]').innerHTML = res.slice(0, shown).map((q) => `<li><p class="aip-q">${esc(q.q)} <small>Google: „${esc(q.g)}” · ${esc(q.t)}</small></p><dl>${
+        Object.entries(q.e).map(([k, e]) => `<dt>${EN[k]}</dt><dd>${!e.ai ? '<span class="aip-muted">Google nije prikazao AI odgovor</span>' : (e.p.map((d) => `<span class="aip-chip aip-chip--p${d === p ? ' is-hit' : ''}">${esc(NAME[d])}</span>`).join('') + e.o.map((o) => `<span class="aip-chip">${esc(o)}</span>`).join('')) || '<span class="aip-muted">bez izvora</span>'}</dd>`).join('')
+      }</dl></li>`).join('');
+      $(pq, '[data-qmore]').hidden = res.length <= shown;
+    };
+    const load = async () => {
+      if (Q) return;
+      try {
+        Q = await (await fetch('/data/istrazivanja/ai-vidljivost-portala-pitanja.json')).json();
+        draw();
+      } catch { $(pq, '[data-qc]').textContent = 'Pitanja se nisu učitala. Preuzmite CSV s podacima ispod članka.'; }
+    };
+    new IntersectionObserver((en, ob) => { if (en.some((x) => x.isIntersecting)) { ob.disconnect(); load(); } }, { rootMargin: '400px' }).observe(pq);
+    pq.querySelectorAll('input,select').forEach((x) => x.addEventListener('input', () => { shown = 20; draw(); }));
+    $(pq, '[data-qmore]').addEventListener('click', () => { shown += 20; draw(); });
+  }
+
+  // 6. robots.txt
+  const rb = document.querySelector('[data-aip="robots"]');
+  if (rb) {
+    const BOTS = [
+      ['OAI-SearchBot', 'ChatGPT pretraga: stranice koje ChatGPT prikazuje i citira kao izvor'],
+      ['GPTBot', 'OpenAI: sadržaj za treniranje modela'],
+      ['ChatGPT-User', 'ChatGPT otvara stranicu kad to korisnik zatraži (nije automatsko indeksiranje)'],
+      ['Googlebot', 'Google pretraga, a time i AI pregled i AI Mode'],
+      ['Google-Extended', 'Googleovi modeli (Gemini); ne utječe na Google pretragu'],
+      ['Bingbot', 'Bing pretraga'],
+      ['PerplexityBot', 'Perplexity'],
+      ['ClaudeBot', 'Anthropic (Claude)'],
+      ['CCBot', 'Common Crawl, javni skup podataka koji koriste mnogi modeli'],
+    ];
+    const parse = (txt) => {
+      const groups = []; let cur = null, lastUA = false;
+      txt.split(/\r?\n/).forEach((line) => {
+        const l = line.replace(/#.*/, '').trim(); if (!l) return;
+        const m = l.match(/^([A-Za-z-]+)\s*:\s*(.*)$/); if (!m) return;
+        const k = m[1].toLowerCase(), v = m[2].trim();
+        if (k === 'user-agent') { if (!lastUA || !cur) { cur = { ua: [], rules: [] }; groups.push(cur); } cur.ua.push(v.toLowerCase()); lastUA = true; }
+        else { lastUA = false; if (cur && (k === 'allow' || k === 'disallow')) cur.rules.push([k, v]); }
+      });
+      return groups;
+    };
+    const match = (pat, path) => {
+      if (!pat) return false;
+      const re = new RegExp('^' + pat.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$'));
+      return re.test(path);
+    };
+    const check = (groups, bot, path) => {
+      const b = bot.toLowerCase();
+      let g = groups.filter((x) => x.ua.some((u) => u !== '*' && b.includes(u)));
+      const specific = g.length > 0;
+      if (!specific) g = groups.filter((x) => x.ua.includes('*'));
+      if (!g.length) return ['dopušten', 'nema pravila', true];
+      let best = null;
+      g.flatMap((x) => x.rules).forEach(([k, v]) => {
+        if (k === 'disallow' && v === '') return;
+        if (match(v, path) && (!best || v.length > best[1].length || (v.length === best[1].length && k === 'allow'))) best = [k, v];
+      });
+      const ok = !best || best[0] === 'allow';
+      return [ok ? 'dopušten' : 'blokiran', (specific ? 'vlastita pravila' : 'pravila za *') + (best ? `: ${best[0] === 'allow' ? 'Allow' : 'Disallow'} ${best[1]}` : ''), ok];
+    };
+    const run = () => {
+      const txt = $(rb, '[data-rin]').value;
+      const out = $(rb, '[data-rout]');
+      if (!txt.trim()) { out.hidden = true; return; }
+      const g = parse(txt), path = $(rb, '[data-rpath]').value.trim() || '/';
+      out.querySelector('tbody').innerHTML = BOTS.map(([b, d]) => { const [s, why, ok] = check(g, b, path); return `<tr><td><code>${b}</code></td><td>${esc(d)}</td><td class="${ok ? 'is-ok' : 'is-no'}"><b>${s}</b><small>${esc(why)}</small></td></tr>`; }).join('');
+      out.hidden = false;
+    };
+    $(rb, '[data-rin]').addEventListener('input', run);
+    $(rb, '[data-rpath]').addEventListener('input', run);
+    $(rb, '[data-rdemo]').addEventListener('click', () => {
+      $(rb, '[data-rin]').value = 'User-agent: GPTBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: *\nDisallow: /admin/\nAllow: /';
+      run();
+    });
+  }
+</script>
+
+<style is:global>
+  .aip-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 1.6em 0; background: var(--surface); }
+  .aip-eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .aip-title { margin: 0 0 6px; font-size: 1.2rem; }
+  .aip-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .aip-note { font-size: 0.82rem; color: var(--muted); margin: 12px 0 0; }
+  .aip-muted { color: var(--muted); }
+  .aip-card h4 { font-size: 0.95rem; margin: 10px 0 8px; }
+  .aip-card h4 small { color: var(--muted); font-weight: 400; }
+  .aip-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .aip-tabs button { font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .aip-tabs button small { color: var(--muted); }
+  .aip-tabs button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .aip-tabs button[aria-pressed='true'] small { color: #c9d6e3; }
+  .aip-card .aip-bars { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+  .aip-card .aip-bars li { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) 1fr 44px 82px; align-items: center; gap: 8px; font-size: 0.88rem; }
+  .aip-bars__bar { background: var(--bg-2); border-radius: 4px; height: 14px; overflow: hidden; }
+  .aip-bars__bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.3s; }
+  .aip-bars__v { text-align: right; font-variant-numeric: tabular-nums; }
+  .aip-bars__r { color: var(--muted); font-size: 0.78rem; }
+  @media (max-width: 520px) {
+    .aip-card .aip-bars li { margin: 0; grid-template-columns: 92px 1fr 40px; }
+    .aip-bars__r { display: none; }
+  }
+  .aip-plot { overflow-x: auto; }
+  .aip-plot svg { width: 100%; min-width: 540px; height: auto; display: block; }
+  .aip-grid { stroke: var(--border); }
+  .aip-ax { font-size: 11px; fill: var(--muted); }
+  .aip-pt { transition: transform 0.4s; }
+  .aip-pt circle { fill: var(--accent); fill-opacity: 0.85; stroke: #fff; stroke-width: 1.5; }
+  .aip-pt text { font-size: 10.5px; fill: var(--text); }
+  .aip-multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 22px; }
+  .aip-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 22px; }
+  .aip-card .aip-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .aip-card .aip-mini li { margin: 0; display: grid; grid-template-columns: 1fr 44px; grid-template-areas: 'l v' 'b b'; gap: 2px 8px; font-size: 0.84rem; }
+  .aip-mini li span { grid-area: l; }
+  .aip-mini li b { grid-area: v; text-align: right; font-variant-numeric: tabular-nums; }
+  .aip-mini li i { grid-area: b; display: block; height: 8px; border-radius: 4px; background: #9fb1c4; min-width: 2px; }
+  .aip-mini li.is-top i, .aip-mini--rank li i { background: var(--accent); }
+  .aip-sel { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+  .aip-sel select, .aip-sel input { font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); min-width: 0; width: 100%; box-sizing: border-box; }
+  .aip-sel--inline { grid-template-columns: auto 120px; align-items: center; margin: 0; }
+  .aip-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 12px; }
+  .aip-count { font-size: 0.85rem; color: var(--muted); margin: 0 0 8px; }
+  .aip-card .aip-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .aip-qs > li { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .aip-q { margin: 0 0 6px; font-weight: 600; font-size: 0.95rem; }
+  .aip-q small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+  .aip-qs dl { margin: 0; display: grid; grid-template-columns: 84px 1fr; gap: 4px 8px; font-size: 0.82rem; }
+  .aip-qs dt { color: var(--muted); }
+  .aip-qs dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .aip-chip { background: var(--bg-2); border-radius: 999px; padding: 1px 8px; font-size: 0.78rem; overflow-wrap: anywhere; }
+  .aip-chip--p { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .aip-chip--p.is-hit { background: var(--accent); color: #fff; }
+  .aip-btn { font: inherit; font-size: 0.9rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; margin-top: 10px; }
+  .aip-ta { width: 100%; box-sizing: border-box; font: 0.85rem/1.5 ui-monospace, Menlo, monospace; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); resize: vertical; }
+  .aip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; }
+  .aip-row .aip-btn { margin: 0; }
+  .aip-rt { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+  .aip-rt th, .aip-rt td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .aip-rt td small { display: block; color: var(--muted); font-size: 0.75rem; }
+  .aip-rt .is-ok b { color: var(--ok); }
+  .aip-rt .is-no b { color: var(--accent); }
+  @media (max-width: 520px) { .aip-rt th:nth-child(2), .aip-rt td:nth-child(2) { display: none; } }
+</style>

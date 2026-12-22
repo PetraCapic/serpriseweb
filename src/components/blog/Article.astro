@@ -25,10 +25,12 @@ import AiPortali from './AiPortali.astro';
 import Advent from './Advent.astro';
 import { getPosts, formatDate, readingTime, postUrl } from '../../lib/blog';
 import { site, team } from '../../lib/site';
+import { ponudaZaClanak } from '../../lib/ponude';
 
 const { post } = Astro.props;
 const lang = post.data.lang;
 const isEn = lang === 'en';
+const ponuda = ponudaZaClanak(post.id, lang);
 const t = isEn
   ? { crumbs: 'Breadcrumb', home: 'Home', blog: '/en/blog/', published: 'published', updated: 'Last updated', read: 'min read', faq: 'FAQ', sources: 'Sources', toc: 'In this article', copy: 'Copy', copied: 'Copied', copyFail: 'Select and copy manually' }
   : { crumbs: 'Putanja', home: 'Početna', blog: '/blog/', published: 'objavljeno', updated: 'Zadnje ažurirano', read: 'min čitanja', faq: 'Česta pitanja', sources: 'Izvori', toc: 'U ovom članku', copy: 'Kopiraj', copied: 'Kopirano', copyFail: 'Označite i kopirajte ručno' };
@@ -158,6 +160,7 @@ const schema = [
         {person?.profile ? <a href={person.profile} rel="author">{author}</a> : author} · {t.published} <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>{updated && <> · <strong class="article__upd">{t.updated}: <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></strong></>} · {readingTime(post.body)} {t.read}
       </p>
       {image && <img src={image} alt={imageAlt ?? ''} class="article__img" />}
+      <p class="article__offer">{ponuda.lead} <a href={ponuda.href} data-offer={`${ponuda.id}-top`}>{ponuda.link}</a></p>
       {showToc && (
         <nav class="article__toc" aria-label={t.toc}>
           <details>
@@ -221,19 +224,17 @@ const schema = [
     </div>
   </article>
 
-  {isEn ? (
-    <Cta
-      title="Need links that move rankings?"
-      text="We build links and digital PR for agencies and in-house teams across the UK, US and EU. Tell us your site and we will send a free link gap audit."
-      button="Get a free link gap audit"
-      href="/en/contact/"
-    />
-  ) : (
-    <Cta />
-  )}
+  <Cta title={ponuda.title} text={ponuda.text} button={ponuda.button} href={ponuda.href} offer={`${ponuda.id}-bottom`} />
 </Base>
 
 <script define:vars={{ copyLabels: [t.copy, t.copied, t.copyFail] }}>
+  // Klik na ponudu uz članak, da se u GA4 vidi koji članci vode do ponude.
+  document.querySelectorAll('a[data-offer]').forEach((a) => {
+    a.addEventListener('click', () => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'offer_click', offer: a.dataset.offer, article: location.pathname });
+    });
+  });
   // Gumb "Kopiraj" na svakom bloku koda u članku.
   document.querySelectorAll('.article pre').forEach((pre) => {
     const b = document.createElement('button');
@@ -263,6 +264,8 @@ const schema = [
   .article h1 { font-size: clamp(2rem, 4.2vw, 3rem); }
   .crumbs { font-size: 0.9rem; margin-bottom: 12px; }
   .article__meta { font-size: 0.95rem; }
+  .article__offer { margin: 0 0 24px; padding: 14px 0; border-block: 1px solid var(--border); }
+  .article__offer a { font-weight: 600; }
   .article__upd { font-weight: 600; color: var(--navy); }
   .article__faq details { border-bottom: 1px solid var(--border); padding: 14px 0; }
   .article__faq summary { cursor: pointer; font-weight: 600; color: var(--navy); }

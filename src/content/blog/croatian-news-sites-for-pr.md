@@ -1,18 +1,18 @@
 ---
 title: "Croatian News Sites for PR Articles: 335 Sites, DR, Traffic and Sponsored Labels"
-description: "Which Croatian news sites ChatGPT actually cites, what a PR article costs, what the law says about sponsored labels and how to pick a site for your goal."
+description: "Which Croatian news sites ChatGPT cites, what the price of a PR article depends on, what the law says about labels and how to pick a site for your goal."
 date: 2026-11-01
-updated: 2026-11-01
+updated: 2026-12-27
 lang: en
 path: /en/blog/croatian-news-sites-for-pr/
 translation: portali-za-pr-objave
 image: /blog/croatian-news-sites-for-pr/cover.png
 imageAlt: "Croatian news sites for PR articles"
 faq:
-  - q: "How much does a PR article on Index.hr cost?"
-    a: "According to the public price list at cjenik.index.hr (checked on 1 November 2026), a PR article costs €500 in the Plus section, €700 in Shopping, €1,500 in Sport and Magazin and €1,700 in Vijesti (News), with 3 hours on the homepage. A native article costs from €1,600 to €3,700."
+  - q: "What does the price of a PR article on a Croatian news site depend on?"
+    a: "On the site, the section, the format (PR or native article), your topic and how long the article stays on the homepage. One site can therefore have several prices. For an exact figure, send the topic, the format you want and the deadline."
   - q: "Do paid articles have to be labelled?"
-    a: "Yes. Directive 2005/29/EC (Annex I, point 11) lists disguised paid advertising in editorial content among the practices that are unfair in all circumstances, and the Croatian Consumer Protection Act (NN 19/22, Article 37, point 11) treats it as a misleading commercial practice. This is not legal advice."
+    a: "Yes. Directive 2005/29/EC (Annex I, point 11) lists disguised paid advertising in editorial content among the practices that are unfair in all circumstances, and the Croatian Consumer Protection Act (NN 19/22, 59/23, 59/26, Article 37, point 16) treats it as a misleading commercial practice. This is not legal advice."
   - q: "Is the link in a sponsored article dofollow?"
     a: "It should not be. Google treats buying links for ranking as link spam and asks for paid links to be marked with rel=\"sponsored\" or rel=\"nofollow\". News sites handle this differently, so check the attribute in the code of the published article."
   - q: "Which Croatian news site does ChatGPT cite most often?"
@@ -84,7 +84,8 @@ The fact that 92 sites publish without a label is a fact about the market, not a
 ### What the law and Google say
 
 - **EU:** [Directive 2005/29/EC](https://eur-lex.europa.eu/legal-content/HR/TXT/?uri=CELEX:32005L0029) on unfair commercial practices, Annex I, point 11, lists using editorial content in the media to promote a product where a trader has paid for the promotion, without making that clear, among the practices that are considered unfair in all circumstances.
-- **Croatia:** the provision was transposed into the [Consumer Protection Act](https://narodne-novine.nn.hr/clanci/sluzbeni/2022_02_19_203.html) (Zakon o zaštiti potrošača, NN 19/22), Article 37, point 11. It treats as a misleading commercial practice to "koristiti uredničke sadržaje u medijima radi plaćene promidžbe proizvoda, a da u tim sadržajima nije jasno izraženo riječima, znakovima ili zvukovima koje potrošač može jasno prepoznati, da je riječ o promidžbi" (use editorial content in the media for paid promotion of a product without making it clear, in words, images or sounds the consumer can clearly recognise, that it is a promotion).
+- **Croatia:** the provision was transposed into the [Consumer Protection Act](https://www.zakon.hr/z/193/zakon-o-zastiti-potrosaca) (Zakon o zaštiti potrošača, NN 19/22, 59/23, 59/26), Article 37, point 16 (point 11 before the 2026 amendments). It treats as a misleading commercial practice "korištenje uredničkih sadržaja u medijima radi plaćene promidžbe proizvoda, a da u tim sadržajima nije jasno izraženo riječima, znakovima ili zvukovima koje potrošač može jasno prepoznati da je riječ o promidžbi" (to use editorial content in the media for paid promotion of a product without making it clear, in words, images or sounds the consumer can clearly recognise, that it is a promotion).
+- **Croatia, media law:** [Article 20 of the Media Act](https://www.zakon.hr/z/38/zakon-o-medijima) (Zakon o medijima, consolidated text in force since 26 March 2026) says an advertisement must be clearly marked and visibly separated from other content. It bans covert advertising, which it defines as any journalistic form that is paid for and not clearly marked as advertising.
 - **Google:** its [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) list buying and selling links for ranking as link spam. A paid link is not a violation if it has [`rel="sponsored"` or `rel="nofollow"`](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), and Google recommends sponsored.
 
 This is not legal advice. For a specific case, talk to a lawyer.
@@ -96,18 +97,17 @@ So tell the two kinds of publication apart:
 1) **Free publication because the story is worth it.** An editor publishes the piece because there is something new in it: research, a number, the first case of its kind in Croatia. There is no payment, so no label either. Business sites are happy to take stories like these.
 2) **Paid publication.** Always labelled as sponsored content, with a link that has `rel="sponsored"` or `rel="nofollow"`.
 
-## What a publication costs
+## What the price depends on
 
-News sites rarely publish their prices. We calculated the ranges below from quotes for a basic publication that we collected in October 2026 for 334 sites in the catalogue. "Most prices" is the middle 50% of prices.
+News sites rarely publish their prices, and one site can have several. These things decide most of it:
 
-| Category | Sites | Most prices | Median | Highest |
-| --- | --- | --- | --- | --- |
-| Big national (news, DR 70+) | 16 | €310 to €600 | €420 | €1,134 |
-| Business and tech | 37 | €100 to €270 | €140 | €756 |
-| Regional | 103 | €50 to €130 | €90 | €392 |
-| Lifestyle | 53 | €100 to €420 | €200 | €1,134 |
+- **Section.** News and the homepage usually cost more than a topical section.
+- **Format.** A standard PR article, a native article and a series are not the same service.
+- **Time on the homepage.** Ask how many hours the article stays there, and whether it stays in the archive for good.
+- **Topic.** Some sites refuse certain industries or charge more for them.
+- **Who writes it.** A finished article and one written by the site's team don't cost the same.
 
-The price for the same site depends heavily on format and section. On its [public price list](https://cjenik.index.hr/), Index.hr asks from €500 (Plus section) to €1,700 (Vijesti, its news section) for a PR article, with 3 hours on the homepage, and from €1,600 to €3,700 for a native article. So treat the ranges in the table as a frame, and ask for the exact price for the format you need.
+When you ask for a quote, send the topic, the format, the deadline and the page the article should link to. That way you get prices you can compare.
 
 ## What we saw in ChatGPT answers
 
@@ -132,13 +132,13 @@ Below are 40 sites from the catalogue: the biggest by traffic in each category, 
 
 ## Same budget, three splits
 
-An illustration with €1,000 and the prices from the table above. It is not a quote or a guarantee of results.
+You can spend the same amount in three ways. This is a comparison, not a quote or a guarantee of results.
 
 | Split | A link for Google | Traffic and readers | AI visibility |
 | --- | --- | --- | --- |
-| 1 big national site, better format | One strong link, weaker with the label and `rel="sponsored"` | Biggest one-off reach | Good if AI cites that site for your topic |
-| 3 business sites, about €330 per article | Three topical links | Smaller but targeted audience | Good for B2B queries |
-| 5 regional sites, about €200 per article | Five links from local domains | Local readers in several cities | Best for local queries ("... u Rijeci", "... in Rijeka") |
+| One big national site, better format | One strong link, weaker with the label and `rel="sponsored"` | Biggest one-off reach | Good if AI cites that site for your topic |
+| A few business sites | Several topical links | Smaller but targeted audience | Good for B2B queries |
+| Several regional sites | Links from local domains | Local readers in several cities | Best for local queries ("... u Rijeci", "... in Rijeka") |
 
 ## Before you pay for a publication
 
@@ -173,15 +173,15 @@ Example: "The SERPRise agency from Žaborić near Šibenik analysed 45 ChatGPT a
 
 We choose news sites from the same data you see in this article. We pull DR and traffic through the Ahrefs API, and track rankings in Google and AI Overviews through the DataForSEO API. Every client has their own live dashboard to follow publications and their impact, so they do not wait for a monthly report to see whether an article delivered.
 
-The full catalogue with filters by category, DR and traffic is on the [Publishers](/en/publishers/) page. If you would like us to choose the sites and write the article, see [link building and digital PR](/en/link-building/). How all of this affects AI visibility is covered in our [LLM visibility hub](/en/blog/llm-visibility/).
+The full catalogue with filters by category, DR and traffic is on the [Publishers](/en/publishers/) page. If you would like us to choose the sites and write the article, see [link building in Croatia](/en/link-building/croatia/). How all of this affects AI visibility is covered in our [LLM visibility hub](/en/blog/llm-visibility/).
 
 ## Sources
 
 - Directive 2005/29/EC on unfair commercial practices, Annex I, point 11: [EUR-Lex](https://eur-lex.europa.eu/legal-content/HR/TXT/?uri=CELEX:32005L0029)
-- Consumer Protection Act (Zakon o zaštiti potrošača), NN 19/22, Article 37, point 11: [Narodne novine](https://narodne-novine.nn.hr/clanci/sluzbeni/2022_02_19_203.html)
+- Consumer Protection Act (Zakon o zaštiti potrošača), NN 19/22, 59/23, 59/26, Article 37, point 16: [consolidated text](https://www.zakon.hr/z/193/zakon-o-zastiti-potrosaca)
 - Google, spam policies (link spam): [Google Search Central](https://developers.google.com/search/docs/essentials/spam-policies)
 - Google, qualifying outbound links (`rel="sponsored"`, `rel="nofollow"`): [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - Ahrefs, analysis of 75,000 brands and visibility in AI Overviews (Louise Linehan, 26 May 2025): [ahrefs.com](https://ahrefs.com/blog/ai-overview-brand-correlation/)
 - Index.hr, advertising price list, checked on 1 November 2026: [cjenik.index.hr](https://cjenik.index.hr/)
-- DR and organic traffic of the sites: Ahrefs, 28 October 2026. Labels and prices: SERPRise catalogue and quotes from the sites, October 2026.
+- DR and organic traffic of the sites: Ahrefs, 28 October 2026. Labels: SERPRise catalogue, October 2026.
 - ChatGPT tests: [What ChatGPT cites for Croatian queries](/en/blog/chatgpt-citations-croatia/) and [the obituaries case study](/en/blog/ai-visibility-case-study-obituaries/)

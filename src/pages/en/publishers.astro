@@ -86,7 +86,7 @@ const totalSites = countries.reduce((n, c) => n + c.sites.length + c.more, 0);
         </label>
       </div>
 
-      <p class="meta muted">Showing <strong id="count">0</strong> publishers with metrics · Traffic is Ahrefs' estimate of monthly organic Google traffic.</p>
+      <p class="meta muted">Showing <strong id="count">0</strong> publishers with metrics · Traffic is Ahrefs' estimate of monthly organic Google traffic. Working on Croatia? See <a href="/en/link-building/croatia/">link building in Croatia</a>.</p>
 
       <div class="table-wrap" id="table-wrap">
         <table class="ptable">
@@ -378,6 +378,13 @@ const totalSites = countries.reduce((n, c) => n + c.sites.length + c.more, 0);
     }),
   );
   [q, cat, dr, tr].forEach((el) => el.addEventListener('input', apply));
+  // /en/publishers/#hr otvara odmah tu zemlju
+  const linked = tabs.find((t) => t.dataset.cc === location.hash.slice(1));
+  if (linked) {
+    linked.click();
+    toolbar.style.scrollMarginTop = '90px';
+    toolbar.scrollIntoView();
+  }
 
   // Selection
   const picked = document.getElementById('picked')!;

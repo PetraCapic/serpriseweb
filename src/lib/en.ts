@@ -19,7 +19,8 @@ export const enNav = [
 // Croatian page ↔ English page, used for hreflang and the language switch.
 export const alternates: [hr: string, en: string][] = [
   ['/', '/en/'],
-  ['/link-building-digitalni-pr/', '/en/link-building/'],
+  // Hrvatska stranica govori o hrvatskim portalima, pa joj odgovara engleska stranica za Hrvatsku, a ne opća.
+  ['/link-building-digitalni-pr/', '/en/link-building/croatia/'],
   ['/ai-vidljivost/', '/en/llm-visibility/'],
   ['/kontakt/', '/en/contact/'],
   ['/blog/', '/en/blog/'],
@@ -37,8 +38,8 @@ export const markets = [
   { name: 'Switzerland', cc: 'ch' }, { name: 'France', cc: 'fr' }, { name: 'Spain', cc: 'es' }, { name: 'Italy', cc: 'it' },
   { name: 'Poland', cc: 'pl' }, { name: 'Sweden', cc: 'se' }, { name: 'Norway', cc: 'no' }, { name: 'Denmark', cc: 'dk' },
   { name: 'Finland', cc: 'fi' }, { name: 'Czechia', cc: 'cz' }, { name: 'Romania', cc: 'ro' }, { name: 'Hungary', cc: 'hu' },
-  { name: 'Estonia', cc: 'ee' }, { name: 'Croatia & Balkans', cc: 'hr' },
-];
+  { name: 'Estonia', cc: 'ee' }, { name: 'Croatia & Balkans', cc: 'hr', href: '/en/link-building/croatia/' },
+] as { name: string; cc: string; href?: string }[];
 export const languages = ['English', 'German', 'French', 'Spanish', 'Italian', 'Dutch', 'Polish', 'Croatian', '+ other EU languages'];
 
 // Client strip for international visitors: brands known outside Croatia first.

@@ -1,0 +1,548 @@
+---
+// Link building u Hrvatskoj za strane agencije i brendove. Jedina stranica koja cilja "link building croatia",
+// "croatian backlinks", "linkbuilding kroatie" i "agence netlinking croatie"; opća /en/link-building/ pokriva ostala tržišta.
+// Cijene se ovdje namjerno ne navode. Brojke o portalima računaju se iz portali.json (bez portala koje većinom čitaju u drugim zemljama).
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Clients from '../../../components/Clients.astro';
+import ContactPerson from '../../../components/ContactPerson.astro';
+import Faq from '../../../components/Faq.astro';
+import Cta from '../../../components/Cta.astro';
+import { site } from '../../../lib/site';
+import { enClients } from '../../../lib/en';
+import data from '../../../data/portali.json';
+
+const url = `${site.url}/en/link-building/croatia/`;
+const contact = '/en/contact/?usluga=link_building_pr&market=croatia';
+const updated = '2026-12-27';
+
+type Site = { d: string; dr: number; t: number; c: string; z: string | null };
+const sites = (data.portals as Site[]).filter((p) => !p.z);
+const n = sites.length;
+const nf = new Intl.NumberFormat('en-GB');
+const median = (v: number[]) => {
+  const s = [...v].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+// Medijan prometa zaokružen na dvije značajne znamenke: to je procjena, ne mjerenje.
+const round2 = (x: number) => {
+  const p = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1);
+  return Math.round(x / p) * p;
+};
+
+const types: [key: string, name: string, good: string][] = [
+  ['regija', 'Regional and local news', 'Local services, shops, clinics, tourism, openings in a city'],
+  ['lifestyle', 'Lifestyle, fashion, entertainment', 'Consumer brands, e-commerce, beauty, gifts'],
+  ['vijesti', 'National news', 'Launches, research, trust, mentions AI assistants can cite'],
+  ['biznis', 'Business and finance', 'B2B, fintech, investors, employer branding'],
+  ['zdravlje', 'Health and beauty', 'Clinics, supplements, wellness, pharma'],
+  ['sport', 'Sport', 'Sports brands, events, fitness'],
+  ['tech', 'Technology and cars', 'Software, apps, electronics, automotive'],
+  ['dom', 'Home, garden, construction', 'Furniture, renovation, real estate, energy'],
+  ['edu', 'Education and culture', 'Courses, universities, books, events'],
+  ['roditelji', 'Parenting and family', 'Toys, baby products, family travel'],
+  ['putovanja', 'Travel and sailing', 'Destinations, charters, airlines, booking apps'],
+  ['gastro', 'Food and drink', 'Food brands, kitchenware, restaurants, delivery'],
+];
+const rows = types.map(([key, name, good]) => {
+  const s = sites.filter((p) => p.c === key);
+  return { key, name, good, count: s.length, traffic: round2(median(s.map((p) => p.t))), dr: Math.round(median(s.map((p) => p.dr))), big: s.filter((p) => p.t >= 10000).length };
+}).sort((a, b) => b.count - a.count);
+const regional = rows.find((r) => r.key === 'regija')!.count;
+const big = sites.filter((p) => p.t >= 10000).length;
+const abroad = data.portals.length - n;
+const empty = sites.filter((p) => p.t < 1000).length;
+const emptyDr = sites.filter((p) => p.t < 1000 && p.dr >= 30).length;
+
+const facts: [string, string][] = [
+  ['Who we are', 'SERPRise (SERP Rise d.o.o.), a link building and digital PR agency based near Šibenik, Croatia'],
+  ['What we do', 'Articles on Croatian national, regional and trade news sites, digital PR campaigns and journalist outreach'],
+  ['Who we work with', 'SEO and link building agencies, in-house marketing teams and brands entering the Croatian market'],
+  ['Publisher catalogue', `${n} Croatian sites, ${regional} of them regional or local, checked in Ahrefs on 28 October 2026`],
+  ['Languages', 'Articles in Croatian by native speakers. Briefs, approvals and reports in English'],
+  ['Typical timing', 'Usually 2 to 4 weeks for an editorial placement, 4 to 8 weeks from idea to first coverage for a PR campaign'],
+  ['Minimum order', 'None. One placement is a fine start'],
+  ['Invoicing', 'EUR invoice from an EU company, reverse charge for businesses with a valid EU VAT ID'],
+];
+
+const industries: [id: string, label: string, cats: string[]][] = [
+  ['ecom', 'E-commerce and consumer brands', ['lifestyle']],
+  ['b2b', 'B2B, SaaS and IT', ['tech', 'biznis']],
+  ['fin', 'Finance and fintech', ['biznis']],
+  ['travel', 'Tourism and travel', ['putovanja', 'lifestyle']],
+  ['health', 'Health and beauty', ['zdravlje', 'lifestyle']],
+  ['home', 'Home, construction and real estate', ['dom', 'biznis']],
+  ['food', 'Food and drink', ['gastro', 'lifestyle']],
+  ['sport', 'Sport and fitness', ['sport']],
+  ['family', 'Parenting and education', ['roditelji', 'edu']],
+];
+const planData = {
+  counts: Object.fromEntries(rows.map((r) => [r.key, r.count])),
+  names: Object.fromEntries(rows.map((r) => [r.key, r.name])),
+  industries: Object.fromEntries(industries.map(([id, label, cats]) => [id, { label, cats }])),
+};
+const topicCount = industries[0][2].reduce((s, c) => s + planData.counts[c], 0);
+
+const faq = [
+  {
+    q: 'How do I build backlinks for a website that targets Croatia?',
+    a: 'Start with Croatian sites on your topic, add regional news sites if you sell in a specific city, and use national news for stories that are really news. Write in Croatian, link to a Croatian page if you have one, and check that every site has readers in Croatia, not just a high Domain Rating.',
+  },
+  {
+    q: 'Do the articles have to be in Croatian, or can they be in English?',
+    a: 'For Croatian rankings and Croatian readers, use Croatian. English makes sense on the few outlets that publish in English for expats, tourists and investors. You can brief us in English, whatever language the article is in.',
+  },
+  {
+    q: 'Do sponsored articles in Croatia have to be labelled?',
+    a: 'Yes. Article 20 of the Croatian Media Act says advertising must be clearly marked and bans covert advertising, and Article 37 of the Consumer Protection Act treats unmarked paid editorial content as a misleading practice. This is general information, not legal advice.',
+  },
+  {
+    q: 'Are the links dofollow?',
+    a: 'It depends on the type of publication. Google asks for links in paid placements to carry rel="sponsored" or rel="nofollow" and says such links are generally not followed, so count on them for readers and brand mentions first. Links that editors add on their own, because the story is worth it, need no such attribute.',
+  },
+  {
+    q: 'How much does link building in Croatia cost?',
+    a: 'It depends on the site, the section, the format, your topic and the number of articles, so we quote each case. Send us the target page and the goal. We reply within one business day.',
+  },
+  {
+    q: 'Do you already work with other agencies?',
+    a: 'Yes. SEO and link building agencies use us for markets and languages they do not cover in-house, or for extra capacity. We work under your brand, never contact your clients and send unbranded reports.',
+  },
+  {
+    q: 'Can a foreign company get into Croatian media without paying for the article?',
+    a: 'Yes, if the story matters to Croatian readers. New data about Croatia, a local opening, jobs or a first in the country all work better than a translated global press release. We help find the angle and pitch it to journalists.',
+  },
+  {
+    q: 'Do you cover Slovenia, Serbia or Bosnia and Herzegovina too?',
+    a: 'Ask us. Croatia is where we are strongest. For neighbouring countries we first check what we can do for your topic, and we plan each one separately, because each has its own media and its own Google results.',
+  },
+];
+---
+
+<Base
+  lang="en"
+  title="Link building in Croatia for agencies and brands"
+  description={`Croatian agency for link building and digital PR in Croatia: ${n} publishers, articles by native speakers, reports in English, white label for agencies.`}
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: 'Link building in Croatia',
+      alternateName: ['Croatian link building', 'Croatian backlinks', 'Digital PR in Croatia'],
+      serviceType: 'Link building',
+      description: `Articles on Croatian national, regional and trade news sites, digital PR and journalist outreach for foreign agencies and brands. Catalogue of ${n} Croatian publishers.`,
+      url,
+      provider: { '@id': `${site.url}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Croatia' },
+      audience: { '@type': 'BusinessAudience', audienceType: 'SEO agencies, link building agencies and foreign companies entering the Croatian market' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: 'Link building in Croatia for agencies and brands',
+      inLanguage: 'en',
+      dateModified: updated,
+      author: { '@id': `${site.url}/autor/jure-kljajic/#person` },
+      about: { '@id': `${url}#service` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/en/` },
+        { '@type': 'ListItem', position: 2, name: 'Link building', item: `${site.url}/en/link-building/` },
+        { '@type': 'ListItem', position: 3, name: 'Croatia', item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ]}
+>
+  <PageHero
+    eyebrow="Croatia · Link building · Digital PR"
+    title="Link building in Croatia, <span class='grad-text'>by a Croatian team</span>"
+    lead="SERPRise is a Croatian link building and digital PR agency that gets foreign brands, and the clients of other agencies, published on Croatian national, regional and trade news sites. Native speakers write the articles. You work with us in English."
+    cta={false}
+  >
+    <div class="btn-row">
+      <a href={contact} class="btn btn--primary">Ask us about Croatia</a>
+      <a href="#planner" class="btn btn--ghost">Plan your publisher mix</a>
+    </div>
+    <ul class="stats">
+      <li><strong>{n}</strong><span>Croatian publishers in our catalogue</span></li>
+      <li><strong>{regional}</strong><span>of them regional or local</span></li>
+      <li><strong>{big}</strong><span>with 10,000+ organic visits a month</span></li>
+    </ul>
+  </PageHero>
+
+  <section class="section">
+    <div class="container glance">
+      <div>
+        <span class="eyebrow">At a glance</span>
+        <h2>The short version</h2>
+        <p class="muted">Everything a foreign team usually asks in the first email.</p>
+        <p class="muted small">Written by <a href="/autor/jure-kljajic/" hreflang="hr">Jure Kljajić</a>, founder. Updated <time datetime={updated}>27 December 2026</time>.</p>
+      </div>
+      <dl class="facts">
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="agencies">
+    <div class="container agencies">
+      <div>
+        <span class="eyebrow">For agencies</span>
+        <h2>We already work with agencies</h2>
+        <p class="lead">SEO and link building agencies use us for the markets and languages they don't cover in-house. Croatia is our home market.</p>
+        <ul class="checklist">
+          <li>White label: your client never sees our name</li>
+          <li>You approve every site and every article before it goes live</li>
+          <li>Unbranded report with the live URL, publisher metrics, anchor and date for each placement</li>
+          <li>One contact person, replies within one business day (CET)</li>
+        </ul>
+        <div class="btn-row"><a href={`${contact}&agency=1`} class="btn btn--primary">Talk to us as an agency</a><a href="/en/white-label-link-building/" class="btn btn--ghost btn--light">How white label works</a></div>
+      </div>
+      <div class="ask">
+        <h3>Questions are free. Ask them.</h3>
+        <p class="muted">You don't need a brief or a budget to write to us. For example:</p>
+        <ul>
+          <li>Is this Croatian site worth it for my topic?</li>
+          <li>Can the article be in English?</li>
+          <li>How will the link be marked?</li>
+          <li>Is our story interesting to a Croatian journalist?</li>
+          <li>Can you cover Slovenia or Serbia too?</li>
+        </ul>
+        <p class="ask__direct"><a href={`mailto:${site.email}?subject=Croatia%20question`}>{site.email}</a><br /><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publishers">
+    <div class="container">
+      <span class="eyebrow">Croatian publishers</span>
+      <h2>Which Croatian sites can you get backlinks from?</h2>
+      <p class="intro">National news, trade media and, above all, regional news sites. Of the {n} Croatian sites in our catalogue, {regional} cover one city or region, which makes them the biggest group. {empty} sites have fewer than 1,000 organic visits a month, and {emptyDr} of those still have a DR of 30 or more. So check the traffic, not just the rating.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Croatian publishers by type">
+        <table>
+          <thead><tr><th scope="col">Type of site</th><th scope="col" class="num">Sites</th><th scope="col" class="num">Typical organic visits / month</th><th scope="col" class="num">Typical DR</th><th scope="col">Good for</th></tr></thead>
+          <tbody>
+            {rows.map((r) => <tr><th scope="row">{r.name}</th><td class="num" data-l="Sites">{r.count}</td><td class="num" data-l="Visits / month">{nf.format(r.traffic)}</td><td class="num" data-l="DR">{r.dr}</td><td data-l="Good for">{r.good}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Typical means the median. Source: SERPRise catalogue, metrics from Ahrefs, 28 October 2026. Organic visits are an estimate. {sites.length - rows.reduce((s, r) => s + r.count, 0)} sites on other topics are not shown.</p>
+      <p>Want names? <a href="/en/publishers/#hr">Browse the Croatian publishers</a> with metrics (that list also has {abroad} sites read mostly outside Croatia), or read <a href="/en/blog/croatian-news-sites-for-pr/">how to choose a Croatian news site</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="planner">
+    <div class="container">
+      <span class="eyebrow">Planner</span>
+      <h2>What should your Croatian mix look like?</h2>
+      <p class="intro">Pick three things and you get a starting point. In short: for Google rankings start with sites on your topic, for AI mentions or a launch start with national news, and if you sell in one city start with regional news sites.</p>
+      <div class="planner card">
+        <form id="plan-form">
+          <fieldset>
+            <legend>1. Main goal</legend>
+            <label><input type="radio" name="goal" value="rank" checked /> <span>Rank in Google Croatia</span></label>
+            <label><input type="radio" name="goal" value="ai" /> <span>Get mentioned by ChatGPT and Google AI</span></label>
+            <label><input type="radio" name="goal" value="launch" /> <span>Announce a launch in Croatia</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>2. Where are your customers?</legend>
+            <label><input type="radio" name="area" value="all" checked /> <span>All of Croatia</span></label>
+            <label><input type="radio" name="area" value="city" /> <span>One city or region</span></label>
+          </fieldset>
+          <label class="sel"><span>3. Industry</span>
+            <select name="industry" id="plan-industry">{industries.map(([id, label]) => <option value={id}>{label}</option>)}</select>
+          </label>
+        </form>
+        <div class="plan" aria-live="polite">
+          <h3>Start here</h3>
+          <ol id="plan-out">
+            <li><strong>Sites on your topic</strong> <span class="tag">{topicCount} in our catalogue</span><p>Lifestyle, fashion, entertainment. Most of the links should come from here, because the readers and the topic match.</p></li>
+            <li><strong>National news</strong> <span class="tag">{planData.counts.vijesti} in our catalogue</span><p>One or two articles for trust, when you have something that is really news.</p></li>
+            <li><strong>Regional news sites</strong> <span class="tag">{planData.counts.regija} in our catalogue</span><p>Add them later, in the regions where you sell most.</p></li>
+          </ol>
+          <p class="plan__need"><strong>Send us:</strong> <span id="plan-need">the page you want to rank, three competitors in Croatia and any sites you already have links from.</span></p>
+          <a href={contact} class="btn btn--primary" id="plan-send">Send this plan to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">What is different here</span>
+      <h2>Five things to get right in Croatia</h2>
+      <div class="lessons">
+        <article class="wide">
+          <div>
+          <h3>1. Anchors in the right form</h3>
+          <p>Croatian nouns change form depending on the sentence, so one keyword has several correct versions. An anchor pasted in its basic form often reads like a mistake.</p>
+          <p><strong>Do this:</strong> send the target page and the meaning you want. Let the writer choose the form.</p>
+          </div>
+          <table class="cases">
+            <caption>"Apartments in Split": one keyword, four forms</caption>
+            <tbody>
+              <tr><th scope="row">Keyword</th><td lang="hr">apartmani u Splitu</td></tr>
+              <tr><th scope="row">Looking for…</th><td lang="hr">tražite <mark>apartmane u Splitu</mark></td></tr>
+              <tr><th scope="row">Owners of…</th><td lang="hr">vlasnici <mark>apartmana u Splitu</mark></td></tr>
+              <tr><th scope="row">To stay in…</th><td lang="hr">odsjesti u <mark>apartmanima u Splitu</mark></td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article>
+          <h3>2. Readers, not only DR</h3>
+          <p>{empty} of {n} sites in our catalogue have fewer than 1,000 organic visits a month. A link there may still count for something, but few people will read the article.</p>
+          <p><strong>Do this:</strong> look at organic traffic from Croatia and at the section where the article will be published, not only at the domain.</p>
+        </article>
+        <article>
+          <h3>3. The right size of site</h3>
+          <p>A national site gives you a name to show. If you sell in Rijeka or Osijek, your customers also read the local news site, and {regional} of our {n} Croatian publishers are regional.</p>
+          <p><strong>Do this:</strong> decide on the goal first, then on the size of the site.</p>
+        </article>
+        <article>
+          <h3>4. Labels on paid articles</h3>
+          <p>Croatian law says advertising must be clearly marked (<a href="https://www.zakon.hr/z/38/zakon-o-medijima" rel="noopener" target="_blank">Media Act, Article 20</a>) and treats unmarked paid articles as misleading (<a href="https://www.zakon.hr/z/193/zakon-o-zastiti-potrosaca" rel="noopener" target="_blank">Consumer Protection Act, Article 37</a>). Google has no problem with paid links <a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener" target="_blank">if they are marked</a> with <code>sponsored</code> or <code>nofollow</code>.</p>
+          <p><strong>Do this:</strong> ask how the article and the link will be marked before you order. For links without a mark, you need a story worth covering.</p>
+        </article>
+        <article>
+          <h3>5. A Croatian page to land on</h3>
+          <p>A Croatian article that links to an English page loses readers, and it doesn't show Google which of your pages is meant for Croatia.</p>
+          <p><strong>Do this:</strong> link to the Croatian version if you have one, and check that it doesn't redirect visitors by location. If you don't have one, start with a single Croatian landing page.</p>
+        </article>
+        <article class="gloss wide">
+          <h3>Words you will see on Croatian sites</h3>
+          <dl>
+            <div><dt lang="hr">Sponzorirano, Promo, Oglas</dt><dd>Sponsored, promo, ad: the usual labels on paid articles</dd></div>
+            <div><dt lang="hr">Oglašavanje</dt><dd>Advertising: where to look for contacts and formats</dd></div>
+            <div><dt lang="hr">Priopćenje</dt><dd>Press release</dd></div>
+            <div><dt lang="hr">Uredništvo</dt><dd>Editorial team: who to write to with a story</dd></div>
+            <div><dt lang="hr">Naslovnica</dt><dd>Homepage: ask how long the article stays there</dd></div>
+            <div><dt lang="hr">Rubrika</dt><dd>Section of the site</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">AI search</span>
+      <h2>Do Croatian links help with ChatGPT and Google AI answers?</h2>
+      <p class="intro">They can, mostly through the articles themselves. AI assistants quote Croatian media, so an article that names your brand can become a source.</p>
+      <div class="grid grid--3 ai">
+        <div class="card"><strong class="big">27%</strong><p class="muted">of ChatGPT answers in our test cited at least one of the 20 biggest Croatian news sites</p></div>
+        <div class="card"><strong class="big">Index.hr</strong><p class="muted">was cited most, in 198 of 1,779 answers from ChatGPT and Google AI. Next were Jutarnji list (127) and tportal (126)</p></div>
+        <div class="card"><strong class="big">Not size alone</strong><p class="muted">24sata has the most traffic but came fourth. Net.hr is third by traffic and came last with 6 citations</p></div>
+      </div>
+      <p class="muted small">Our test: 302 questions in Croatian on 15 topics, about half of them chosen because one of these sites already ranked for them, asked twice in ChatGPT, Google AI Overviews and AI Mode on 10 and 11 December 2026. <a href="/blog/ai-vidljivost-hrvatskih-portala/" hreflang="hr">Full study (in Croatian)</a>. No one can guarantee that AI will cite a specific article.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Process</span>
+      <h2>How a Croatian campaign runs</h2>
+      <div class="steps" style="margin-top:32px">
+        <div class="card"><h3>You send a page and a goal</h3><p class="muted">In English, in any format. We reply within one business day, with questions if something is missing.</p></div>
+        <div class="card"><h3>We propose sites and topics</h3><p class="muted">With metrics and the reason why each site makes sense for you. You approve or cross out.</p></div>
+        <div class="card"><h3>We write in Croatian</h3><p class="muted">Native speakers write the article, and nothing goes live before your OK.</p></div>
+        <div class="card"><h3>We publish and report</h3><p class="muted">Most placements go live within 2 to 4 weeks, depending on the site. The report has every live URL, metrics, anchor and indexing status.</p></div>
+      </div>
+      <div class="costs">
+        <h3>What the quote depends on</h3>
+        <p class="muted">The same site can cost very different amounts, so we quote each case. Five things decide it:</p>
+        <ul class="checklist">
+          <li>The site and the section where the article goes</li>
+          <li>The format: standard article, longer feature or a full PR campaign</li>
+          <li>Your topic, since some sites refuse or charge more for certain industries</li>
+          <li>How many articles you need and over what period</li>
+          <li>Whether you send the text or we write it</li>
+        </ul>
+        <a href={contact} class="btn btn--primary">Get a quote for your case</a>
+      </div>
+    </div>
+  </section>
+
+  <Clients title="Brands and partners we've worked with" items={enClients} moreLabel="Show more" />
+
+  <Faq items={faq} title="Questions about link building in Croatia" />
+
+  <section class="section section--alt">
+    <div class="container person">
+      <div>
+        <h2>Still not sure? Ask a person.</h2>
+        <p class="muted">You write to the founder, not to a ticket system. Croatian market, news sites, labels, language, neighbouring countries: ask about any of it.</p>
+      </div>
+      <ContactPerson lang="en" />
+    </div>
+  </section>
+
+  <Cta
+    title="Tell us what you want to do in Croatia"
+    text="Send the page, the goal and your questions. We reply within one business day."
+    button="Contact us"
+    href={contact}
+  />
+</Base>
+
+<script is:inline type="application/json" id="plan-data" set:html={JSON.stringify(planData)} />
+<script>
+  type Data = { counts: Record<string, number>; names: Record<string, string>; industries: Record<string, { label: string; cats: string[] }> };
+  const el = document.getElementById('plan-data');
+  const form = document.getElementById('plan-form') as HTMLFormElement | null;
+  const out = document.getElementById('plan-out');
+  const need = document.getElementById('plan-need');
+  const send = document.getElementById('plan-send');
+  if (el && form && out && need && send) {
+    const d = JSON.parse(el.textContent || '{}') as Data;
+    const goals: Record<string, string> = { rank: 'Rank in Google Croatia', ai: 'Get mentioned by ChatGPT and Google AI', launch: 'Announce a launch in Croatia' };
+    const needs: Record<string, string> = {
+      rank: 'the page you want to rank, three competitors in Croatia and any sites you already have links from.',
+      ai: 'five questions your customers would ask ChatGPT, and the page that answers them best.',
+      launch: 'what is new, the date, a spokesperson and any number about Croatia that nobody has published yet.',
+    };
+    type Row = { t: string; n: number; p: string };
+    let last = '';
+    const plan = () => {
+      const f = new FormData(form);
+      const goal = String(f.get('goal'));
+      const area = String(f.get('area'));
+      const ind = d.industries[String(f.get('industry'))];
+      const topicNames = ind.cats.map((c) => d.names[c]).join(' + ');
+      const topic = (p: string): Row => ({ t: 'Sites on your topic', n: ind.cats.reduce((s, c) => s + d.counts[c], 0), p: `${topicNames}. ${p}` });
+      const news = (p: string): Row => ({ t: 'National news', n: d.counts.vijesti, p });
+      const reg = (p: string): Row => ({ t: 'Regional news sites', n: d.counts.regija, p });
+      const city = area === 'city';
+      let rows: Row[];
+      if (goal === 'rank') {
+        rows = city
+          ? [reg('Start with the local news your customers read every day. We match the sites to your city.'), topic('Two or three topical links, so Google also understands what you do.'), news('Skip it at first, unless your story matters outside your region.')]
+          : [topic('Most of the links should come from here, because the readers and the topic match.'), news('One or two articles for trust, when you have something that is really news.'), reg('Add them later, in the regions where you sell most.')];
+      } else if (goal === 'ai') {
+        rows = city
+          ? [reg('For local questions, a regional news site can be the source that AI quotes.'), topic('Articles that answer one question clearly and name your brand.'), news('Worth it if you have data or research to share.')]
+          : [news('Index.hr, Jutarnji list and tportal were cited most in our test, but size alone does not decide it. You need a story or data to get in for free.'), topic('Articles that answer one question clearly and name your brand.'), reg('Useful when customers ask about a specific city.')];
+      } else {
+        rows = city
+          ? [reg('A local opening is real news here. Pitch it with a date, an address and the number of jobs.'), news('Only if you are the first of your kind in the country.'), topic('Follow up with a useful article, not a second announcement.')]
+          : [news('Pitch the story to journalists first, and use paid articles only to fill the gaps.'), topic('Trade media are the natural place for a launch in their field.'), reg('One version of the story per region, with a local number in each.')];
+      }
+      out.replaceChildren(...rows.map((r) => {
+        const li = document.createElement('li');
+        const s = document.createElement('strong'); s.textContent = r.t;
+        const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = `${r.n} in our catalogue`;
+        const p = document.createElement('p'); p.textContent = r.p;
+        li.append(s, ' ', tag, p);
+        return li;
+      }));
+      need.textContent = needs[goal];
+      last = `Croatia plan\nGoal: ${goals[goal]}\nArea: ${city ? 'one city or region (which one?)' : 'all of Croatia'}\nIndustry: ${ind.label}\nMix: ${rows.map((r) => r.t).join(' > ')}`;
+    };
+    form.addEventListener('change', plan);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    plan();
+    // Plan ide u poruku kontakt forme istim putem kao rezultat provjere AI vidljivosti.
+    send.addEventListener('click', () => { try { sessionStorage.setItem('serprise-prefill', last); } catch { /* bez prijenosa */ } });
+  }
+</script>
+
+<style>
+  .small { font-size: 0.9rem; }
+  .intro { max-width: 760px; font-size: 1.08rem; }
+  .stats { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 880px; }
+  .stats li { display: grid; gap: 4px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .stats strong { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--accent); }
+  .stats span { color: var(--muted); font-size: 0.95rem; }
+
+  .glance { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 48px; align-items: start; }
+  .facts { margin: 0; border-top: 1px solid var(--border); }
+  .facts div { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .facts dt { font-weight: 600; }
+  .facts dd { margin: 0; color: var(--muted); }
+
+  .agencies { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  .btn--light { color: #fff; border-color: rgba(255, 255, 255, 0.4); background: transparent; }
+  .ask { background: #fff; color: var(--text); border-radius: var(--radius); padding: 28px; }
+  .ask .muted { color: var(--muted); }
+  .ask ul { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 8px; }
+  .ask__direct { margin: 0; padding-top: 16px; border-top: 1px solid var(--border); line-height: 1.8; font-weight: 600; }
+  .ask__direct a { color: var(--accent); }
+
+  .tablewrap { overflow-x: auto; margin: 28px 0 14px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .tablewrap table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+  .tablewrap th, .tablewrap td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .tablewrap tbody tr:last-child > * { border-bottom: 0; }
+  .tablewrap thead th { background: var(--bg-2); font-size: 0.85rem; }
+  .tablewrap tbody th { font-weight: 600; }
+  .tablewrap .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tablewrap thead .num { white-space: normal; }
+
+  .planner { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; margin-top: 28px; padding: 32px; }
+  .planner fieldset { border: 0; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; }
+  .planner legend, .sel > span { font-weight: 600; margin-bottom: 8px; padding: 0; }
+  .planner fieldset label { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+  .planner fieldset label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .planner input { accent-color: var(--accent); width: 18px; height: 18px; flex: none; margin: 0; }
+  .planner label:focus-within { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .sel { display: grid; }
+  .sel select { font: inherit; color: var(--text); padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; width: 100%; }
+  .plan h3 { margin-top: 0; }
+  .plan ol { margin: 0 0 18px; padding-left: 22px; display: grid; gap: 14px; }
+  .plan li p { margin: 4px 0 0; color: var(--muted); }
+  .plan :global(.tag) { display: inline-block; margin-left: 4px; padding: 1px 10px; border-radius: 999px; background: var(--bg-2); color: var(--muted); font-size: 0.82rem; }
+  .plan :global(li p) { margin: 4px 0 0; color: var(--muted); }
+  .plan__need { padding-top: 14px; border-top: 1px solid var(--border); }
+
+  .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; align-items: start; }
+  .lessons article { border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; height: 100%; }
+  .lessons h3 { margin-top: 0; }
+  .lessons p:last-child { margin-bottom: 0; }
+  .lessons a { text-decoration: underline; }
+  .lessons .wide { grid-column: 1 / -1; }
+  .lessons .wide:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  .cases { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.95rem; }
+  .cases caption { text-align: left; font-size: 0.85rem; color: var(--muted); padding-bottom: 6px; }
+  .cases th, .cases td { text-align: left; padding: 7px 10px 7px 0; border-top: 1px solid var(--border); font-weight: 400; }
+  .cases th { color: var(--muted); width: 36%; }
+  .cases mark { background: var(--accent-soft); color: var(--accent); padding: 0 3px; border-radius: 4px; }
+  .gloss { background: var(--bg-2); }
+  .gloss dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 28px; }
+  .gloss dt { font-weight: 600; }
+  .gloss dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .ai { margin: 28px 0 18px; }
+  .big { display: block; font-family: var(--font-display); font-size: 1.9rem; line-height: 1.1; color: var(--accent); margin-bottom: 8px; }
+
+  .costs { margin-top: 32px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .costs h3 { margin-top: 0; }
+  .costs .btn { margin-top: 12px; }
+  .person { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+
+  @media (max-width: 900px) {
+    .glance, .agencies, .planner, .lessons, .person { grid-template-columns: 1fr; gap: 28px; }
+    .planner { padding: 20px; }
+    .lessons .wide:first-child, .gloss dl { grid-template-columns: 1fr; gap: 16px; }
+  }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: 1fr; }
+    .facts div { grid-template-columns: 1fr; gap: 4px; }
+    .tablewrap { border: 0; overflow: visible; }
+    .tablewrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .tablewrap tr { display: grid; grid-template-columns: repeat(3, auto); gap: 2px 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .tablewrap th, .tablewrap td { border: 0; padding: 0; }
+    .tablewrap tbody th, .tablewrap td:last-child { grid-column: 1 / -1; }
+    .tablewrap .num { text-align: left; }
+    .tablewrap td[data-l]::before { content: attr(data-l) ': '; color: var(--muted); font-size: 0.85rem; }
+  }
+</style>

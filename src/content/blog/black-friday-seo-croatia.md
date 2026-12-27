@@ -313,7 +313,7 @@ The page stays at the same URL. It is not deleted and not redirected. The conten
 
 Remove the link from the homepage and the main menu. Keep one permanent link, for example in the footer or on the "Offers" page, so the page is not left without any internal link.
 
-That way [links from news sites](/en/link-building/), which are worth earning every year, and links from your own blog keep pointing to a live page. Next year you change the year in the title and the offers, and the page starts with everything it has collected.
+That way [links from news sites](/en/link-building/croatia/), which are worth earning every year, and links from your own blog keep pointing to a live page. Next year you change the year in the title and the offers, and the page starts with everything it has collected.
 
 The worst option is a permanent redirect to the homepage. Google can treat that kind of redirect as if the page no longer exists, so the links it collected stop counting.
 

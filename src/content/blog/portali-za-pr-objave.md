@@ -1,14 +1,14 @@
 ---
 title: "Hrvatski portali za PR objave: 335 portala, DR, promet i oznaka sponzorirano"
-description: "Koje hrvatske portale ChatGPT stvarno citira, koliko košta objava, što zakon kaže o oznaci sponzorirano i kako odabrati portal prema cilju."
+description: "Koje hrvatske portale ChatGPT stvarno citira, o čemu ovisi cijena objave, što zakon kaže o oznaci sponzorirano i kako odabrati portal prema cilju."
 date: 2026-11-01
 updated: 2026-12-27
 translation: croatian-news-sites-for-pr
 image: /blog/portali-za-pr-objave/naslovna.png
 imageAlt: "Hrvatski portali za PR objave"
 faq:
-  - q: "Koliko košta PR članak na Indexu?"
-    a: "Prema javnom cjeniku na cjenik.index.hr (provjereno 1. studenoga 2026.) PR članak stoji 500 € u Plus rubrici, 700 € u rubrici Shopping, 1.500 € u Sportu i Magazinu i 1.700 € u Vijestima, uz 3 sata na naslovnici. Native članak stoji od 1.600 € do 3.700 €."
+  - q: "O čemu ovisi cijena PR članka na hrvatskom portalu?"
+    a: "O portalu, rubrici, formatu (PR članak ili native), temi i tome koliko dugo članak stoji na naslovnici. Isti portal zato može imati nekoliko cijena. Za točan iznos pošaljite temu, željeni format i rok."
   - q: "Moraju li plaćeni članci biti označeni?"
     a: "Da. Direktiva 2005/29/EZ (Prilog I., točka 11.) prikriveno plaćeno oglašavanje u uredničkom sadržaju svrstava u prakse koje su nepoštene u svim okolnostima, a hrvatski Zakon o zaštiti potrošača (NN 19/22, 59/23, 59/26, članak 37. točka 16.) to smatra zavaravajućom poslovnom praksom. Ovo nije pravni savjet."
   - q: "Je li link sa sponzoriranog članka dofollow?"
@@ -95,18 +95,17 @@ Zato razlikujte dvije vrste objave:
 1) **Besplatna objava jer je priča vrijedna.** Urednik objavi tekst jer u njemu ima nešto novo: istraživanje, brojka, prvi takav slučaj u Hrvatskoj. Nema plaćanja, pa ni oznake. Poslovni portali takve priče rado uzimaju.
 2) **Plaćena objava.** Uvijek označena kao sponzorirani sadržaj, s linkom koji ima `rel="sponsored"` ili `rel="nofollow"`.
 
-## Koliko košta objava
+## O čemu ovisi cijena objave
 
-Portali cijene rijetko objavljuju. Raspon ispod izračunali smo iz ponuda za osnovnu objavu koje smo u listopadu 2026. prikupili za 334 portala iz kataloga. "Većina" je srednjih 50 % cijena.
+Portali cijene rijetko objavljuju, a isti portal može imati nekoliko cijena. Najviše odlučuje sljedeće:
 
-| Kategorija | Portala | Većina cijena | Medijan | Najviše |
-| --- | --- | --- | --- | --- |
-| Veliki nacionalni (vijesti, DR 70+) | 16 | 310 do 600 € | 420 € | 1.134 € |
-| Poslovni i tech | 37 | 100 do 270 € | 140 € | 756 € |
-| Regionalni | 103 | 50 do 130 € | 90 € | 392 € |
-| Lifestyle | 53 | 100 do 420 € | 200 € | 1.134 € |
+- **Rubrika.** Vijesti i naslovnica obično stoje više od tematske rubrike.
+- **Format.** Običan PR članak, native članak i cijeli serijal nisu ista usluga.
+- **Trajanje na naslovnici.** Pitajte koliko sati članak ondje stoji i ostaje li trajno u arhivi.
+- **Tema.** Neki portali određene djelatnosti odbijaju ili ih naplaćuju više.
+- **Tko piše tekst.** Gotov članak i članak koji piše redakcija nemaju istu cijenu.
 
-Cijena istog portala jako ovisi o formatu i rubrici. Index na [javnom cjeniku](https://cjenik.index.hr/) za PR članak traži od 500 € (Plus rubrika) do 1.700 € (Vijesti), uz 3 sata na naslovnici, a za native članak od 1.600 € do 3.700 €. Raspon iz tablice zato uzmite kao okvir, a točnu cijenu tražite za format koji vam treba.
+Kad tražite ponudu, pošaljite temu, željeni format, rok i stranicu na koju članak vodi. Tako ćete dobiti cijene koje možete usporediti.
 
 ## Što smo vidjeli u ChatGPT odgovorima
 
@@ -131,13 +130,13 @@ Ispod je 40 portala iz kataloga: najveći po prometu u svakoj kategoriji, portal
 
 ## Isti budžet, tri raspodjele
 
-Ilustracija s 1.000 € i cijenama iz gornje tablice. Nije ponuda ni jamstvo rezultata.
+Isti iznos možete potrošiti na tri načina. Ovo je usporedba, a ne ponuda ni jamstvo rezultata.
 
 | Raspodjela | Link za Google | Promet i čitatelji | AI vidljivost |
 | --- | --- | --- | --- |
-| 1 veliki nacionalni portal, bolji format | Jedan jak link, uz oznaku i `rel="sponsored"` slabiji | Najveći jednokratni doseg | Dobro ako AI taj portal citira za vašu temu |
-| 3 poslovna portala, oko 330 € po objavi | Tri tematska linka | Manja, ali ciljana publika | Dobro za B2B pitanja |
-| 5 regionalnih portala, oko 200 € po objavi | Pet linkova s lokalnih domena | Lokalni čitatelji u više gradova | Najbolje za lokalna pitanja ("... u Rijeci") |
+| Jedan veliki nacionalni portal, bolji format | Jedan jak link, uz oznaku i `rel="sponsored"` slabiji | Najveći jednokratni doseg | Dobro ako AI taj portal citira za vašu temu |
+| Nekoliko poslovnih portala | Više tematskih linkova | Manja, ali ciljana publika | Dobro za B2B pitanja |
+| Više regionalnih portala | Linkovi s lokalnih domena | Lokalni čitatelji u više gradova | Najbolje za lokalna pitanja ("... u Rijeci") |
 
 ## Prije nego platite objavu
 
@@ -182,5 +181,5 @@ Cijeli katalog s filterima po kategoriji, DR-u i prometu je na stranici [Portali
 - Google, označavanje odlaznih linkova (`rel="sponsored"`, `rel="nofollow"`): [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - Ahrefs, analiza 75.000 brendova i vidljivosti u AI Overviews (Louise Linehan, 26. svibnja 2025.): [ahrefs.com](https://ahrefs.com/blog/ai-overview-brand-correlation/)
 - Index.hr, cjenik oglašavanja, provjereno 1. studenoga 2026.: [cjenik.index.hr](https://cjenik.index.hr/)
-- DR i organski promet portala: Ahrefs, 28. listopada 2026. Oznaka i cijene: SERPRise katalog i ponude portala, listopad 2026.
+- DR i organski promet portala: Ahrefs, 28. listopada 2026. Oznaka: SERPRise katalog, listopad 2026.
 - ChatGPT testovi: [Što ChatGPT citira za hrvatske upite](/blog/chatgpt-citati-hrvatska/) i [case study osmrtnice](/blog/case-study-ai-vidljivost-osmrtnice/)

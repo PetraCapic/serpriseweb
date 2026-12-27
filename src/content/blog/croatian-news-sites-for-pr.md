@@ -1,6 +1,6 @@
 ---
 title: "Croatian News Sites for PR Articles: 335 Sites, DR, Traffic and Sponsored Labels"
-description: "Which Croatian news sites ChatGPT actually cites, what a PR article costs, what the law says about sponsored labels and how to pick a site for your goal."
+description: "Which Croatian news sites ChatGPT cites, what the price of a PR article depends on, what the law says about labels and how to pick a site for your goal."
 date: 2026-11-01
 updated: 2026-12-27
 lang: en
@@ -9,8 +9,8 @@ translation: portali-za-pr-objave
 image: /blog/croatian-news-sites-for-pr/cover.png
 imageAlt: "Croatian news sites for PR articles"
 faq:
-  - q: "How much does a PR article on Index.hr cost?"
-    a: "According to the public price list at cjenik.index.hr (checked on 1 November 2026), a PR article costs €500 in the Plus section, €700 in Shopping, €1,500 in Sport and Magazin and €1,700 in Vijesti (News), with 3 hours on the homepage. A native article costs from €1,600 to €3,700."
+  - q: "What does the price of a PR article on a Croatian news site depend on?"
+    a: "On the site, the section, the format (PR or native article), your topic and how long the article stays on the homepage. One site can therefore have several prices. For an exact figure, send the topic, the format you want and the deadline."
   - q: "Do paid articles have to be labelled?"
     a: "Yes. Directive 2005/29/EC (Annex I, point 11) lists disguised paid advertising in editorial content among the practices that are unfair in all circumstances, and the Croatian Consumer Protection Act (NN 19/22, 59/23, 59/26, Article 37, point 16) treats it as a misleading commercial practice. This is not legal advice."
   - q: "Is the link in a sponsored article dofollow?"
@@ -97,18 +97,17 @@ So tell the two kinds of publication apart:
 1) **Free publication because the story is worth it.** An editor publishes the piece because there is something new in it: research, a number, the first case of its kind in Croatia. There is no payment, so no label either. Business sites are happy to take stories like these.
 2) **Paid publication.** Always labelled as sponsored content, with a link that has `rel="sponsored"` or `rel="nofollow"`.
 
-## What a publication costs
+## What the price depends on
 
-News sites rarely publish their prices. We calculated the ranges below from quotes for a basic publication that we collected in October 2026 for 334 sites in the catalogue. "Most prices" is the middle 50% of prices.
+News sites rarely publish their prices, and one site can have several. These things decide most of it:
 
-| Category | Sites | Most prices | Median | Highest |
-| --- | --- | --- | --- | --- |
-| Big national (news, DR 70+) | 16 | €310 to €600 | €420 | €1,134 |
-| Business and tech | 37 | €100 to €270 | €140 | €756 |
-| Regional | 103 | €50 to €130 | €90 | €392 |
-| Lifestyle | 53 | €100 to €420 | €200 | €1,134 |
+- **Section.** News and the homepage usually cost more than a topical section.
+- **Format.** A standard PR article, a native article and a series are not the same service.
+- **Time on the homepage.** Ask how many hours the article stays there, and whether it stays in the archive for good.
+- **Topic.** Some sites refuse certain industries or charge more for them.
+- **Who writes it.** A finished article and one written by the site's team don't cost the same.
 
-The price for the same site depends heavily on format and section. On its [public price list](https://cjenik.index.hr/), Index.hr asks from €500 (Plus section) to €1,700 (Vijesti, its news section) for a PR article, with 3 hours on the homepage, and from €1,600 to €3,700 for a native article. So treat the ranges in the table as a frame, and ask for the exact price for the format you need.
+When you ask for a quote, send the topic, the format, the deadline and the page the article should link to. That way you get prices you can compare.
 
 ## What we saw in ChatGPT answers
 
@@ -133,13 +132,13 @@ Below are 40 sites from the catalogue: the biggest by traffic in each category, 
 
 ## Same budget, three splits
 
-An illustration with €1,000 and the prices from the table above. It is not a quote or a guarantee of results.
+You can spend the same amount in three ways. This is a comparison, not a quote or a guarantee of results.
 
 | Split | A link for Google | Traffic and readers | AI visibility |
 | --- | --- | --- | --- |
-| 1 big national site, better format | One strong link, weaker with the label and `rel="sponsored"` | Biggest one-off reach | Good if AI cites that site for your topic |
-| 3 business sites, about €330 per article | Three topical links | Smaller but targeted audience | Good for B2B queries |
-| 5 regional sites, about €200 per article | Five links from local domains | Local readers in several cities | Best for local queries ("... u Rijeci", "... in Rijeka") |
+| One big national site, better format | One strong link, weaker with the label and `rel="sponsored"` | Biggest one-off reach | Good if AI cites that site for your topic |
+| A few business sites | Several topical links | Smaller but targeted audience | Good for B2B queries |
+| Several regional sites | Links from local domains | Local readers in several cities | Best for local queries ("... u Rijeci", "... in Rijeka") |
 
 ## Before you pay for a publication
 
@@ -184,5 +183,5 @@ The full catalogue with filters by category, DR and traffic is on the [Publisher
 - Google, qualifying outbound links (`rel="sponsored"`, `rel="nofollow"`): [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - Ahrefs, analysis of 75,000 brands and visibility in AI Overviews (Louise Linehan, 26 May 2025): [ahrefs.com](https://ahrefs.com/blog/ai-overview-brand-correlation/)
 - Index.hr, advertising price list, checked on 1 November 2026: [cjenik.index.hr](https://cjenik.index.hr/)
-- DR and organic traffic of the sites: Ahrefs, 28 October 2026. Labels and prices: SERPRise catalogue and quotes from the sites, October 2026.
+- DR and organic traffic of the sites: Ahrefs, 28 October 2026. Labels: SERPRise catalogue, October 2026.
 - ChatGPT tests: [What ChatGPT cites for Croatian queries](/en/blog/chatgpt-citations-croatia/) and [the obituaries case study](/en/blog/ai-visibility-case-study-obituaries/)

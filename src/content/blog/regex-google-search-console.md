@@ -30,6 +30,8 @@ faq:
     a: "U RE2 sintaksi \\b prepoznaje samo engleska slova, brojke i podvlaku. Slova š, č, ć, ž i đ za njega nisu slova, pa \\bšto\\b ne hvata ni upit što je seo. Umjesto toga upišite (^|\\s)što(\\s|$)."
   - q: "Mogu li regexom vidjeti upite iz AI Modea i AI Overviewsa?"
     a: "Pojedinačne ne. Izvještaj o generativnom AI-ju ih ne prikazuje, ali Google od prosinca 2026. u izvještaj Insights postupno uvodi skupine sličnih upita iz AI odgovora. Dugi upiti u običnom izvještaju sliče pitanjima za AI alate, ali nisu dokaz da su iz njih došli."
+  - q: "Zašto u Search Consoleu vidim upite koji izgledaju kao promptovi?"
+    a: "Dio dolazi iz alata koji prate vidljivost u AI odgovorima. Agencija Seer Interactive našla je u svom Search Consoleu 138 vlastitih promptova, s oko 28.000 prikaza i 2 klika u tri mjeseca. Izdvojite ih regexom ^.{100,}$, a iz izvještaja ih izbacite uz Doesn't match regex."
   - q: "Zašto je zbroj klikova s filterom manji od ukupnog?"
     a: "Google iz tablice izostavlja rijetke, anonimizirane upite. U ukupnom zbroju su dok ne uključite filter po upitu, a s filterom nestaju."
   - q: "Koliko upita Search Console prikazuje?"
@@ -47,13 +49,21 @@ sources:
     url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
   - name: "Google Search Console Help: kako se broje upiti u AI Modeu"
     url: "https://support.google.com/webmasters/answer/7042828?hl=en"
+  - name: "Seer Interactive: vlastiti promptovi u Search Consoleu"
+    url: "https://www.seerinteractive.com/insights/clis-with-google-search-console"
+  - name: "Theory Road: analiza upita nalik promptovima na 25 webova (29. 10. 2026.)"
+    url: "https://www.theoryroad.com/insights/ghost-prompts-ai-trackers-in-search-console"
+  - name: "Google Search Central: ugrađeni filter za upite s brendom"
+    url: "https://developers.google.com/search/blog/2025/11/search-console-branded-filter"
+  - name: "Google Search Console API: includingRegex i excludingRegex"
+    url: "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
   - name: "RE2: popis podržane sintakse"
     url: "https://code.googlesource.com/re2/+/refs/heads/main/doc/syntax.txt"
 ---
 
-Regex filter u Google Search Consoleu jednim retkom izdvaja sve upite iste vrste: pitanja, cijene, usporedbe ili pogreške u imenu brenda. Ovdje je 60 gotovih regexa za kopiranje, na hrvatskom i engleskom. Svaki smo provjerili u RE2, sustavu za regex koji Search Console koristi, na 368 izmišljenih primjera.
+Regex filter u Google Search Consoleu jednim retkom izdvaja upite iste vrste: pitanja, cijene, usporedbe ili pogreške u imenu brenda. Ovdje je 60 gotovih regexa za kopiranje, na hrvatskom i engleskom. Svaki smo provjerili u RE2, sustavu za regex koji Search Console koristi, na više od 370 izmišljenih primjera.
 
-Engleske liste na hrvatskom webu često ne rade. Regex `\bšto\b` ne hvata ni upit „što je seo“, jer oznaka `\b` (granica riječi) naše š ne vidi kao slovo. Zato ova lista ima posebne regexe za hrvatski i alat u kojem svaki možete isprobati.
+Engleske liste na hrvatskom webu često ne rade. Regex `\bšto\b` ne hvata ni upit „što je seo“, jer oznaka `\b` (granica riječi) naše š ne vidi kao slovo. Zato ova lista ima posebne regexe za hrvatski i alat u kojem svaki možete isprobati ili složiti svoj.
 
 ## Osam filtera za početak
 
@@ -62,13 +72,27 @@ Ako imate deset minuta, krenite od ovih. Svaki naziv vodi na regex s gumbom za k
 | Filter | Što otkriva |
 |---|---|
 | [Upiti od 8 i više riječi](#rx-dugi-upiti) | Upite slične pitanjima koja ljudi pišu u ChatGPT |
-| [Pitanja na hrvatskom](#rx-pitanja) | Pitanja na koja vaša stranica još ne odgovara |
+| [Pitanja na hrvatskom](#rx-pitanja) | Pitanja za koja vas Google već prikazuje, pa provjerite odgovara li stranica na njih |
 | [Cijena na hrvatskom](#rx-cijena) | Ljude blizu odluke (cijena, cijene, cijenu, najjeftiniji) |
 | [Usporedbe na hrvatskom](#rx-usporedbe) | Ljude koji biraju između dvije opcije |
 | [Hrvatski superlativi (naj-)](#rx-naj) | Sve „najbolji“, „najjeftiniji“ i „najbliži“ odjednom |
 | [Problemi na hrvatskom](#rx-problemi) | Kupce koji još ne znaju kako se vaša usluga zove |
 | [Varijante imena brenda (Googleov primjer)](#rx-brend) | Promet bez brenda, uz „Doesn't match regex“ |
-| [Operatori pretrage](#rx-operatori) | Upite alata koji vam kvare CTR |
+| [Upiti dulji od 100 znakova](#rx-promptovi) | Duge promptove AI alata koji izgledaju kao kupci |
+
+## Upiti koje možda nije upisao čovjek
+
+Američka agencija Seer Interactive provjerila je svoj Search Console i ondje našla 138 promptova koje prati vlastitim alatom za AI vidljivost, zapisanih od riječi do riječi kao Google upiti. [Donijeli su oko 28.000 prikaza i samo 2 klika](https://www.seerinteractive.com/insights/clis-with-google-search-console) u tri mjeseca. Ako konkurencija prati promptove o vama, i njihovi mogu završiti u vašim podacima.
+
+Druga analiza, na 25 webova, našla je [647 redaka takvih upita s 1.965 prikaza i točno jednim klikom](https://www.theoryroad.com/insights/ghost-prompts-ai-trackers-in-search-console). Udio je ondje bio malen, oko 0,3 % svih prikaza u listopadu 2026., ali je rastao. Autor pritom piše da ne može dokazati tko ih šalje.
+
+Za vas to znači dvoje: CTR može pasti iako na stranici ništa nije krivo, a duga pitanja na popisu nisu uvijek pitanja kupaca. Provjerite svoje podatke:
+
+1. Uključite filter [za upite dulje od 100 znakova](#rx-promptovi).
+2. Poredajte po prikazima i pročitajte ih. Sumnjivi su oni koji počinju ulogom, npr. „kao voditelj marketinga u…“, i imaju puno prikaza, a nijedan klik.
+3. Za izvještaj ih izbacite istim regexom uz **Doesn't match regex**.
+
+Dug upit nije dokaz. Google ne kaže tko je pitao, a dio ljudi stvarno tako piše.
 
 ## Kako dodati regex filter u Search Console?
 
@@ -80,13 +104,43 @@ Ako imate deset minuta, krenite od ovih. Svaki naziv vodi na regex s gumbom za k
 
 ![Shema pet koraka za regex filter: Performance, Add filter, Query ili Page, Custom (regex), Apply](/blog/regex-google-search-console/koraci.png)
 
+Prije čitanja tablice namjestite dvije stvari:
+
+- **Razdoblje.** Zadana su zadnja 3 mjeseca, a možete ići 16 mjeseci unatrag. Za [sezonske upite](#rx-sezona) uzmite svih 16, inače prošlu sezonu ne vidite.
+- **Average position.** Kliknite taj okvir iznad grafikona i tablica dobiva stupac s pozicijom. Upit s puno prikaza i malo klikova na poziciji 6 traži bolji naslov ili odgovor. Isti takav na poziciji 35 gotovo nitko ne vidi, pa prvo treba ojačati stranicu.
+
+Kad je sve namješteno, spremite stranicu u oznake preglednika. Filter i razdoblje zapisani su u adresi izvještaja, pa ih idući put ne morate slagati ispočetka. Google taj zapis ne dokumentira, zato regexe čuvajte i u bilješkama.
+
 Google na [stranici pomoći](https://support.google.com/webmasters/answer/17011165?hl=en) navodi i tri pravila koja vrijedi zapamtiti. Regex se može podudariti bilo gdje u upitu dok ne dodate `^` za početak i `$` za kraj. Velika i mala slova ne razlikuje. Koristi RE2 sintaksu, pa dio regexa s foruma ne radi.
+
+### Osam znakova koje vrijedi znati
+
+S njima možete pročitati velik dio liste i prilagoditi je svojoj djelatnosti.
+
+| Znak | Znači | Primjer | Hvata | Ne hvata |
+|---|---|---|---|---|
+| `\|` | ili | `krov\|fasad` | fasada cijena | parket cijena |
+| `^` | početak upita | `^kako` | kako očistiti bojler | znaš li kako očistiti bojler |
+| `$` | kraj upita | `cijena$` | popravak krova cijena | cijena popravka krova |
+| `(^\|\s)` | početak riječi | `(^\|\s)krov` | popravak krova | pokrov za bazen |
+| `[ ]` | jedno od ovih slova | `[čc]i[šs][ćc]enje` | ciscenje tepiha | čistač tepiha |
+| `?` | znak ispred može i nedostajati | `t-?shirt` | tshirt | t shirt |
+| `\S*` | ostatak riječi | `^krov\S*$` | krovopokrivač | krovopokrivač rijeka |
+| `\` | sljedeći znak čitaj doslovno | `cjenik\.pdf` | /cjenik.pdf | /cjenik-pdf/ |
+
+Zadnji redak lako je zaboraviti. Točka bez obrnute kose crte znači „bilo koji znak“, pa u adresama pišite `\.` i `\?`.
 
 ## Isprobajte svoj regex
 
 Alat kreće s regexom koji izgleda ispravno, a ne radi. Zamijenite ga s `(^|\s)što(\s|$)` i pogledajte razliku.
 
 <div data-embed="rx-tester"></div>
+
+### Ne pišete regex? Složite ga od običnih riječi
+
+Upišite riječi iz svoje djelatnosti. Alat složi regex koji hvata padeže i pisanje bez kvačica, a zatim ga možete isprobati iznad.
+
+<div data-embed="rx-gradi"></div>
 
 ## Šest zamki zbog kojih filter laže
 
@@ -112,7 +166,7 @@ I ispravljeni oblik ima granicu: ne hvata riječ uz upitnik ili zarez, npr. „p
 
 ### 2. Izrazi (?!...) i (?=...) ne rade
 
-Kruže u mnogim vodičima, ali RE2 ih odbija. Riječ koju želite izbaciti upišite normalno i odaberite **Doesn't match regex**.
+Kruže u mnogim vodičima, ali RE2 ih odbija. Riječ koju želite izbaciti upišite normalno i odaberite **Doesn't match regex**. Trebate li oboje, npr. pitanja bez brenda, pogledajte [kako spojiti dva uvjeta](#kako-spojiti-dva-uvjeta).
 
 ### 3. Navodnici kopirani zajedno s regexom
 
@@ -126,11 +180,24 @@ Filter Page gleda cijelu adresu, od `https://`. Koristite `^https?://[^/]+/blog/
 
 Regex `(seo | sem | ppc)` traži i razmake, pa ne hvata upit „seo“. Točno je `(seo|sem|ppc)`.
 
+Pazite i na [Googleovu stranicu pomoći](https://support.google.com/webmasters/answer/17011165?hl=en): predložak je ondje napisan s razmacima oko znaka `|`, pa ga nemojte doslovno prepisati.
+
 Još gora je crta viška. Regex `seo|sem|` hvata svaki upit, a uz „Doesn't match regex“ tablica ostane prazna. To se lako dogodi kad riječi iz liste mijenjate svojima.
 
 ### 6. Riječ skrivena u drugoj riječi
 
 „Cijen“ hvata i „pacijent“, „kvar“ hvata „kvart“, „kupi“ hvata „kupina“, a englesko „best“ hvata „asbestos“. Zato većina regexa u listi ima početak i kraj riječi.
+
+### Tablica je prazna? Provjerite ovim redom
+
+1. **Zalijepite regex u [alat iznad](#isprobajte-svoj-regex).** Javit će ako zapis nije ispravan ili ako su ostali navodnici i razmaci. Česta greška je upitnik bez kose crte: `?utm` ne radi, `\?utm` radi.
+2. **Je li filter pravi?** Regex za upite ide na Query, a za adrese na Page. Provjerite i nije li ostalo „Doesn't match regex“.
+3. **Maknite `^` i `$`.** Regex `^seo$` hvata samo upit „seo“, ne i „seo alat“.
+4. **Produljite razdoblje na 16 mjeseci** i maknite filtere za zemlju i uređaj.
+5. **Tražite [UTM oznake](#rx-utm) ili parametre?** Google većinu podataka upisuje uz kanonsku adresu stranice. Nula redaka zato ne znači da na te linkove nitko ne klika.
+6. **Tražite [HTTP adrese](#rx-http) ili [poddomene](#rx-testne)?** Za njih treba [Domain property](https://support.google.com/webmasters/answer/34592?hl=en). URL-prefix obuhvaća samo adrese koje počinju točno onako kako ste ih upisali.
+
+Ako je tablica i tada prazna, takvih upita vjerojatno nema ili su prerijetki da bi ih Google prikazao.
 
 ## Lista: 60 regexa za kopiranje
 
@@ -141,7 +208,8 @@ Svaki ima objašnjenje, dva upita koja hvata i jedan koji preskače. Primjeri su
 ### Dugi i razgovorni upiti
 
 <div class="rx-group" data-g="ai" data-t="Dugi i razgovorni upiti">
-<div class="rx-item" id="rx-dugi-upiti" data-g="ai"><p class="rx-name">Upiti od 8 i više riječi</p><code class="rx-code">^(?:\S+\s+){7,}\S+$</code><p class="rx-why">Dugi upiti nose uvjete: budžet, prostor, iskustvo. Tako ljudi pišu i AI alatima, ali dug upit nije dokaz da je došao iz AI-ja. Za 10 i više riječi upišite 9 umjesto 7.</p><p class="rx-ex"><i><b>Hvata:</b> <span>how do i choose a roofer for an old house</span><span>koja je najbolja perilica rublja za malu kupaonicu 2026</span></i><i><b>Ne hvata:</b> <span>best crm for small teams</span></i></p><p class="rx-src">Izvor: <a href="https://www.linkedin.com/posts/jakezward_quick-seo-ai-search-hack-1-open-google-activity-7536776215173648384-8uk-" target="_blank" rel="noopener nofollow">LinkedIn</a></p></div>
+<div class="rx-item" id="rx-dugi-upiti" data-g="ai"><p class="rx-name">Upiti od 8 i više riječi</p><code class="rx-code">^(?:\S+\s+){7,}\S+$</code><p class="rx-why">Dugi upiti nose uvjete: budžet, prostor, iskustvo. Tako ljudi pišu i AI alatima, ali dug upit nije dokaz da je došao iz AI-ja. Za 10 i više riječi upišite 9 umjesto 7. Ako popis pune upiti sa site:, koristite ^(?:[^\s:]+\s+){7,}[^\s:]+$.</p><p class="rx-ex"><i><b>Hvata:</b> <span>how do i choose a roofer for an old house</span><span>koja je najbolja perilica rublja za malu kupaonicu 2026</span></i><i><b>Ne hvata:</b> <span>best crm for small teams</span></i></p><p class="rx-src">Izvor: <a href="https://www.linkedin.com/posts/jakezward_quick-seo-ai-search-hack-1-open-google-activity-7536776215173648384-8uk-" target="_blank" rel="noopener nofollow">LinkedIn</a></p></div>
+<div class="rx-item" id="rx-promptovi" data-g="ai"><p class="rx-name">Upiti dulji od 100 znakova</p><code class="rx-code">^.{100,}$</code><p class="rx-why">Često su to promptovi iz alata koji prate AI vidljivost, a ne kupci. Pročitajte ih prije nego što po njima pišete članak, a za izvještaj ih izbacite uz „Doesn't match regex“.</p><p class="rx-ex"><i><b>Hvata:</b> <span>kao vlasnik manje građevinske tvrtke u splitu tražim računovodstveni servis s iskustvom u paušalnim obrtima i eu projektima</span></i><i><b>Ne hvata:</b> <span>koliko košta popravak krova</span></i></p><p class="rx-src">Ideja: <a href="https://www.theoryroad.com/insights/ghost-prompts-ai-trackers-in-search-console" target="_blank" rel="noopener nofollow">theoryroad.com</a></p></div>
 <div class="rx-item" id="rx-cetiri-rijeci" data-g="ai"><p class="rx-name">Upiti od 4 i više riječi</p><code class="rx-code">\S+(\s+\S+){3,}</code><p class="rx-why">Blaža granica za webove s manje prometa, gdje upita od osam riječi gotovo nema. Grupirajte ih po temi i tražite skupine koje dijele jednu stranicu.</p><p class="rx-ex"><i><b>Hvata:</b> <span>kako očistiti kamenac s tuša</span><span>best running shoes for women</span></i><i><b>Ne hvata:</b> <span>best running shoes</span></i></p><p class="rx-src">Izvor: <a href="https://seocrawl.ai/blog/google-search-console-regex" target="_blank" rel="noopener nofollow">seocrawl.ai</a></p></div>
 <div class="rx-item" id="rx-jedna-rijec" data-g="ai"><p class="rx-name">Upiti od jedne riječi</p><code class="rx-code">^\S+$</code><p class="rx-why">Opći pojmovi i goli naziv brenda. Služe za praćenje, ne za optimizaciju.</p><p class="rx-ex"><i><b>Hvata:</b> <span>šešir</span><span>t-shirt</span></i><i><b>Ne hvata:</b> <span>crni šešir</span></i></p></div>
 <div class="rx-item" id="rx-razgovorni" data-g="ai"><p class="rx-name">Razgovorni upiti na hrvatskom</p><code class="rx-code">(^|\s)(mo[žz]e[šs] li|mo[žz]ete li|daj mi|napi[šs]i mi|preporu[čc]i mi|objasni mi|pomozi mi|trebam|[žz]elim|imam)(\s|$)</code><p class="rx-why">Upiti napisani kao rečenica. Uglate zagrade hvataju i pisanje bez kvačica. Ponavljane situacije („trebam…“, „imam…“) prepišite u podnaslove.</p><p class="rx-ex"><i><b>Hvata:</b> <span>preporuči mi tihu perilicu za mali stan</span><span>trebam majstora za krov u zadru</span></i><i><b>Ne hvata:</b> <span>tiha perilica mali stan</span></i></p></div>
@@ -153,7 +221,7 @@ Svaki ima objašnjenje, dva upita koja hvata i jedan koji preskače. Primjeri su
 ### Pitanja
 
 <div class="rx-group" data-g="pitanja" data-t="Pitanja">
-<div class="rx-item" id="rx-pitanja" data-g="pitanja"><p class="rx-name">Pitanja na hrvatskom</p><code class="rx-code">^(tko|što|[šs]ta|sto (je|su|zna[čc]i)|kako|gdje|kamo|kad|kada (je|se|su|[ćc]e|treba|mogu)|za[šs]to|koliko|koj([aeiu]|e[mg]|im|ih|oj)|koga|kome|[čc]ij([aeiu]|e[mg]|im|ih|oj)|[čc]emu|[čc]ime|kakav|kakv([aeiou]|im|ih|oj|og))(\s|$)</code><p class="rx-why">Upitne riječi s kvačicama i bez njih. „Sto“ bez kvačice hvata samo uz je, su ili znaci, jer „sto“ može značiti i stol ili broj 100. „Kada“ traži glagol iza sebe zbog kade za kupanje. Pitanje s puno prikaza i malo klikova dodajte kao podnaslov i odgovorite u prve dvije rečenice.</p><p class="rx-ex"><i><b>Hvata:</b> <span>što učiniti kad pukne cijev</span><span>koliko traje lakiranje parketa</span></i><i><b>Ne hvata:</b> <span>sto za blagovaonicu hrast</span></i></p></div>
+<div class="rx-item" id="rx-pitanja" data-g="pitanja"><p class="rx-name">Pitanja na hrvatskom</p><code class="rx-code">^(tko|što|[šs]ta|sto (je|su|zna[čc]i)|kako|gdje|kamo|kad|kada (je|se|su|[ćc]e|treba|mogu|\S+ti)|za[šs]to|koliko|koj([aeiu]|e[mg]|im|ih|oj)|koga|kome|[čc]ij([aeiu]|e[mg]|im|ih|oj)|[čc]emu|[čc]ime|kakav|kakv([aeiou]|im|ih|oj|og))(\s|$)</code><p class="rx-why">Upitne riječi s kvačicama i bez njih. „Sto“ bez kvačice hvata samo uz je, su ili znaci, jer „sto“ može značiti i stol ili broj 100. „Kada“ traži glagol iza sebe zbog kade za kupanje. Pitanje s puno prikaza i malo klikova dodajte kao podnaslov i odgovorite u prve dvije rečenice.</p><p class="rx-ex"><i><b>Hvata:</b> <span>što učiniti kad pukne cijev</span><span>koliko traje lakiranje parketa</span></i><i><b>Ne hvata:</b> <span>sto za blagovaonicu hrast</span></i></p></div>
 <div class="rx-item" id="rx-pitanja-li" data-g="pitanja"><p class="rx-name">Pitanja s „li“</p><code class="rx-code">\sli(\s|$)</code><p class="rx-why">Najkraći hrvatski filter za pitanja na koja se odgovara s da ili ne. Prva rečenica odgovora neka bude da, ne ili o čemu ovisi.</p><p class="rx-ex"><i><b>Hvata:</b> <span>može li pas jesti jabuke</span><span>isplati li se toplinska pumpa</span></i><i><b>Ne hvata:</b> <span>lipa čaj</span></i></p></div>
 <div class="rx-item" id="rx-pitanja-broj" data-g="pitanja"><p class="rx-name">Pitanja koja traže brojku</p><code class="rx-code">\bhow (much|many|long|often|far|big)\b|(^|\s)koliko(\s|$)</code><p class="rx-why">Čitatelj želi cijenu, trajanje ili količinu. Raspon i uvjete stavite na vrh stranice, najbolje u malu tablicu.</p><p class="rx-ex"><i><b>Hvata:</b> <span>how long does epoxy take to dry</span><span>koliko traje lakiranje parketa</span></i><i><b>Ne hvata:</b> <span>how to paint a wall</span></i></p></div>
 <div class="rx-item" id="rx-pitanja-en" data-g="pitanja"><p class="rx-name">Pitanja na engleskom</p><code class="rx-code">^(who|what|when|where|why|how|which|can|could|should|would|will|do|does|did|is|are|was|were|has|have)([\s'’-]|$)</code><p class="rx-why">Umjesto \b na kraju traži razmak ili apostrof, inače bi „do“ hvatao i „doček“ i „dođi“. I dalje hvata „can opener“ i „will smith“, pa rezultat pregledajte.</p><p class="rx-ex"><i><b>Hvata:</b> <span>how long does a boiler last</span><span>is a heat pump worth it</span></i><i><b>Ne hvata:</b> <span>boiler lifespan</span></i></p><p class="rx-src">Ideja: <a href="https://www.linkedin.com/posts/jakezward_my-seo-hack-yesterday-was-seen-by-170k-people-activity-7534241271616323584-acjs" target="_blank" rel="noopener nofollow">LinkedIn</a></p></div>
@@ -162,9 +230,9 @@ Svaki ima objašnjenje, dva upita koja hvata i jedan koji preskače. Primjeri su
 ### Cijena, kupnja i traženje izvođača
 
 <div class="rx-group" data-g="cijena" data-t="Cijena, kupnja i traženje izvođača">
-<div class="rx-item" id="rx-cijena" data-g="cijena"><p class="rx-name">Cijena na hrvatskom</p><code class="rx-code">(^|\s)(cijen\S*|cjenik\S*|ko[šs]ta(ju)?|(naj)?(jeftin|povoljn)\S*)(\s|$)</code><p class="rx-why">Hvata padeže i superlative: cijena, cijenu, najjeftinija. Bez početka riječi „cijen“ hvata i „pacijent“. Na stranicu usluge dodajte dio „o čemu ovisi cijena“.</p><p class="rx-ex"><i><b>Hvata:</b> <span>lakiranje parketa cijena</span><span>koliko kosta krovopokrivač</span></i><i><b>Ne hvata:</b> <span>prava pacijenata u bolnici</span></i></p></div>
+<div class="rx-item" id="rx-cijena" data-g="cijena"><p class="rx-name">Cijena na hrvatskom</p><code class="rx-code">(^|\s)(cijen\S*|cen[aeu]|cjenik\S*|ko[šs]ta(ju)?|(naj)?(jeftin|povoljn)\S*)(\s|$)</code><p class="rx-why">Hvata padeže, superlative i „cena“, kako dio ljudi piše. Bez početka riječi „cijen“ hvata i „pacijent“. Na stranicu usluge dodajte dio „o čemu ovisi cijena“.</p><p class="rx-ex"><i><b>Hvata:</b> <span>lakiranje parketa cijena</span><span>koliko kosta krovopokrivač</span></i><i><b>Ne hvata:</b> <span>prava pacijenata u bolnici</span></i></p></div>
 <div class="rx-item" id="rx-kupnja" data-g="cijena"><p class="rx-name">Kupnja na hrvatskom</p><code class="rx-code">(^|\s)(kupi(ti|m)?|kupnj\S*|kupovin\S*|naru[čc]i\S*|prodaj\S*|dostav\S*|na rate)(\s|$)</code><p class="rx-why">Točni oblici umjesto „kupi“ bilo gdje, jer „kupi“ hvata i „kupina“. Provjerite vodi li upit na stranicu s kupnjom, rokom i dostavom.</p><p class="rx-ex"><i><b>Hvata:</b> <span>kupiti drva za ogrjev</span><span>naručiti tortu zadar</span></i><i><b>Ne hvata:</b> <span>kupina sadnja</span></i></p></div>
-<div class="rx-item" id="rx-izvodac" data-g="cijena"><p class="rx-name">Traži izvođača</p><code class="rx-code">(^|\s)(izvo[đd]a[čc]\S*|obrt\S*|agencij\S*|tvrtk[aeiu]|firm[aeiu]|majstor\S*|uslug[aeu]|servis(er|i|a)?|ponud[aeu])(\s|$)</code><p class="rx-why">Većina ovdje traži nekoga tko će posao napraviti, ali prolaze i „kako otvoriti tvrtku“ i „majstor i margarita“. Ako se prikazuje blog, a ne usluga, pojačajte interne linkove prema usluzi.</p><p class="rx-ex"><i><b>Hvata:</b> <span>agencija za digitalni pr</span><span>majstor za pločice rijeka</span></i><i><b>Ne hvata:</b> <span>kako sam popraviti perilicu</span></i></p></div>
+<div class="rx-item" id="rx-izvodac" data-g="cijena"><p class="rx-name">Traži izvođača</p><code class="rx-code">(^|\s)(izvo[đd]a[čc]\S*|obrt\S*|agencij\S*|tvrtk[aeiu]|firm[aeiu]|majstor\S*|uslug[aeu]|servis(er|i|a)?|ponud[aeu])(\s|$)</code><p class="rx-why">Većina ovdje traži nekoga tko će posao napraviti, ali prolaze i „kako otvoriti tvrtku“ i „majstor i margarita“. Dodajte svoju djelatnost, npr. vodoinstalater. Ako se prikazuje blog, a ne usluga, pojačajte interne linkove prema usluzi.</p><p class="rx-ex"><i><b>Hvata:</b> <span>agencija za digitalni pr</span><span>majstor za pločice rijeka</span></i><i><b>Ne hvata:</b> <span>kako sam popraviti perilicu</span></i></p></div>
 <div class="rx-item" id="rx-popusti" data-g="cijena"><p class="rx-name">Popusti i akcije</p><code class="rx-code">(^|\s)(popust[ia]?|kupon\S*|sni[žz]enj\S*|rasprodaj\S*|akcij[aeiu]|black friday)(\s|$)</code><p class="rx-why">Napravite jednu stalnu stranicu za akcije i osvježavajte je, umjesto nove za svaku kampanju.</p><p class="rx-ex"><i><b>Hvata:</b> <span>madrac popust</span><span>kupon za besplatnu dostavu</span></i><i><b>Ne hvata:</b> <span>popustljiv roditelj</span></i></p></div>
 <div class="rx-item" id="rx-cijena-en" data-g="cijena"><p class="rx-name">Cijena na engleskom</p><code class="rx-code">\b(pric(e|es|ing)|costs?|cheap(er|est)?|how much (is|are|do|does|for|to)|quotes?|fees?)\b</code><p class="rx-why">Cijele riječi, jer „cost“ bez granica hvata i „costa rica“, a „price“ i „priceless“. „Love quotes“ i „fisher price“ i dalje prolaze.</p><p class="rx-ex"><i><b>Hvata:</b> <span>roof repair cost per square meter</span><span>crm pricing for small teams</span></i><i><b>Ne hvata:</b> <span>costa rica itinerary</span></i></p></div>
 <div class="rx-item" id="rx-kupnja-en" data-g="cijena"><p class="rx-name">Kupnja na engleskom</p><code class="rx-code">\b(buy|order|purchase|for sale|in stock|delivery)\b</code><p class="rx-why">Googleov primjer buy|purchase|order s granicama riječi, da ne hvata „border“ i „recorder“. „Order“ hvata i „harry potter books in order“; ako vam to puni popis, maknite ga.</p><p class="rx-ex"><i><b>Hvata:</b> <span>buy oak flooring online</span><span>order birthday cake same day</span></i><i><b>Ne hvata:</b> <span>border collie puppies</span></i></p><p class="rx-src">Ideja: <a href="https://developers.google.com/search/blog/2021/06/regex-negative-match" target="_blank" rel="noopener nofollow">Google</a></p></div>
@@ -178,7 +246,6 @@ Svaki ima objašnjenje, dva upita koja hvata i jedan koji preskače. Primjeri su
 <div class="rx-item" id="rx-recenzije" data-g="usporedbe"><p class="rx-name">Recenzije i iskustva</p><code class="rx-code">(^|\s)(recenzij\S*|iskustv\S*|ocjen\S*|mi[šs]ljenj\S*|forum|preporuk\S*|isplati li se)(\s|$)</code><p class="rx-why">Uz recenzije hvata i „iskustva“, „forum“ i „isplati li se“. Dodajte mane i kome proizvod ne odgovara.</p><p class="rx-ex"><i><b>Hvata:</b> <span>toplinska pumpa iskustva</span><span>robot usisavač recenzije</span></i><i><b>Ne hvata:</b> <span>toplinska pumpa cijena</span></i></p></div>
 <div class="rx-item" id="rx-usporedbe-en" data-g="usporedbe"><p class="rx-name">Usporedbe i zamjene na engleskom</p><code class="rx-code">\b(vs|versus|compare[sd]?|comparing|comparisons?|alternatives?|competitors?|instead of|replacements?|better than|differences? between|switch(ing)? (from|to)|substitutes?|similar to|equivalent to)\b</code><p class="rx-why">Kruži X-om kao filter i za cijene i recenzije, ali tih riječi u njemu nema. Za usporedbe je dobar, no „replacement“ hvata i „roof replacement cost“. Ako nudite zamjenu dijelova, izbacite replacements? iz popisa.</p><p class="rx-ex"><i><b>Hvata:</b> <span>hubspot vs salesforce</span><span>alternatives to google sheets</span></i><i><b>Ne hvata:</b> <span>crm pricing</span></i></p><p class="rx-src">Izvor: <a href="https://x.com/edwardeachday/status/2129986878451466507" target="_blank" rel="noopener nofollow">X</a></p></div>
 <div class="rx-item" id="rx-najbolje-en" data-g="usporedbe"><p class="rx-name">Najbolje i top liste na engleskom</p><code class="rx-code">\b(best|top \d+|top rated|worth it)\b</code><p class="rx-why">„Best“ bez granica hvata „asbestos“, a „top“ hvata „laptop“. Pogledajte tko je na listama za taj upit i možete li doći na postojeću prije nego napišete svoju.</p><p class="rx-ex"><i><b>Hvata:</b> <span>best robot vacuum for pet hair</span><span>top 10 crm tools</span></i><i><b>Ne hvata:</b> <span>asbestos removal cost</span></i></p></div>
-<div class="rx-item" id="rx-komercijalni-en" data-g="usporedbe"><p class="rx-name">Široki komercijalni filter (engleski)</p><code class="rx-code">\b(vs|versus|alternative|alternatives|competitor|competitors|compare|comparison|pricing|price|cost|review|reviews|best)\b</code><p class="rx-why">Za prvi pregled. Ne hvata množinu „prices“ i „costs“.</p><p class="rx-ex"><i><b>Hvata:</b> <span>best crm for plumbers</span><span>robot vacuum comparison</span></i><i><b>Ne hvata:</b> <span>iphone prices</span></i></p><p class="rx-src">Izvor: <a href="https://x.com/spreadjam/status/2117715281812533343" target="_blank" rel="noopener nofollow">X</a></p></div>
 </div>
 
 ### Problemi i pritužbe
@@ -191,6 +258,10 @@ Svaki ima objašnjenje, dva upita koja hvata i jedan koji preskače. Primjeri su
 </div>
 
 ### Brend
+
+Prvo pogledajte nudi li vam Search Console [ugrađen filter za upite s brendom i bez njega](https://developers.google.com/search/blog/2025/11/search-console-branded-filter) (Branded i Non-branded). Google sam prepoznaje i pogreške u imenu i nazive vaših proizvoda, ali zna i pogriješiti. Filtera nema na webovima s malo prikaza ni na propertyju za jednu mapu ili poddomenu.
+
+Regex vam treba ako taj filter nemate ili ako brojke pratite kroz vrijeme. Google je 5. prosinca 2026. [doradio razvrstavanje](https://support.google.com/webmasters/answer/6211453?hl=en), pa promet s brendom od tog dana može pasti samo zbog toga. Vaš regex ostaje isti dok ga sami ne promijenite.
 
 <div class="rx-group" data-g="brend" data-t="Brend">
 <div class="rx-item" id="rx-brend" data-g="brend"><p class="rx-name">Varijante imena brenda (Googleov primjer)</p><code class="rx-code">willow tree|wilow tree|willowtree|willowtee</code><p class="rx-why">Zamijenite svojim imenom. Isti regex uz „Doesn't match regex“ daje upite bez brenda. Kratko ime ili običnu riječ omeđite: (^|\s)ime(\s|$).</p><p class="rx-ex"><i><b>Hvata:</b> <span>willow tree opening hours</span><span>wilow tree</span></i><i><b>Ne hvata:</b> <span>willow basket</span></i></p><p class="rx-src">Izvor: <a href="https://developers.google.com/search/blog/2021/06/regex-negative-match" target="_blank" rel="noopener nofollow">Google</a></p></div>
@@ -238,7 +309,7 @@ Svaki ima objašnjenje, dva upita koja hvata i jedan koji preskače. Primjeri su
 <div class="rx-item" id="rx-utm" data-g="stranice"><p class="rx-name">UTM oznake u adresi</p><code class="rx-code">[?&amp;]utm_[a-z]+=</code><p class="rx-why">Promet s označenih linkova, najčešće s Google Business profila.</p><p class="rx-ex"><i><b>Hvata:</b> <span>https://www.example.com/?utm_source=gbp&amp;utm_medium=organic</span><span>https://www.example.com/kontakt/?id=7&amp;utm_source=gbp</span></i><i><b>Ne hvata:</b> <span>https://www.example.com/kontakt/?id=7</span></i></p><p class="rx-src">Ideja: <a href="https://www.brightlocal.com/learn/advanced-google-search-console-local/" target="_blank" rel="noopener nofollow">brightlocal.com</a></p></div>
 <div class="rx-item" id="rx-parametri" data-g="stranice"><p class="rx-name">Filteri, sortiranje i straničenje</p><code class="rx-code">[?&amp;](page|paged|sort|orderby|filter[^=]*|color|size|q|s)=|/page/\d+/?$</code><p class="rx-why">Adrese koje web stvara sam. Ako imaju prikaze, provjerite canonical i interne linkove.</p><p class="rx-ex"><i><b>Hvata:</b> <span>https://www.example.com/tenisice/?sort=price</span><span>https://www.example.com/tenisice/?color=green&amp;page=2</span></i><i><b>Ne hvata:</b> <span>https://www.example.com/tenisice/</span></i></p></div>
 <div class="rx-item" id="rx-duboke" data-g="stranice"><p class="rx-name">Duboke stranice (4 i više razina)</p><code class="rx-code">^https?://[^/]+(/[^/?#]+){4,}</code><p class="rx-why">Broji razine u adresi, ne klikove od naslovnice. Duboku stranicu s puno prikaza povežite s viših razina.</p><p class="rx-ex"><i><b>Hvata:</b> <span>https://www.example.com/shop/kuhinja/lonci/inox/</span><span>https://www.example.com/a/b/c/d/e</span></i><i><b>Ne hvata:</b> <span>https://www.example.com/shop/kuhinja/lonci/</span></i></p></div>
-<div class="rx-item" id="rx-jezicne-mape" data-g="stranice"><p class="rx-name">Jezične mape</p><code class="rx-code">^https?://[^/]+/(en|de|it|sl)(/|$)</code><p class="rx-why">Hrvatski dio dobijete istim regexom uz „Doesn't match regex“.</p><p class="rx-ex"><i><b>Hvata:</b> <span>https://www.example.com/en/</span><span>https://www.example.com/de/preise/</span></i><i><b>Ne hvata:</b> <span>https://www.example.com/enciklopedija/</span></i></p></div>
+<div class="rx-item" id="rx-jezicne-mape" data-g="stranice"><p class="rx-name">Jezične mape</p><code class="rx-code">^https?://[^/]+/(en|de|it|sl)(-[a-z]{2})?(/|$)</code><p class="rx-why">Hvata i regionalne mape poput /en-gb/ i /de-at/. Hrvatski dio dobijete istim regexom uz „Doesn't match regex“. Ako su jezici na poddomenama, upišite ^https?://(en|de|it|sl)\. na Domain propertyju.</p><p class="rx-ex"><i><b>Hvata:</b> <span>https://www.example.com/en/</span><span>https://www.example.com/de/preise/</span></i><i><b>Ne hvata:</b> <span>https://www.example.com/enciklopedija/</span></i></p></div>
 <div class="rx-item" id="rx-pdf" data-g="stranice"><p class="rx-name">PDF i drugi dokumenti</p><code class="rx-code">\.(pdf|docx?|xlsx?|pptx?)($|\?)</code><p class="rx-why">PDF nema navigaciju ni kontakt. Za onaj s puno prikaza napravite običnu stranicu.</p><p class="rx-ex"><i><b>Hvata:</b> <span>https://www.example.com/cjenik.pdf</span><span>https://www.example.com/upute/bojler.pdf?v=2</span></i><i><b>Ne hvata:</b> <span>https://www.example.com/pdf-u-word/</span></i></p><p class="rx-src">Ideja: <a href="https://getbutterfly.com/regular-expressions-regex-in-google-search-console/" target="_blank" rel="noopener nofollow">getbutterfly.com</a></p></div>
 <div class="rx-item" id="rx-http" data-g="stranice"><p class="rx-name">Stare HTTP adrese</p><code class="rx-code">^http:</code><p class="rx-why">Na webu s HTTPS-om ne bi trebalo biti redaka. Radi na Domain propertyju.</p><p class="rx-ex"><i><b>Hvata:</b> <span>http://www.example.com/</span><span>http://example.com/blog/</span></i><i><b>Ne hvata:</b> <span>https://www.example.com/</span></i></p></div>
 <div class="rx-item" id="rx-testne" data-g="stranice"><p class="rx-name">Testne poddomene u Googleu</p><code class="rx-code">^https?://(dev|test|staging|beta|demo|stari)[.-]</code><p class="rx-why">Zaboravljene kopije weba. Zaključajte ih lozinkom. Radi na Domain propertyju.</p><p class="rx-ex"><i><b>Hvata:</b> <span>https://staging.example.com/</span><span>https://dev-2.example.com/blog/</span></i><i><b>Ne hvata:</b> <span>https://www.example.com/test/</span></i></p></div>
@@ -257,13 +328,45 @@ Ovim redom od popisa upita dođete do promjene na stranici:
 2. **Kliknite upit i otvorite karticu Pages.** Vidite koju stranicu Google već prikazuje za njega.
 3. **Odgovara li ta stranica na upit?** Ako je tema ista, dodajte podnaslov i odgovor u prve dvije rečenice ispod njega.
 4. **Nova stranica samo ako je namjera drukčija.** Dvije stranice na istu temu natječu se jedna s drugom.
-5. **Zapišite datum i usporedite nakon 28 dana.** Google novu verziju prvo mora pročitati, pa ne mijenjajte stranicu svaka dva dana.
+5. **Zapišite datum i usporedite nakon 28 dana.** Desnim klikom na grafikon dodajte bilješku na dan izmjene. Kad prođe 28 dana, pričekajte još dva do tri, jer toliko podaci kasne. Zatim kliknite filter s datumom, odaberite **Compare** i usporedite 28 dana nakon izmjene s 28 dana prije nje, uz isti regex. Prikaze, klikove i poziciju gledajte zajedno. Bilješka se u usporedbi ne vidi, pa datum provjerite prije toga.
 
 Primjer s izmišljenim podacima: stranica o krovovima ima 900 prikaza i 4 klika za „koliko košta popravak krova“. Cijena se u tekstu ne spominje. Dodate podnaslov s tim pitanjem, raspon i tri stvari o kojima ovisi, i ne pišete novi članak.
 
 ![Primjer s izmišljenim podacima: od upita s 900 prikaza i 4 klika do podnaslova s odgovorom na postojećoj stranici](/blog/regex-google-search-console/upit-u-promjenu.png)
 
+### Kako spojiti dva uvjeta?
+
+- **Pitanja za jedan dio weba.** Dodajte dva filtera: regex za [pitanja](#rx-pitanja) na Query i `^https?://[^/]+/usluge/` na Page. Ostaju samo pitanja uz koja se prikazuju stranice usluga.
+- **Dvije riječi u bilo kojem redoslijedu.** Napišite oba: `cijena.*zagreb|zagreb.*cijena`. Oznaka `.*` znači „bilo što između“.
+- **Pitanja bez brenda.** Jedan regex to ne može. U Search Consoleu filtrirajte pitanja i izvezite tablicu. Stupac s upitima zalijepite u [alat](#isprobajte-svoj-regex), upišite regex za brend i odaberite „Doesn't match regex“. Gumb „Kopiraj pogođene“ daje čist popis.
+
 Ako isti posao radite svaki tjedan, [spojite Search Console s Claude Codeom](/blog/claude-code-google-search-console/) i regexe mu zadajte jednom. Za pitanja kupaca izvan Googlea pogledajte kako [blog nastaje iz komentara](/blog/blog-iz-pitanja-kupaca-claude/).
+
+## Radi li isti regex izvan Search Consolea?
+
+Radi, uz male prilagodbe. Search Console traži bilo gdje u upitu i ne razlikuje velika i mala slova. Drugi alati često rade suprotno i pritom ne jave grešku, nego prikažu premalo redaka. U tablici REGEX zamijenite filterom s liste. Oznaka `(?i)` isključuje razliku između velikih i malih slova.
+
+| Alat | Što upisati | Na što paziti |
+|---|---|---|
+| Search Console API | operator `includingRegex` ili `excludingRegex` | Najviše 4.096 znakova. U JSON-u svaku obrnutu kosu crtu pišite dvaput: `\\s` |
+| Google Analytics 4 | **matches partial regex** | **matches regex** traži cijelu vrijednost. Najviše 250 znakova. Page path nema domenu, pa pišite `^/blog/` |
+| Google Sheets | `=REGEXMATCH(A2; "(?i)REGEX")` | `\p{Cyrillic}` i slične skupine ne rade |
+| Excel (Microsoft 365) | `=REGEXTEST(A2; "REGEX"; 1)` | Broj 1 isključuje razliku velikih i malih slova. Sintaksa nije RE2, pa nešto što ovdje radi Search Console može odbiti |
+| Data Studio (bivši Looker Studio) | **Regexp Contains** i `(?i)REGEX` | **Regexp Match** traži cijelu vrijednost |
+| BigQuery | `REGEXP_CONTAINS(query, r"""(?i)REGEX""")` | Anonimizirani upiti ondje su prazan tekst, pa ih izbacite s `query != ''` |
+
+Ako Sheets ili Excel javi grešku u formuli, točku sa zarezom zamijenite zarezom. Ako neki alat traži cijelu vrijednost, napišite `.*(REGEX).*`.
+
+Kroz API oba uvjeta, npr. pitanja i „bez brenda“, stanu u jedan zahtjev. Ako ste [spojili Claude Code sa Search Consoleom](/blog/claude-code-google-search-console/), zadajte mu ovako:
+
+```text
+Iz Search Consolea preko API-ja povuci upite za zadnjih 28 dana.
+Dva filtera na dimenziji query:
+includingRegex: ^(kako|što|koliko)(\s|$)
+excludingRegex: modrolist|mordolist
+Regexe prepiši točno ovako. Uz svaki upit napiši stranicu, prikaze, klikove i poziciju.
+Prvo mi pokaži poslani filter i 10 redaka, da vidim hvata li nešto krivo.
+```
 
 ## Što regex filter ne može pokazati?
 
@@ -275,4 +378,4 @@ Zbog tih 100 klikova zbroj „hvata“ i „ne hvata“ nije jednak ukupnom broj
 
 **Upite iz AI odgovora.** Izvještaj o generativnom AI-ju od prosinca 2026. ima klikove i CTR, ali ne i upite. Google zato u izvještaj Insights postupno uvodi skupine sličnih upita. Regex za duge upite daje dobre ideje za sadržaj, ne popis onoga što su ljudi pitali AI. Kako do stvarnih pretraga iz ChatGPT-a, piše u vodiču o [ChatGPT pretragama](/blog/chatgpt-pretrage/).
 
-**Više od 1.000 redaka.** Toliko prikazuju i tablica i izvoz. Suzite filter ili koristite API.
+**Više od 1.000 redaka.** Toliko prikazuju i tablica i izvoz. Suzite filter ili koristite [API](#radi-li-isti-regex-izvan-search-consolea), koji vraća do 25.000 redaka po zahtjevu.

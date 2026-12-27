@@ -2,7 +2,7 @@
 title: "Croatian News Sites for PR Articles: 335 Sites, DR, Traffic and Sponsored Labels"
 description: "Which Croatian news sites ChatGPT actually cites, what a PR article costs, what the law says about sponsored labels and how to pick a site for your goal."
 date: 2026-11-01
-updated: 2026-11-01
+updated: 2026-12-27
 lang: en
 path: /en/blog/croatian-news-sites-for-pr/
 translation: portali-za-pr-objave
@@ -12,7 +12,7 @@ faq:
   - q: "How much does a PR article on Index.hr cost?"
     a: "According to the public price list at cjenik.index.hr (checked on 1 November 2026), a PR article costs €500 in the Plus section, €700 in Shopping, €1,500 in Sport and Magazin and €1,700 in Vijesti (News), with 3 hours on the homepage. A native article costs from €1,600 to €3,700."
   - q: "Do paid articles have to be labelled?"
-    a: "Yes. Directive 2005/29/EC (Annex I, point 11) lists disguised paid advertising in editorial content among the practices that are unfair in all circumstances, and the Croatian Consumer Protection Act (NN 19/22, Article 37, point 11) treats it as a misleading commercial practice. This is not legal advice."
+    a: "Yes. Directive 2005/29/EC (Annex I, point 11) lists disguised paid advertising in editorial content among the practices that are unfair in all circumstances, and the Croatian Consumer Protection Act (NN 19/22, 59/23, 59/26, Article 37, point 16) treats it as a misleading commercial practice. This is not legal advice."
   - q: "Is the link in a sponsored article dofollow?"
     a: "It should not be. Google treats buying links for ranking as link spam and asks for paid links to be marked with rel=\"sponsored\" or rel=\"nofollow\". News sites handle this differently, so check the attribute in the code of the published article."
   - q: "Which Croatian news site does ChatGPT cite most often?"
@@ -84,7 +84,8 @@ The fact that 92 sites publish without a label is a fact about the market, not a
 ### What the law and Google say
 
 - **EU:** [Directive 2005/29/EC](https://eur-lex.europa.eu/legal-content/HR/TXT/?uri=CELEX:32005L0029) on unfair commercial practices, Annex I, point 11, lists using editorial content in the media to promote a product where a trader has paid for the promotion, without making that clear, among the practices that are considered unfair in all circumstances.
-- **Croatia:** the provision was transposed into the [Consumer Protection Act](https://narodne-novine.nn.hr/clanci/sluzbeni/2022_02_19_203.html) (Zakon o zaštiti potrošača, NN 19/22), Article 37, point 11. It treats as a misleading commercial practice to "koristiti uredničke sadržaje u medijima radi plaćene promidžbe proizvoda, a da u tim sadržajima nije jasno izraženo riječima, znakovima ili zvukovima koje potrošač može jasno prepoznati, da je riječ o promidžbi" (use editorial content in the media for paid promotion of a product without making it clear, in words, images or sounds the consumer can clearly recognise, that it is a promotion).
+- **Croatia:** the provision was transposed into the [Consumer Protection Act](https://www.zakon.hr/z/193/zakon-o-zastiti-potrosaca) (Zakon o zaštiti potrošača, NN 19/22, 59/23, 59/26), Article 37, point 16 (point 11 before the 2026 amendments). It treats as a misleading commercial practice "korištenje uredničkih sadržaja u medijima radi plaćene promidžbe proizvoda, a da u tim sadržajima nije jasno izraženo riječima, znakovima ili zvukovima koje potrošač može jasno prepoznati da je riječ o promidžbi" (to use editorial content in the media for paid promotion of a product without making it clear, in words, images or sounds the consumer can clearly recognise, that it is a promotion).
+- **Croatia, media law:** [Article 20 of the Media Act](https://www.zakon.hr/z/38/zakon-o-medijima) (Zakon o medijima, consolidated text in force since 26 March 2026) says an advertisement must be clearly marked and visibly separated from other content. It bans covert advertising, which it defines as any journalistic form that is paid for and not clearly marked as advertising.
 - **Google:** its [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) list buying and selling links for ranking as link spam. A paid link is not a violation if it has [`rel="sponsored"` or `rel="nofollow"`](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), and Google recommends sponsored.
 
 This is not legal advice. For a specific case, talk to a lawyer.
@@ -173,12 +174,12 @@ Example: "The SERPRise agency from Žaborić near Šibenik analysed 45 ChatGPT a
 
 We choose news sites from the same data you see in this article. We pull DR and traffic through the Ahrefs API, and track rankings in Google and AI Overviews through the DataForSEO API. Every client has their own live dashboard to follow publications and their impact, so they do not wait for a monthly report to see whether an article delivered.
 
-The full catalogue with filters by category, DR and traffic is on the [Publishers](/en/publishers/) page. If you would like us to choose the sites and write the article, see [link building and digital PR](/en/link-building/). How all of this affects AI visibility is covered in our [LLM visibility hub](/en/blog/llm-visibility/).
+The full catalogue with filters by category, DR and traffic is on the [Publishers](/en/publishers/) page. If you would like us to choose the sites and write the article, see [link building in Croatia](/en/link-building/croatia/). How all of this affects AI visibility is covered in our [LLM visibility hub](/en/blog/llm-visibility/).
 
 ## Sources
 
 - Directive 2005/29/EC on unfair commercial practices, Annex I, point 11: [EUR-Lex](https://eur-lex.europa.eu/legal-content/HR/TXT/?uri=CELEX:32005L0029)
-- Consumer Protection Act (Zakon o zaštiti potrošača), NN 19/22, Article 37, point 11: [Narodne novine](https://narodne-novine.nn.hr/clanci/sluzbeni/2022_02_19_203.html)
+- Consumer Protection Act (Zakon o zaštiti potrošača), NN 19/22, 59/23, 59/26, Article 37, point 16: [consolidated text](https://www.zakon.hr/z/193/zakon-o-zastiti-potrosaca)
 - Google, spam policies (link spam): [Google Search Central](https://developers.google.com/search/docs/essentials/spam-policies)
 - Google, qualifying outbound links (`rel="sponsored"`, `rel="nofollow"`): [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - Ahrefs, analysis of 75,000 brands and visibility in AI Overviews (Louise Linehan, 26 May 2025): [ahrefs.com](https://ahrefs.com/blog/ai-overview-brand-correlation/)

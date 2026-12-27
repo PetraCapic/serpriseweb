@@ -37,7 +37,7 @@
   status = 301
 [[redirects]]
   from = "/services/croatian-backlinks-service/*"
-  to = "/en/link-building/"
+  to = "/en/link-building/croatia/"
   status = 301
 [[redirects]]
   from = "/services/reseller-link-building/*"

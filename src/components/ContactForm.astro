@@ -179,6 +179,9 @@ const budgets = isEn ? enBudgetLabels : budgetLabels;
   // ?agency=1 (engleske stranice za agencije) unaprijed označi white label
   const agencyBox = form.querySelector<HTMLInputElement>('input[name=agency]');
   if (agencyBox && p.get('agency') === '1') agencyBox.checked = true;
+  // ?market=croatia (stranica za Hrvatsku) unaprijed upiše tržište
+  const marketsInput = form.querySelector<HTMLInputElement>('input[name=markets]');
+  if (marketsInput && !marketsInput.value && p.get('market') === 'croatia') marketsInput.value = 'Croatia';
   // ?usluga=ai_vidljivost unaprijed odabere uslugu; alat za provjeru AI vidljivosti prenosi sažetak rezultata u poruku.
   const svc = form.querySelector<HTMLSelectElement>('select[name=service]');
   const usluga = p.get('usluga');

@@ -2,7 +2,7 @@
 title: "Hrvatski portali za PR objave: 335 portala, DR, promet i oznaka sponzorirano"
 description: "Koje hrvatske portale ChatGPT stvarno citira, koliko košta objava, što zakon kaže o oznaci sponzorirano i kako odabrati portal prema cilju."
 date: 2026-11-01
-updated: 2026-11-01
+updated: 2026-12-27
 translation: croatian-news-sites-for-pr
 image: /blog/portali-za-pr-objave/naslovna.png
 imageAlt: "Hrvatski portali za PR objave"
@@ -10,7 +10,7 @@ faq:
   - q: "Koliko košta PR članak na Indexu?"
     a: "Prema javnom cjeniku na cjenik.index.hr (provjereno 1. studenoga 2026.) PR članak stoji 500 € u Plus rubrici, 700 € u rubrici Shopping, 1.500 € u Sportu i Magazinu i 1.700 € u Vijestima, uz 3 sata na naslovnici. Native članak stoji od 1.600 € do 3.700 €."
   - q: "Moraju li plaćeni članci biti označeni?"
-    a: "Da. Direktiva 2005/29/EZ (Prilog I., točka 11.) prikriveno plaćeno oglašavanje u uredničkom sadržaju svrstava u prakse koje su nepoštene u svim okolnostima, a hrvatski Zakon o zaštiti potrošača (NN 19/22, članak 37. točka 11.) to smatra zavaravajućom poslovnom praksom. Ovo nije pravni savjet."
+    a: "Da. Direktiva 2005/29/EZ (Prilog I., točka 11.) prikriveno plaćeno oglašavanje u uredničkom sadržaju svrstava u prakse koje su nepoštene u svim okolnostima, a hrvatski Zakon o zaštiti potrošača (NN 19/22, 59/23, 59/26, članak 37. točka 16.) to smatra zavaravajućom poslovnom praksom. Ovo nije pravni savjet."
   - q: "Je li link sa sponzoriranog članka dofollow?"
     a: "Ne bi trebao biti. Google kupnju linkova radi rangiranja smatra link spamom, a plaćene linkove traži označiti s rel=\"sponsored\" ili rel=\"nofollow\". Portali to provode različito, zato atribut provjerite u kodu objavljenog članka."
   - q: "Koji portal ChatGPT najčešće citira?"
@@ -82,7 +82,8 @@ Podatak da 92 portala objavljuju bez oznake je činjenica o tržištu, ne prepor
 ### Što kaže zakon i Google
 
 - **EU:** [Direktiva 2005/29/EZ](https://eur-lex.europa.eu/legal-content/HR/TXT/?uri=CELEX:32005L0029) o nepoštenoj poslovnoj praksi, Prilog I., točka 11., svrstava korištenje uredničkog sadržaja u medijima za promidžbu koju je trgovac platio, bez jasne oznake da je riječ o promidžbi, među prakse koje se u svim okolnostima smatraju nepoštenima.
-- **Hrvatska:** odredba je prenesena u [Zakon o zaštiti potrošača](https://narodne-novine.nn.hr/clanci/sluzbeni/2022_02_19_203.html) (NN 19/22), članak 37. točka 11. Zavaravajućom poslovnom praksom smatra se "koristiti uredničke sadržaje u medijima radi plaćene promidžbe proizvoda, a da u tim sadržajima nije jasno izraženo riječima, znakovima ili zvukovima koje potrošač može jasno prepoznati, da je riječ o promidžbi".
+- **Hrvatska:** odredba je prenesena u [Zakon o zaštiti potrošača](https://www.zakon.hr/z/193/zakon-o-zastiti-potrosaca) (NN 19/22, 59/23, 59/26), članak 37. točka 16. (do izmjena 2026. bila je to točka 11.). Zavaravajućom poslovnom praksom smatra se "korištenje uredničkih sadržaja u medijima radi plaćene promidžbe proizvoda, a da u tim sadržajima nije jasno izraženo riječima, znakovima ili zvukovima koje potrošač može jasno prepoznati da je riječ o promidžbi".
+- **Hrvatska, zakon o medijima:** [članak 20. Zakona o medijima](https://www.zakon.hr/z/38/zakon-o-medijima) (pročišćeni tekst na snazi od 26. ožujka 2026.) traži da oglas bude jasno označen i vidljivo odijeljen od drugih sadržaja. Zabranjuje prikriveno oglašavanje, a to je svaka novinarska forma koja je plaćena, a nije jasno označena kao oglašavanje.
 - **Google:** [pravila o spamu](https://developers.google.com/search/docs/essentials/spam-policies) kupnju i prodaju linkova radi rangiranja navode kao link spam. Plaćeni link nije prekršaj ako ima [`rel="sponsored"` ili `rel="nofollow"`](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), a Google preporučuje sponsored.
 
 Ovo nije pravni savjet. Za konkretan slučaj obratite se odvjetniku.
@@ -176,7 +177,7 @@ Cijeli katalog s filterima po kategoriji, DR-u i prometu je na stranici [Portali
 ## Izvori
 
 - Direktiva 2005/29/EZ o nepoštenoj poslovnoj praksi, Prilog I., točka 11.: [EUR-Lex](https://eur-lex.europa.eu/legal-content/HR/TXT/?uri=CELEX:32005L0029)
-- Zakon o zaštiti potrošača, NN 19/22, članak 37. točka 11.: [Narodne novine](https://narodne-novine.nn.hr/clanci/sluzbeni/2022_02_19_203.html)
+- Zakon o zaštiti potrošača, NN 19/22, 59/23, 59/26, članak 37. točka 16.: [pročišćeni tekst](https://www.zakon.hr/z/193/zakon-o-zastiti-potrosaca)
 - Google, pravila o spamu (link spam): [Google Search Central](https://developers.google.com/search/docs/essentials/spam-policies)
 - Google, označavanje odlaznih linkova (`rel="sponsored"`, `rel="nofollow"`): [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - Ahrefs, analiza 75.000 brendova i vidljivosti u AI Overviews (Louise Linehan, 26. svibnja 2025.): [ahrefs.com](https://ahrefs.com/blog/ai-overview-brand-correlation/)

@@ -201,7 +201,7 @@ Ako je tablica i tada prazna, takvih upita vjerojatno nema ili su prerijetki da 
 
 ## Lista: 60 regexa za kopiranje
 
-Svaki ima objašnjenje, dva upita koja hvata i jedan koji preskače. Primjeri su izmišljeni. Prije korištenja zamijenite riječi iz naših primjera onima iz svoje djelatnosti.
+Svaki ima objašnjenje, jedan ili dva primjera koje hvata i jedan koji preskače. Primjeri su izmišljeni. Prije korištenja zamijenite riječi iz naših primjera onima iz svoje djelatnosti.
 
 <div data-embed="rx-filter"></div>
 

@@ -1,0 +1,230 @@
+---
+// Alati za članke o regexima za Search Console (HR i EN).
+// <div data-embed="rx-tester"></div>: isprobavanje regexa na popisu upita ili adresa, uz upozorenja na zamke RE2 sintakse.
+// <div data-embed="rx-filter"></div>: tražilica i skupine za listu regexa (.rx-item kartice su u samom članku).
+// Radi samo u pregledniku; ništa se ne šalje.
+interface Props { lang?: 'hr' | 'en' }
+const { lang = 'hr' } = Astro.props;
+const en = lang === 'en';
+const T = en
+  ? {
+      eyebrow: 'Tool', title: 'Test a regex before you paste it into Search Console',
+      lead: 'Paste your queries or URLs, one per line. The tool shows what the regex catches and warns you about the most common syntax mistakes. A word hidden inside another word (trap 6) only shows up when you test your own queries. Nothing leaves your browser.',
+      re: 'Regex', mode: 'Filter', yes: 'Matches regex', no: "Doesn't match regex", list: 'Queries or URLs (up to 1,000 lines)', demoQ: 'Example queries (made up)', demoU: 'Example URLs (made up)', copy: 'Copy the matches', copied: 'Copied',
+      note: 'The tool runs in your browser and mimics the RE2 rules that Search Console uses. Before a big decision, check the result in Search Console too.',
+      search: 'Search the list', searchPh: 'e.g. price, German, PDF', all: 'All', none: 'No regex matches your search.', copyRe: 'Copy', tryRe: 'Try it', of: 'of', hit: 'Shown', bad: 'This regex is not valid:', shown: 'regexes',
+      w: {
+        look: 'Search Console does not support (?=…), (?!…) or (?<…). Write the word you want to exclude and choose "Doesn\'t match regex".',
+        back: 'Search Console does not support references such as \\1, possessive quantifiers or atomic groups.',
+        wrap: 'The regex is wrapped in quotes or backticks. Remove them, otherwise the filter looks for the quotes too.',
+        ascii: '\\b does not see accented letters as letters. If a word starts or ends with one, use (^|\\s)word(\\s|$) instead.',
+        slash: 'The Page filter reads the full URL. Start with ^https?://[^/]+/ instead of ^/.',
+        space: 'There are spaces around |, so the regex looks for those spaces too. Remove them.',
+        empty: 'A leftover | makes the regex match every line. Remove it.',
+        w: '\\w does not see accented letters. Use \\S+ instead of \\w+.',
+        many: 'Search Console allows at most 1,000 repetitions in curly brackets.',
+      },
+      q: ['how much does a roof repair cost', 'roof repair', 'roof repair near me', 'best crm for a small team without a salesperson', 'hubspot vs salesforce', 'alternatives to google sheets', 'is a heat pump worth it', 'dishwasher not working', 'dishwasher error e24', 'costa rica itinerary', 'asbestos removal', 'site:example.com pricing', 'yes please', 'modrolist login', 'mordolist reviews', 'café paris', 'cafés open now', 'öffnungszeiten ikea'],
+      u: ['https://www.example.com/', 'https://www.example.com/blog/how-to-choose-a-roof/', 'https://www.example.com/blog/7-painting-mistakes/', 'https://www.example.com/services', 'https://www.example.com/Services/', 'https://www.example.com/pricing.pdf', 'https://www.example.com/trainers/?sort=price', 'https://www.example.com/?utm_source=gbp', 'https://www.example.com/de/preise/', 'http://www.example.com/old-page/', 'https://staging.example.com/', 'https://www.example.com/shop/kitchen/pans/steel/'],
+      start: '\\bcafé\\b',
+    }
+  : {
+      eyebrow: 'Alat', title: 'Isprobajte regex prije nego što ga zalijepite u Search Console',
+      lead: 'Zalijepite upite ili adrese, jedan po retku. Alat pokazuje što regex hvata i upozorava na najčešće greške u zapisu. Riječ skrivenu u drugoj riječi (zamka 6) vidite tek na svojim upitima. Ništa ne izlazi iz vašeg preglednika.',
+      re: 'Regex', mode: 'Filter', yes: 'Matches regex', no: "Doesn't match regex", list: 'Upiti ili adrese (najviše 1.000 redaka)', demoQ: 'Primjer upita (izmišljeni)', demoU: 'Primjer adresa (izmišljene)', copy: 'Kopiraj pogođene', copied: 'Kopirano',
+      note: 'Alat radi u pregledniku i oponaša pravila RE2 sintakse koju koristi Search Console. Prije veće odluke rezultat provjerite i u samom Search Consoleu.',
+      search: 'Pretražite listu', searchPh: 'npr. cijena, njemački, PDF', all: 'Sve', none: 'Nijedan regex ne odgovara pretrazi.', copyRe: 'Kopiraj', tryRe: 'Isprobaj', of: 'od', hit: 'Prikazano', bad: 'Regex nije ispravan:', shown: 'regexa',
+      w: {
+        look: 'Search Console ne podržava (?=…), (?!…) ni (?<…). Upišite riječ koju želite izbaciti i odaberite „Doesn\'t match regex“.',
+        back: 'Search Console ne podržava reference poput \\1, posesivne kvantifikatore ni atomske skupine.',
+        wrap: 'Regex je u navodnicima. Maknite ih, inače filter traži i navodnike.',
+        ascii: '\\b slova š, č, ć, ž, đ ne vidi kao slova. Ako riječ njima počinje ili završava, upišite (^|\\s)riječ(\\s|$).',
+        slash: 'Filter Page gleda cijelu adresu. Počnite s ^https?://[^/]+/ umjesto s ^/.',
+        space: 'Oko znaka | su razmaci, pa regex traži i njih. Maknite ih.',
+        empty: 'Zbog viška znaka | regex hvata svaki redak. Maknite ga.',
+        w: '\\w ne vidi slova š, č, ć, ž i đ. Umjesto \\w+ upišite \\S+.',
+        many: 'U vitičastim zagradama smije biti najviše 1.000 ponavljanja.',
+      },
+      q: ['koliko košta popravak krova', 'popravak krova cijena', 'krovopokrivač rijeka', 'što je toplinska pumpa', 'znaš li što je toplinska pumpa', 'isplati li se toplinska pumpa', 'laminat ili parket u kuhinji', 'najbolji robot usisavač', 'najam stana zadar', 'perilica ne radi', 'kvarc ploča cijena', 'prava pacijenata u bolnici', 'site:example.com cjenik', 'da, molim', 'modrolist prijava', 'mordolist iskustva', 'čišćenje tepiha', 'ferienwohnung istrien mit hund'],
+      u: ['https://www.example.com/', 'https://www.example.com/blog/kako-odabrati-krov/', 'https://www.example.com/blog/7-gresaka-kod-lakiranja/', 'https://www.example.com/usluge', 'https://www.example.com/Usluge/', 'https://www.example.com/cjenik.pdf', 'https://www.example.com/tenisice/?sort=price', 'https://www.example.com/?utm_source=gbp', 'https://www.example.com/en/', 'http://www.example.com/stara-stranica/', 'https://staging.example.com/', 'https://www.example.com/shop/kuhinja/lonci/inox/'],
+      start: '\\bšto\\b',
+    };
+---
+<section class="rx-card" data-mount="rx-tester" data-i18n={JSON.stringify(T)}>
+  <p class="rx-eyebrow">{T.eyebrow}</p>
+  <h3 class="rx-title">{T.title}</h3>
+  <p class="rx-lead">{T.lead}</p>
+  <label class="rx-f">{T.re}<input type="text" data-e="re" id="rx-re" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="600" value={T.start} /></label>
+  <fieldset class="rx-mode"><legend>{T.mode}</legend>
+    <label><input type="radio" name="rx-mode" value="yes" checked /> {T.yes}</label>
+    <label><input type="radio" name="rx-mode" value="no" /> {T.no}</label>
+  </fieldset>
+  <div class="rx-warn" data-e="warn" role="status" hidden></div>
+  <label class="rx-f">{T.list}<textarea data-e="in" id="rx-in" rows="6" spellcheck="false">{T.q.join('\n')}</textarea></label>
+  <div class="rx-row">
+    <button type="button" class="rx-btn" data-e="dq">{T.demoQ}</button>
+    <button type="button" class="rx-btn" data-e="du">{T.demoU}</button>
+  </div>
+  <p class="rx-count" data-e="count" aria-live="polite"></p>
+  <ul class="rx-out" data-e="out"></ul>
+  <button type="button" class="rx-btn" data-e="copy">{T.copy}</button>
+  <p class="rx-note">{T.note}</p>
+</section>
+
+<section class="rx-card rx-bar" data-mount="rx-filter">
+  <label class="rx-f">{T.search}<input type="search" data-e="s" id="rx-s" placeholder={T.searchPh} autocomplete="off" /></label>
+  <div class="rx-chips" data-e="chips" role="group" aria-label={T.search}></div>
+  <p class="rx-count" data-e="n" aria-live="polite"></p>
+</section>
+
+<script>
+  const place = (name: string) => {
+    const el = document.querySelector<HTMLElement>(`[data-mount="${name}"]`);
+    const slot = document.querySelector(`[data-embed="${name}"]`);
+    if (el && slot) slot.replaceWith(el);
+    else if (el) el.remove();
+    return el && slot ? el : null;
+  };
+  const SCRIPTS = ['Cyrillic', 'Greek', 'Latin', 'Han', 'Hiragana', 'Katakana', 'Hangul', 'Arabic', 'Hebrew', 'Thai', 'Devanagari'];
+  // RE2 zapis -> JavaScript. Vraća i popis upozorenja na zamke.
+  const compile = (raw: string): { re?: RegExp; err?: string; warn: string[] } => {
+    let s = raw.trim(); const warn: string[] = []; let flags = 'i';
+    if (!s) return { warn };
+    if (/^["'`“„”].*["'`“„”]$/.test(s) && s.length > 2) warn.push('wrap');
+    if (/\(\?(=|!|<=|<!)/.test(s)) return { warn: ['look'] };
+    if (/\\[1-9]|[*+?}]\+|\(\?>/.test(s.replace(/\\\\/g, '').replace(/\[[^\]]*\]/g, 'x'))) return { warn: ['back'] };
+    if ([...s.matchAll(/\{(\d*),?(\d*)\}/g)].some((m) => Number(m[1]) > 1000 || Number(m[2]) > 1000)) return { warn: ['many'] };
+    // \b griješi samo uz riječ koja slovom s kvačicom počinje ili završava, ne kad je ono u sredini.
+    const words = s.replace(/\[[^\]]*\]/g, 'x').split(/\\[bsS]|[()|^$?*+.\s]/);
+    if (/\\b/.test(s) && (words.some((w) => /^[À-ɏ]|[À-ɏ]$/.test(w)) || /\\b\(?\[[^\]]*[À-ɏ]|\[[^\]]*[À-ɏ][^\]]*\]\)*\\b/.test(s))) warn.push('ascii');
+    const bare = s.replace(/\\./g, 'x').replace(/\[[^\]]*\]/g, 'x');
+    if (/^\||\|$|\|\||\(\||\|\)/.test(bare)) warn.push('empty');
+    if (/\\w\+/.test(s)) warn.push('w');
+    if (/^\^\\?\//.test(s)) warn.push('slash');
+    if (/ \| | \||\| /.test(s)) warn.push('space');
+    const m = s.match(/^\(\?(-?)i\)/);
+    if (m) { s = s.slice(m[0].length); if (m[1]) flags = ''; }
+    s = s.replace(/\\([pP])([LNPSZ])(?!\w*\})/g, '\\$1{$2}').replace(/\\x\{([0-9a-f]+)\}/gi, '\\u{$1}').replace(/\\A/g, '^').replace(/\\z/g, '$');
+    if (/\\[pP]\{|\\u\{/.test(s)) { flags += 'u'; s = s.replace(/\\([pP])\{(\w+)\}/g, (a, p, n) => (SCRIPTS.includes(n) ? `\\${p}{Script=${n}}` : a)); }
+    try { const rx = new RegExp(s, flags); return { re: rx, warn: rx.test('') ? warn : warn.filter((k) => k !== 'empty') }; } catch (e) { return { err: (e as Error).message, warn }; }
+  };
+
+  const t = place('rx-tester');
+  let load: ((re: string, lines?: string[]) => void) | null = null;
+  const I = JSON.parse(t?.dataset.i18n ?? document.querySelector<HTMLElement>('[data-mount="rx-tester"]')?.dataset.i18n ?? '{}');
+  if (t) {
+    const $ = <E extends HTMLElement>(k: string) => t.querySelector<E>(`[data-e="${k}"]`)!;
+    const re = $<HTMLInputElement>('re'), input = $<HTMLTextAreaElement>('in'), out = $('out'), count = $('count'), warn = $('warn');
+    let hits: string[] = [];
+    const run = () => {
+      const c = compile(re.value);
+      const lines = input.value.split('\n').map((x) => x.trim().slice(0, 400)).filter(Boolean).slice(0, 1000);
+      const no = t.querySelector<HTMLInputElement>('input[name="rx-mode"]:checked')!.value === 'no';
+      warn.replaceChildren(...[...(c.err ? [`${I.bad} ${c.err}`] : []), ...c.warn.map((k) => I.w[k])].map((x) => { const p = document.createElement('p'); p.textContent = x; return p; }));
+      warn.hidden = !warn.childElementCount;
+      out.replaceChildren(); hits = [];
+      if (!c.re) { count.textContent = ''; return; }
+      const rows = lines.map((q) => { const m = c.re!.exec(q); return { q, m, ok: no ? !m : Boolean(m) }; });
+      hits = rows.filter((r) => r.ok).map((r) => r.q);
+      count.textContent = `${I.hit}: ${hits.length} ${I.of} ${lines.length}`;
+      for (const r of [...rows.filter((x) => x.ok), ...rows.filter((x) => !x.ok)].slice(0, 200)) {
+        const li = document.createElement('li'); li.className = r.ok ? 'is-hit' : 'is-miss';
+        if (r.m && r.m[0]) { const a = r.m.index, b = a + r.m[0].length; const mk = document.createElement('mark'); mk.textContent = r.q.slice(a, b); li.append(r.q.slice(0, a), mk, r.q.slice(b)); }
+        else li.textContent = r.q;
+        out.append(li);
+      }
+    };
+    load = (r, lines) => { re.value = r; if (lines) input.value = lines.join('\n'); t.querySelector<HTMLInputElement>('input[value="yes"]')!.checked = true; run(); };
+    re.addEventListener('input', run); input.addEventListener('input', run);
+    t.querySelectorAll('input[name="rx-mode"]').forEach((x) => x.addEventListener('change', run));
+    $('dq').addEventListener('click', () => { input.value = I.q.join('\n'); run(); });
+    $('du').addEventListener('click', () => { input.value = I.u.join('\n'); run(); });
+    $('copy').addEventListener('click', async (e) => { const b = e.currentTarget as HTMLElement; try { await navigator.clipboard.writeText(hits.join('\n')); b.textContent = I.copied; setTimeout(() => (b.textContent = I.copy), 1600); } catch {} });
+    run();
+  }
+
+  // Kartice u članku: gumbi Kopiraj i Isprobaj.
+  const items = [...document.querySelectorAll<HTMLElement>('.rx-item')];
+  for (const it of items) {
+    const src = it.querySelector('.rx-code')!.textContent!.trim();
+    const row = document.createElement('div'); row.className = 'rx-row';
+    const mk = (label: string, fn: (b: HTMLButtonElement) => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rx-btn'; b.textContent = label; b.setAttribute('aria-label', `${label}: ${it.querySelector('.rx-name')!.textContent}`); b.addEventListener('click', () => fn(b)); row.append(b); };
+    mk(I.copyRe, async (b) => { try { await navigator.clipboard.writeText(src); b.textContent = I.copied; setTimeout(() => (b.textContent = I.copyRe), 1600); } catch {} });
+    if (load) mk(I.tryRe, () => {
+      const ex = [...it.querySelectorAll('.rx-ex span')].map((x) => x.textContent!.trim());
+      const url = ex.some((x) => /^https?:/.test(x)) && it.dataset.g === (document.documentElement.lang === 'en' ? 'pages' : 'stranice');
+      load!(src, [...ex, ...(url ? I.u : I.q)]);
+      t!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+    it.append(row);
+  }
+
+  const f = place('rx-filter');
+  if (f && items.length) {
+    const s = f.querySelector<HTMLInputElement>('[data-e="s"]')!, chips = f.querySelector<HTMLElement>('[data-e="chips"]')!, n = f.querySelector<HTMLElement>('[data-e="n"]')!;
+    const groups = [...document.querySelectorAll<HTMLElement>('.rx-group')];
+    let g = '';
+    const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+    const head = (el: HTMLElement) => { let p = el.previousElementSibling as HTMLElement | null; while (p && !/^H[23]$/.test(p.tagName)) p = p.previousElementSibling as HTMLElement | null; return p; };
+    const run = () => {
+      const q = norm(s.value.trim()); let c = 0;
+      for (const gr of groups) {
+        let v = 0;
+        gr.querySelectorAll<HTMLElement>('.rx-item').forEach((it) => { const ok = (!g || gr.dataset.g === g) && (!q || norm(it.textContent! + ' ' + gr.dataset.t).includes(q)); it.hidden = !ok; if (ok) v++; });
+        c += v; gr.hidden = !v; const h = head(gr); if (h && h.tagName === 'H3') h.hidden = !v;
+      }
+      n.textContent = c ? `${I.hit}: ${c} ${I.of} ${items.length} ${I.shown}` : I.none;
+      chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.g === g)));
+    };
+    for (const [id, label] of [['', I.all], ...groups.map((x) => [x.dataset.g!, x.dataset.t!])]) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rx-chip'; b.dataset.g = id; b.textContent = label; b.addEventListener('click', () => { g = id; run(); }); chips.append(b);
+    }
+    s.addEventListener('input', run); run();
+    // Link na pojedini regex (#rx-...) uvijek pokazuje karticu, i kad je lista filtrirana.
+    addEventListener('hashchange', () => { if (location.hash.startsWith('#rx-') && document.querySelector<HTMLElement>(location.hash)?.hidden) { g = ''; s.value = ''; run(); document.querySelector(location.hash)?.scrollIntoView(); } });
+  }
+</script>
+
+<style is:global>
+  .rx-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 1.6em 0; background: var(--surface); scroll-margin-top: 90px; }
+  .rx-eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .article .rx-title { margin: 0 0 6px; font-size: 1.2rem; }
+  .rx-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .rx-note { font-size: 0.85rem; color: var(--muted); margin: 10px 0 0; }
+  .rx-f { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
+  .rx-f input, .rx-f textarea { font: 1rem/1.5 var(--font); padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); width: 100%; box-sizing: border-box; min-width: 0; }
+  #rx-re { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .rx-mode { border: 0; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.95rem; }
+  .rx-mode legend { float: left; font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-right: 6px; padding: 3px 0 0; }
+  .rx-warn { background: #fff6e0; color: #713f12; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.93rem; }
+  .rx-warn p { margin: 0; } .rx-warn p + p { margin-top: 6px; }
+  .rx-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rx-btn { font: inherit; font-size: 0.88rem; padding: 8px 14px; min-height: 38px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; }
+  .rx-btn:hover, .rx-chip:hover { border-color: var(--accent); }
+  .rx-count { margin: 12px 0 6px; font-weight: 600; font-size: 0.95rem; }
+  .article .rx-card ul.rx-out { list-style: none; padding: 0; margin: 0 0 12px; max-height: 340px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .article .rx-card ul.rx-out li { margin: 0; padding: 7px 12px 7px 34px; border-bottom: 1px solid var(--border); position: relative; font-size: 0.93rem; overflow-wrap: anywhere; }
+  .article .rx-card ul.rx-out li:last-child { border-bottom: 0; }
+  .rx-out li::before { position: absolute; left: 12px; font-weight: 700; }
+  .rx-out .is-hit::before { content: '✓'; color: var(--ok); }
+  .rx-out .is-miss { color: var(--muted); } .rx-out .is-miss::before { content: '–'; }
+  .rx-out mark { background: #ffe39a; color: inherit; border-radius: 3px; padding: 0 1px; }
+  .rx-bar .rx-count { margin-bottom: 0; }
+  .rx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rx-chip { font: inherit; font-size: 0.85rem; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; }
+  .rx-chip[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .rx-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; scroll-margin-top: 90px; }
+  .rx-item:target { border-color: var(--accent); }
+  .rx-item p { margin: 0 0 8px; }
+  .rx-item .rx-name { font-weight: 700; color: var(--navy); }
+  .article .rx-item .rx-code { display: block; background: var(--navy); color: #fff; border-radius: 8px; padding: 10px 12px; margin: 0 0 8px; font: 0.86rem/1.55 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: normal; }
+  .rx-item .rx-why { font-size: 0.95rem; }
+  .rx-item .rx-ex { font-size: 0.87rem; color: var(--muted); overflow-wrap: anywhere; }
+  .rx-ex b { color: var(--text); font-weight: 600; } .rx-ex span + span::before { content: ' · '; }
+  .rx-ex i { display: block; font-style: normal; }
+  .rx-item .rx-src { font-size: 0.8rem; }
+  .rx-loss { margin: 1.4em 0; }
+  .rx-loss__bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; }
+  .article div.rx-loss ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.93rem; }
+  .rx-loss i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
+</style>

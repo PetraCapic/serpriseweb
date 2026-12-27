@@ -61,7 +61,7 @@ Searches that AI tools send to Google are recorded in your Search Console, and y
 
 1) Search Console, **Performance**, **Search results**.
 2) **+ Add filter**, **Query**, **Custom (regex)**.
-3) Type `site:` and confirm.
+3) Type `site:` and confirm. More ready-made filters are in our [Search Console regex list](/en/blog/google-search-console-regex/).
 
 Queries that start with `site:yourdomain.hr` and have lots of impressions but almost no clicks are mostly not people. They are AI tools and other bots searching your site. The words after `site:` show what they were looking for on your site. If the same topic keeps coming up and you have no page for it, that is the first page you should write.
 

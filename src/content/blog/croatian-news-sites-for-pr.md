@@ -166,7 +166,7 @@ Example: "The SERPRise agency from Žaborić near Šibenik analysed 45 ChatGPT a
 1) Put 5 questions your customers ask into ChatGPT (the list is in the article [The 20-question check](/en/blog/ai-visibility-check/)). Note which sites it cites.
 2) If a site keeps coming up, it is your first choice, whatever its DR.
 3) If no site is cited, pick a topical site with real traffic and go through the checklist above.
-4) If your story is news (research, a number, a first case), offer it to an editor before you pay for a publication.
+4) If your story is news (research, a number, a first case), offer it to an editor before you pay for a publication. Our guide on [how to write a media pitch](/en/blog/how-to-write-a-media-pitch/) shows what that email should look like.
 5) In the article, link to the page that answers the customer's question (a service, a price list), not the homepage.
 
 ## How we do it at SERPRise

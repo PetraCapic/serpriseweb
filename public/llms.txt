@@ -6,6 +6,10 @@
 - [AI vidljivost (LLM optimizacija)](https://serprise.agency/ai-vidljivost/): optimizacija brenda i sadržaja da ga ChatGPT, Gemini, Perplexity, Copilot i Google AI pregledi spominju i preporučuju; AI audit na hrvatskom jeziku, optimizacija entiteta, sadržaja i strukturiranih podataka, mjesečno praćenje udjela u AI odgovorima.
 - [Link building i digitalni PR](https://serprise.agency/link-building-digitalni-pr/): PR članci na hrvatskim portalima, digitalne PR kampanje, nišni i lokalni linkovi, white label link building za agencije. Bez PBN mreža i farmi linkova.
 
+## Vodiči i alati
+- [60 regexa za Google Search Console](https://serprise.agency/blog/regex-google-search-console/): testirana lista za hrvatski i engleski, uz alat za provjeru i zamke s hrvatskim slovima
+- [Priopćenje za medije: što novinari stvarno žele](https://serprise.agency/blog/priopcenje-za-medije-sto-novinari-zele/): savjeti novinara, primjer prije i poslije, alat za provjeru maila
+
 ## Agencija
 - [O nama](https://serprise.agency/o-nama/)
 - [Kontakt i besplatna analiza](https://serprise.agency/kontakt/): jure@serprise.agency, +385 95 817 3172
@@ -18,3 +22,5 @@
 - [LLM visibility](https://serprise.agency/en/llm-visibility/)
 - [Publishers by country](https://serprise.agency/en/publishers/)
 - [Contact](https://serprise.agency/en/contact/)
+- [Google Search Console regex list](https://serprise.agency/en/blog/google-search-console-regex/): 54 tested filters with a free tester, including other languages
+- [How to write a media pitch](https://serprise.agency/en/blog/how-to-write-a-media-pitch/): what journalists say they want, a before-and-after example and a pitch checker

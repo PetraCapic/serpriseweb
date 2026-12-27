@@ -213,4 +213,6 @@ AI je odličan za traženje, a loš za potvrđivanje.
 6. Šaljite samo na „valid“. Accept-all i unknown zamijenite adresom rubrike ili porukom na X-u.
 7. Zapišite izvor adrese u tablicu kampanje.
 
+Adresa je tek pola posla. Kako napisati sam mail, piše u vodiču [Priopćenje za medije: što novinari stvarno žele](/blog/priopcenje-za-medije-sto-novinari-zele/), uz alat koji traži razloge za brisanje.
+
 Ako želite da listu novinara i provjeru adresa za vašu kampanju napravimo mi, [javite nam se](/kontakt/).

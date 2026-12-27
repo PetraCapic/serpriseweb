@@ -39,7 +39,7 @@ Korak 3 određuje sadržaj objave. ChatGPT češće citira hrvatske stranice kad
 
 ## Po čemu se PR objava za AI razlikuje od klasične PR objave?
 
-Klasična objava priča priču i gradi dojam. Objava za AI daje jasne činjenice koje imaju smisla i kad ih se izvuče iz teksta.
+Klasična objava priča priču i gradi dojam. Objava za AI daje jasne činjenice koje imaju smisla i kad ih se izvuče iz teksta. Kako napisati sam mail novinaru, piše u vodiču o [priopćenju za medije](/blog/priopcenje-za-medije-sto-novinari-zele/).
 
 ![Usporedna tablica klasične PR objave i PR objave napisane za citiranje u ChatGPT-u i AI pregledima](/blog/digitalni-pr-ai-vidljivost/klasicna-vs-ai-pr-objava.png)
 

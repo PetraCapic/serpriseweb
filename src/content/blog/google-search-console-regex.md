@@ -32,6 +32,8 @@ faq:
     a: "In RE2, \\b only recognises English letters, digits and the underscore. Letters such as é, ü and č do not count, so \\bcafé\\b misses café paris. Use (^|\\s)café(\\s|$) instead."
   - q: "Can regex show me queries from AI Mode and AI Overviews?"
     a: "Not individual ones. The generative AI report does not list queries, but since December 2026 Google has been gradually adding groups of similar AI queries to the Insights report. Long queries in the standard report resemble AI prompts, but they are not proof that they came from an AI tool."
+  - q: "Why do I see queries in Search Console that look like AI prompts?"
+    a: "Some come from tools that track visibility in AI answers. Seer Interactive found 138 of its own prompts in its Search Console, with about 28,000 impressions and 2 clicks in three months. Isolate them with the regex ^.{100,}$ and remove them from reports with Doesn't match regex."
   - q: "Why do filtered clicks add up to less than the total?"
     a: "Google leaves rare, anonymised queries out of the table. They are part of the total until you apply a query filter, and then they disappear."
   - q: "How many queries does Search Console show?"
@@ -49,13 +51,21 @@ sources:
     url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
   - name: "Google Search Console Help: how AI Mode queries are counted"
     url: "https://support.google.com/webmasters/answer/7042828?hl=en"
+  - name: "Seer Interactive: its own prompts in Search Console"
+    url: "https://www.seerinteractive.com/insights/clis-with-google-search-console"
+  - name: "Theory Road: prompt-like queries across 25 sites (29 October 2026)"
+    url: "https://www.theoryroad.com/insights/ghost-prompts-ai-trackers-in-search-console"
+  - name: "Google Search Central: built-in branded queries filter"
+    url: "https://developers.google.com/search/blog/2025/11/search-console-branded-filter"
+  - name: "Google Search Console API: includingRegex and excludingRegex"
+    url: "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
   - name: "RE2: supported syntax"
     url: "https://code.googlesource.com/re2/+/refs/heads/main/doc/syntax.txt"
 ---
 
-A regex filter in Google Search Console pulls out every query of the same kind in one line: questions, prices, comparisons or misspellings of your brand. Below are 54 filters to copy. We tested each one in RE2, the regex engine Search Console uses, against 197 made-up examples.
+A regex filter in Google Search Console pulls out queries of the same kind in one line: questions, prices, comparisons or misspellings of your brand. Below are 54 filters to copy. We tested each one in RE2, the regex engine Search Console uses, against 197 made-up examples.
 
-Most lists you will find assume your customers search in plain English. Paste `\bcafé\b` into the filter and it misses "café paris", because RE2 does not treat é as a letter. We work in Croatian, where this breaks many of the filters people share, so this list also covers other languages and comes with a tester.
+Most lists you will find assume your customers search in plain English. Paste `\bcafé\b` into the filter and it misses "café paris", because RE2 does not treat é as a letter. We work in Croatian, where this breaks many of the filters people share, so this list also covers other languages and comes with a tester and a builder.
 
 ## Eight filters to start with
 
@@ -64,13 +74,27 @@ If you have ten minutes, start here. Each name jumps to the regex with a copy bu
 | Filter | What it shows |
 |---|---|
 | [Queries with 8 or more words](#rx-long-queries) | Queries that read like ChatGPT prompts |
-| [All question words](#rx-questions) | Questions your page does not answer yet |
+| [All question words](#rx-questions) | Questions Google already shows you for, so check whether the page answers them |
 | [Price](#rx-price) | People close to a decision |
 | [Comparisons and alternatives](#rx-compare) | People choosing between two options |
 | [Something is not working](#rx-problems) | Customers who do not know the name of your service yet |
 | [Brand spellings (Google's example)](#rx-brand) | Non-brand traffic, with "Doesn't match regex" |
 | [Any letter outside plain English](#rx-non-ascii) | Which other languages already find you |
-| [Search operators](#rx-operators) | Tool queries that distort your CTR |
+| [Queries longer than 100 characters](#rx-prompts) | Long AI prompts that look like customers |
+
+## Queries that may not come from a person
+
+Seer Interactive, a US agency, checked its own Search Console and found 138 prompts from its AI tracking tool in there, word for word, listed as Google queries. [They produced about 28,000 impressions and only 2 clicks](https://www.seerinteractive.com/insights/clis-with-google-search-console) in three months. If competitors track prompts about you, theirs can land in your data too.
+
+A second analysis, across 25 sites, found [647 rows of such queries with 1,965 impressions and exactly one click](https://www.theoryroad.com/insights/ghost-prompts-ai-trackers-in-search-console). Their share was small, about 0.3% of all impressions in October 2026, but it was growing. The author also says they cannot prove who sends them.
+
+For you this means two things: CTR can drop although nothing is wrong with the page, and long questions on your list are not always questions from customers. To check your own data:
+
+1. Apply the filter for [queries longer than 100 characters](#rx-prompts).
+2. Sort by impressions and read them. Be suspicious of those that open with a role, such as "as a marketing manager at…", and have many impressions but no clicks.
+3. For reports, remove them with the same regex and **Doesn't match regex**.
+
+A long query is not proof. Google does not say who asked, and some people really do write like that.
 
 ## How do you add a regex filter in Search Console?
 
@@ -82,13 +106,43 @@ If you have ten minutes, start here. Each name jumps to the regex with a copy bu
 
 ![Diagram of the five steps: Performance, Add filter, Query or Page, Custom (regex), Apply](/blog/google-search-console-regex/steps.png)
 
+Set two things before you read the table:
+
+- **Date range.** The default is the last 3 months, and you can go back 16. For [seasonal queries](#rx-season) use all 16, otherwise last season is not there.
+- **Average position.** Click that box above the chart to add a position column to the table. A query with many impressions and few clicks at position 6 needs a better title or answer. The same query at position 35 is barely seen by anyone, so the page has to get stronger first.
+
+Once everything is set, bookmark the page. The filter and the date range are stored in the report's web address, so you do not have to build them again next time. Google does not document that format, so keep your regexes in a note as well.
+
 Google's [help page](https://support.google.com/webmasters/answer/17011165?hl=en) lists three rules worth remembering. A regex can match anywhere in the query until you add `^` for the start and `$` for the end. It ignores upper and lower case. And it uses RE2 syntax, so some patterns copied from forums will not run.
+
+### Eight symbols worth knowing
+
+With these you can read a good part of the list and adapt it to your own business.
+
+| Symbol | Means | Example | Catches | Skips |
+|---|---|---|---|---|
+| `\|` | or | `roof\|gutter` | gutter cleaning | window cleaning |
+| `^` | start of the query | `^how` | how to fix a tap | find out how to fix a tap |
+| `$` | end of the query | `cost$` | roof repair cost | cost of roof repair |
+| `\b` | edge of an English word | `\bcost\b` | roof cost calculator | costa rica itinerary |
+| `( )` | a group of options | `pric(e\|ing)` | crm pricing | priority mail |
+| `?` | the character before it is optional | `colou?r` | color chart | collar size |
+| `\S+` | one or more characters without a space | `^\S+$` | flooring | oak flooring |
+| `\` | read the next character literally | `pricing\.pdf` | /pricing.pdf | /pricing-pdf/ |
+
+The last one is easy to forget. A dot without a backslash means "any character", so in URLs write `\.` and `\?`.
 
 ## Test your regex
 
 The tool starts with a regex that looks right and does not work. Replace it with `(^|\s)café(\s|$)` and watch the difference.
 
 <div data-embed="rx-tester"></div>
+
+### No regex yet? Build one from plain words
+
+Type the words your business uses. The tool writes a regex with proper word edges and accented letters, and you can test it above.
+
+<div data-embed="rx-gradi"></div>
 
 ## Six traps that make a filter lie
 
@@ -114,7 +168,7 @@ The corrected form has a limit too. It misses a word followed by punctuation, su
 
 ### 2. (?!...) and (?=...) do not work
 
-They appear in many guides, but RE2 rejects them. Type the word you want to exclude and choose **Doesn't match regex**.
+They appear in many guides, but RE2 rejects them. Type the word you want to exclude and choose **Doesn't match regex**. If you need both, such as questions without your brand, see [how to combine two conditions](#how-do-you-combine-two-conditions).
 
 ### 3. Quotes copied along with the regex
 
@@ -128,22 +182,36 @@ The Page filter reads the full URL, starting with `https://`. Use `^https?://[^/
 
 `(seo | sem | ppc)` looks for the spaces too, so it misses the query "seo". Write `(seo|sem|ppc)`.
 
+Watch out for [Google's own help page](https://support.google.com/webmasters/answer/17011165?hl=en) too: its template has spaces around the `|` sign, so do not copy it literally.
+
 A leftover sign is worse. `seo|sem|` matches every query, and with "Doesn't match regex" the table is empty. It happens easily when you swap in your own words.
 
 ### 6. Half a word inside another word
 
 "Best" catches "asbestos", "vs" catches "tvs", "review" catches "preview" and "top" catches "laptop". That is why most regexes below have word boundaries.
 
+### Empty table? Check in this order
+
+1. **Paste the regex into the [tool above](#test-your-regex).** It tells you if the syntax is wrong or if quotes and spaces came along. A question mark without a backslash is a common mistake: `?utm` fails, `\?utm` works.
+2. **Is it the right filter?** Query regexes go on Query, URL regexes go on Page. Check that "Doesn't match regex" is not still selected.
+3. **Remove `^` and `$`.** The regex `^seo$` matches only the query "seo", not "seo tools".
+4. **Extend the date range to 16 months** and remove country and device filters.
+5. **Looking for [UTM tags](#rx-utm) or parameters?** Google assigns most of the data to a page's canonical URL. Zero rows does not mean nobody clicks those links.
+6. **Looking for [HTTP URLs](#rx-http) or [subdomains](#rx-staging)?** You need a [Domain property](https://support.google.com/webmasters/answer/34592?hl=en). A URL-prefix property covers only addresses that start exactly as you typed them.
+
+If the table is still empty, you probably have no such queries, or they are too rare for Google to show.
+
 ## The list: 54 regexes to copy
 
-Each one comes with an explanation, queries it catches and one it skips. The examples are made up. Swap in the words of your own industry before you use them.
+Each one comes with an explanation, one or two examples it catches and at least one it skips. The examples are made up. Swap in the words of your own industry before you use them.
 
 <div data-embed="rx-filter"></div>
 
 ### Long and conversational queries
 
 <div class="rx-group" data-g="ai" data-t="Long and conversational queries">
-<div class="rx-item" id="rx-long-queries" data-g="ai"><p class="rx-name">Queries with 8 or more words</p><code class="rx-code">^(?:\S+\s+){7,}\S+$</code><p class="rx-why">Long queries carry conditions: budget, space, experience. People write to AI tools the same way, but a long query is not proof it came from AI. For 10 or more words, change 7 to 9.</p><p class="rx-ex"><i><b>Catches:</b> <span>how do i choose a roofer for an old house</span><span>best crm for a small team without a salesperson</span></i><i><b>Skips:</b> <span>best crm for small teams</span></i></p><p class="rx-src">Source: <a href="https://www.linkedin.com/posts/jakezward_quick-seo-ai-search-hack-1-open-google-activity-7536776215173648384-8uk-" target="_blank" rel="noopener nofollow">LinkedIn</a></p></div>
+<div class="rx-item" id="rx-long-queries" data-g="ai"><p class="rx-name">Queries with 8 or more words</p><code class="rx-code">^(?:\S+\s+){7,}\S+$</code><p class="rx-why">Long queries carry conditions: budget, space, experience. People write to AI tools the same way, but a long query is not proof it came from AI. For 10 or more words, change 7 to 9. If queries with site: fill the list, use ^(?:[^\s:]+\s+){7,}[^\s:]+$ instead.</p><p class="rx-ex"><i><b>Catches:</b> <span>how do i choose a roofer for an old house</span><span>best crm for a small team without a salesperson</span></i><i><b>Skips:</b> <span>best crm for small teams</span></i></p><p class="rx-src">Source: <a href="https://www.linkedin.com/posts/jakezward_quick-seo-ai-search-hack-1-open-google-activity-7536776215173648384-8uk-" target="_blank" rel="noopener nofollow">LinkedIn</a></p></div>
+<div class="rx-item" id="rx-prompts" data-g="ai"><p class="rx-name">Queries longer than 100 characters</p><code class="rx-code">^.{100,}$</code><p class="rx-why">Often these are prompts from tools that track AI visibility, not customers. Read them before you write an article for them, and remove them from reports with "Doesn't match regex".</p><p class="rx-ex"><i><b>Catches:</b> <span>as a marketing manager at a mid-sized dental clinic in leeds, which agencies should i shortlist for local seo in 2027</span></i><i><b>Skips:</b> <span>how much does a roof repair cost</span></i></p><p class="rx-src">Idea: <a href="https://www.theoryroad.com/insights/ghost-prompts-ai-trackers-in-search-console" target="_blank" rel="noopener nofollow">theoryroad.com</a></p></div>
 <div class="rx-item" id="rx-four-words" data-g="ai"><p class="rx-name">Queries with 4 or more words</p><code class="rx-code">\S+(\s+\S+){3,}</code><p class="rx-why">A softer limit for smaller sites that barely get eight-word queries. Group them by topic and look for clusters that share one page.</p><p class="rx-ex"><i><b>Catches:</b> <span>best running shoes for women</span><span>laminate or parquet in kitchen</span></i><i><b>Skips:</b> <span>best running shoes</span></i></p><p class="rx-src">Source: <a href="https://seocrawl.ai/blog/google-search-console-regex" target="_blank" rel="noopener nofollow">seocrawl.ai</a></p></div>
 <div class="rx-item" id="rx-one-word" data-g="ai"><p class="rx-name">One-word queries</p><code class="rx-code">^\S+$</code><p class="rx-why">Broad terms and your bare brand name. Use it for tracking, not for optimisation.</p><p class="rx-ex"><i><b>Catches:</b> <span>parquet</span><span>t-shirt</span></i><i><b>Skips:</b> <span>t shirt</span></i></p></div>
 <div class="rx-item" id="rx-conversational" data-g="ai"><p class="rx-name">Conversational queries</p><code class="rx-code">\b(please|can you|could you|give me|show me|tell me|i want|i need|i have|i am|should i|do i need|is it worth|help me|walk me through)\b|^(what|how|why|is|does|can|will|would) (it|that|this|they)\b</code><p class="rx-why">Queries written as a sentence. Add a "who this is for, and who it is not for" paragraph to the page that shows up.</p><p class="rx-ex"><i><b>Catches:</b> <span>give me a list of quiet dishwashers</span><span>should i repair or replace my boiler</span></i><i><b>Skips:</b> <span>quiet dishwasher list</span></i></p><p class="rx-src">Source: <a href="https://x.com/iannuttall/status/2128841503653216735" target="_blank" rel="noopener nofollow">X</a></p></div>
@@ -172,7 +240,6 @@ Each one comes with an explanation, queries it catches and one it skips. The exa
 <div class="rx-group" data-g="compare" data-t="Comparisons, reviews and &quot;best&quot;">
 <div class="rx-item" id="rx-compare" data-g="compare"><p class="rx-name">Comparisons and alternatives</p><code class="rx-code">\b(vs|versus|compare[sd]?|comparing|comparisons?|alternatives?|competitors?|instead of|replacements?|better than|differences? between|switch(ing)? (from|to)|substitutes?|similar to|equivalent to)\b</code><p class="rx-why">Shared on X as a filter for prices and reviews too, but those words are not in it. For comparisons it is good, but "replacement" also catches "roof replacement cost". If you replace things for a living, delete replacements? from the list.</p><p class="rx-ex"><i><b>Catches:</b> <span>hubspot vs salesforce</span><span>alternatives to google sheets</span></i><i><b>Skips:</b> <span>crm pricing</span></i></p><p class="rx-src">Source: <a href="https://x.com/edwardeachday/status/2129986878451466507" target="_blank" rel="noopener nofollow">X</a></p></div>
 <div class="rx-item" id="rx-best" data-g="compare"><p class="rx-name">Best and top lists</p><code class="rx-code">\b(best|top \d+|top rated|worth it)\b</code><p class="rx-why">"Best" without boundaries catches "asbestos" and "top" catches "laptop". Check who is on the lists that rank and see if you can get onto one before you write your own.</p><p class="rx-ex"><i><b>Catches:</b> <span>best robot vacuum for pet hair</span><span>top 10 crm tools</span></i><i><b>Skips:</b> <span>asbestos removal cost</span><span>laptop stand</span></i></p></div>
-<div class="rx-item" id="rx-commercial" data-g="compare"><p class="rx-name">Broad commercial filter</p><code class="rx-code">\b(vs|versus|alternative|alternatives|competitor|competitors|compare|comparison|pricing|price|cost|review|reviews|best)\b</code><p class="rx-why">Good for a first look. It misses the plurals "prices" and "costs".</p><p class="rx-ex"><i><b>Catches:</b> <span>best crm for plumbers</span><span>robot vacuum comparison</span></i><i><b>Skips:</b> <span>iphone prices</span></i></p><p class="rx-src">Source: <a href="https://x.com/spreadjam/status/2117715281812533343" target="_blank" rel="noopener nofollow">X</a></p></div>
 </div>
 
 ### Problems and complaints
@@ -183,6 +250,10 @@ Each one comes with an explanation, queries it catches and one it skips. The exa
 </div>
 
 ### Brand
+
+First check whether Search Console offers you the [built-in filter for branded and non-branded queries](https://developers.google.com/search/blog/2025/11/search-console-branded-filter). Google recognises misspellings and your product names by itself, although it can get some queries wrong. Sites with few impressions do not get the filter, and neither do properties for a single folder or subdomain.
+
+You need the regex if the filter is missing, or if you track the numbers over time. Google [refined the classification](https://support.google.com/webmasters/answer/6211453?hl=en) on 5 December 2026, so branded traffic can drop from that day for that reason alone. Your own regex stays the same until you change it.
 
 <div class="rx-group" data-g="brand" data-t="Brand">
 <div class="rx-item" id="rx-brand" data-g="brand"><p class="rx-name">Brand spellings (Google&#x27;s example)</p><code class="rx-code">willow tree|wilow tree|willowtree|willowtee</code><p class="rx-why">Swap in your own name. The same regex with "Doesn't match regex" gives you non-brand queries. If your name is short or an everyday word, add edges: (^|\s)name(\s|$).</p><p class="rx-ex"><i><b>Catches:</b> <span>willow tree opening hours</span><span>wilow tree</span></i><i><b>Skips:</b> <span>pine tree nursery</span></i></p><p class="rx-src">Source: <a href="https://developers.google.com/search/blog/2021/06/regex-negative-match" target="_blank" rel="noopener nofollow">Google</a></p></div>
@@ -234,7 +305,7 @@ Each one comes with an explanation, queries it catches and one it skips. The exa
 <div class="rx-item" id="rx-utm" data-g="pages"><p class="rx-name">UTM tags in the URL</p><code class="rx-code">[?&amp;]utm_[a-z]+=</code><p class="rx-why">Traffic from tagged links, most often from a Google Business Profile.</p><p class="rx-ex"><i><b>Catches:</b> <span>https://www.example.com/?utm_source=gbp&amp;utm_medium=organic</span></i><i><b>Skips:</b> <span>https://www.example.com/contact/?id=7</span></i></p><p class="rx-src">Idea: <a href="https://www.brightlocal.com/learn/advanced-google-search-console-local/" target="_blank" rel="noopener nofollow">brightlocal.com</a></p></div>
 <div class="rx-item" id="rx-parameters" data-g="pages"><p class="rx-name">Filters, sorting and pagination</p><code class="rx-code">[?&amp;](page|paged|sort|orderby|filter[^=]*|color|size|q|s)=|/page/\d+/?$</code><p class="rx-why">URLs your site creates by itself. If they get impressions, check canonicals and internal links.</p><p class="rx-ex"><i><b>Catches:</b> <span>https://www.example.com/trainers/?sort=price</span></i><i><b>Skips:</b> <span>https://www.example.com/trainers/</span></i></p></div>
 <div class="rx-item" id="rx-deep" data-g="pages"><p class="rx-name">Deep pages (4 or more levels)</p><code class="rx-code">^https?://[^/]+(/[^/?#]+){4,}</code><p class="rx-why">Counts levels in the URL, not clicks from the homepage. Link a deep page with many impressions from higher up.</p><p class="rx-ex"><i><b>Catches:</b> <span>https://www.example.com/shop/kitchen/pans/steel/</span></i><i><b>Skips:</b> <span>https://www.example.com/shop/kitchen/pans/</span></i></p></div>
-<div class="rx-item" id="rx-language-folders" data-g="pages"><p class="rx-name">Language folders</p><code class="rx-code">^https?://[^/]+/(en|de|it|sl)(/|$)</code><p class="rx-why">Use the same regex with "Doesn't match regex" to get the main language.</p><p class="rx-ex"><i><b>Catches:</b> <span>https://www.example.com/de/preise/</span><span>https://www.example.com/en/</span></i><i><b>Skips:</b> <span>https://www.example.com/encyclopedia/</span></i></p></div>
+<div class="rx-item" id="rx-language-folders" data-g="pages"><p class="rx-name">Language folders</p><code class="rx-code">^https?://[^/]+/(en|de|it|sl)(-[a-z]{2})?(/|$)</code><p class="rx-why">Also catches regional folders such as /en-gb/ and /de-at/. Use the same regex with "Doesn't match regex" to get the main language. If your languages are on subdomains, use ^https?://(en|de|it|sl)\. on a Domain property.</p><p class="rx-ex"><i><b>Catches:</b> <span>https://www.example.com/de/preise/</span><span>https://www.example.com/en/</span></i><i><b>Skips:</b> <span>https://www.example.com/encyclopedia/</span></i></p></div>
 <div class="rx-item" id="rx-pdf" data-g="pages"><p class="rx-name">PDFs and other documents</p><code class="rx-code">\.(pdf|docx?|xlsx?|pptx?)($|\?)</code><p class="rx-why">A PDF has no navigation and no contact button. Build a normal page for the one that gets impressions.</p><p class="rx-ex"><i><b>Catches:</b> <span>https://www.example.com/pricing.pdf</span></i><i><b>Skips:</b> <span>https://www.example.com/pdf-to-word/</span></i></p><p class="rx-src">Idea: <a href="https://getbutterfly.com/regular-expressions-regex-in-google-search-console/" target="_blank" rel="noopener nofollow">getbutterfly.com</a></p></div>
 <div class="rx-item" id="rx-http" data-g="pages"><p class="rx-name">Old HTTP URLs</p><code class="rx-code">^http:</code><p class="rx-why">On an HTTPS site there should be no rows. Works on a Domain property.</p><p class="rx-ex"><i><b>Catches:</b> <span>http://www.example.com/</span></i><i><b>Skips:</b> <span>https://www.example.com/</span></i></p></div>
 <div class="rx-item" id="rx-staging" data-g="pages"><p class="rx-name">Staging subdomains in Google</p><code class="rx-code">^https?://(dev|test|staging|beta|demo|old)[.-]</code><p class="rx-why">Forgotten copies of your site. Put them behind a password. Works on a Domain property.</p><p class="rx-ex"><i><b>Catches:</b> <span>https://staging.example.com/</span><span>http://test.example.com/pricing</span></i><i><b>Skips:</b> <span>https://www.example.com/test/</span></i></p></div>
@@ -253,13 +324,45 @@ This order takes you from a list of queries to a change on the page:
 2. **Click the query and open the Pages tab.** You will see which page Google already shows for it.
 3. **Does that page answer the query?** If the topic is the same, add a subheading and answer it in the first two sentences below.
 4. **Create a new page only if the intent is different.** Two pages on one topic compete with each other.
-5. **Write down the date and compare after 28 days.** Google has to read the new version first, so do not change the page every other day.
+5. **Write down the date and compare after 28 days.** Right-click the chart and add an annotation on the day of the change. After 28 days wait two or three more, because that is how late the data arrives. Then click the date filter, choose **Compare** and set the 28 days after the change against the 28 days before it, with the same regex. Read impressions, clicks and position together. The annotation is hidden in comparison mode, so check the date first.
 
 An example with made-up data: a page about roofs gets 900 impressions and 4 clicks for "how much does a roof repair cost". The text never mentions a price. You add that question as a subheading, a range and the three things it depends on. No new article needed.
 
 ![Example with made-up data: from a query with 900 impressions and 4 clicks to a subheading with the answer on the existing page](/blog/google-search-console-regex/query-to-change.png)
 
+### How do you combine two conditions?
+
+- **Questions for one part of your site.** Add two filters: the [question regex](#rx-questions) on Query and `^https?://[^/]+/services/` on Page. Only the questions your service pages appear for are left.
+- **Two words in either order.** Write both: `price.*london|london.*price`. The `.*` means "anything in between".
+- **Questions without your brand.** One regex cannot do this. Filter the questions in Search Console and export the table. Paste the query column into the [tool](#test-your-regex), enter your brand regex and choose "Doesn't match regex". "Copy the matches" gives you a clean list.
+
 If you do this every week, [connect Search Console to Claude Code](/en/blog/claude-code-google-search-console/) and give it the regexes once. For questions customers ask outside Google, see how to [build a blog from comments](/en/blog/blog-from-customer-questions-claude/).
+
+## Does the same regex work outside Search Console?
+
+Yes, with small changes. Search Console looks anywhere in the query and ignores upper and lower case. Other tools often do the opposite, and instead of an error you get too few rows. Replace REGEX in the table with a filter from the list. `(?i)` turns off case sensitivity.
+
+| Tool | What to enter | What to watch |
+|---|---|---|
+| Search Console API | the operator `includingRegex` or `excludingRegex` | 4,096 characters at most. In JSON, write every backslash twice: `\\s` |
+| Google Analytics 4 | **matches partial regex** | **matches regex** needs the whole value. 250 characters at most. Page path has no domain, so write `^/blog/` |
+| Google Sheets | `=REGEXMATCH(A2, "(?i)REGEX")` | `\p{Cyrillic}` and similar classes do not work |
+| Excel (Microsoft 365) | `=REGEXTEST(A2, "REGEX", 1)` | The 1 turns off case sensitivity. The syntax is not RE2, so Search Console can reject something that works here |
+| Data Studio (formerly Looker Studio) | **Regexp Contains** and `(?i)REGEX` | **Regexp Match** needs the whole value |
+| BigQuery | `REGEXP_CONTAINS(query, r"""(?i)REGEX""")` | Anonymised queries are stored as empty text, so remove them with `query != ''` |
+
+If Sheets or Excel reports a formula error, replace the commas with semicolons. If a tool insists on the whole value, write `.*(REGEX).*`.
+
+Through the API both conditions, such as questions and "without my brand", fit into one request. If you have [connected Claude Code to Search Console](/en/blog/claude-code-google-search-console/), ask it this:
+
+```text
+Pull the queries for the last 28 days from Search Console through the API.
+Two filters on the query dimension:
+includingRegex: ^(how|what|why)(\s|$)
+excludingRegex: modrolist|mordolist
+Copy the regexes exactly as they are. For each query list the page, impressions, clicks and position.
+First show me the filter you sent and 10 rows, so I can see if it catches anything wrong.
+```
 
 ## What can a regex filter not show you?
 
@@ -271,4 +374,4 @@ Because of those 100 clicks, "matches" plus "doesn't match" does not equal the t
 
 **Queries behind AI answers.** Since December 2026 the generative AI report shows clicks and CTR, but no queries. Google is gradually adding groups of similar AI queries to the Insights report instead. The long-query regex gives you good content ideas, not a list of what people asked an AI. To see what ChatGPT really searches for, read our guide to [ChatGPT searches](/en/blog/chatgpt-searches/).
 
-**More than 1,000 rows.** That is the limit for both the table and the export. Narrow the filter or use the API.
+**More than 1,000 rows.** That is the limit for both the table and the export. Narrow the filter or use the [API](#does-the-same-regex-work-outside-search-console), which returns up to 25,000 rows per request.

@@ -1,6 +1,7 @@
 ---
 // Alati za članke o regexima za Search Console (HR i EN).
 // <div data-embed="rx-tester"></div>: isprobavanje regexa na popisu upita ili adresa, uz upozorenja na zamke RE2 sintakse.
+// <div data-embed="rx-gradi"></div>: iz običnih riječi slaže regex (granice riječi, padeži, pisanje bez kvačica).
 // <div data-embed="rx-filter"></div>: tražilica i skupine za listu regexa (.rx-item kartice su u samom članku).
 // Radi samo u pregledniku; ništa se ne šalje.
 interface Props { lang?: 'hr' | 'en' }
@@ -12,7 +13,8 @@ const T = en
       lead: 'Paste your queries or URLs, one per line. The tool shows what the regex catches and warns you about the most common syntax mistakes. A word hidden inside another word (trap 6) only shows up when you test your own queries. Nothing leaves your browser.',
       re: 'Regex', mode: 'Filter', yes: 'Matches regex', no: "Doesn't match regex", list: 'Queries or URLs (up to 1,000 lines)', demoQ: 'Example queries (made up)', demoU: 'Example URLs (made up)', copy: 'Copy the matches', copied: 'Copied',
       note: 'The tool runs in your browser and mimics the RE2 rules that Search Console uses. Before a big decision, check the result in Search Console too.',
-      search: 'Search the list', searchPh: 'e.g. price, German, PDF', all: 'All', none: 'No regex matches your search.', copyRe: 'Copy', tryRe: 'Try it', of: 'of', hit: 'Shown', bad: 'This regex is not valid:', shown: 'regexes',
+      search: 'Search the list', searchPh: 'e.g. price, German, PDF', all: 'All', none: 'No regex matches your search.', copyRe: 'Copy', tryRe: 'Try it', back: 'Back to the list', of: 'of', hit: 'Shown', bad: 'This regex is not valid:', shown: 'regexes',
+      b: { title: 'Build your own regex from plain words', lead: 'Type one word or phrase per line. The tool adds word edges, escapes special characters and handles accented letters for you.', words: 'Words or phrases, one per line', how: 'What should count as a match', modes: [['word', 'Only the whole word'], ['start', 'Words that start like this'], ['any', 'Anywhere, even inside other words']], acc: 'Also match people who type without accents', out: 'Your regex', copy: 'Copy', test: 'Test it in the tool', demo: 'crème brûlée\ncafé\nbakery', anyw: 'Short words will also match inside longer ones, for example "best" in "asbestos".', excl: 'To exclude these words instead, paste the same regex and choose "Doesn\'t match regex".' },
       w: {
         look: 'Search Console does not support (?=…), (?!…) or (?<…). Write the word you want to exclude and choose "Doesn\'t match regex".',
         back: 'Search Console does not support references such as \\1, possessive quantifiers or atomic groups.',
@@ -20,6 +22,8 @@ const T = en
         ascii: '\\b does not see accented letters as letters. If a word starts or ends with one, use (^|\\s)word(\\s|$) instead.',
         slash: 'The Page filter reads the full URL. Start with ^https?://[^/]+/ instead of ^/.',
         space: 'There are spaces around |, so the regex looks for those spaces too. Remove them.',
+        esc: 'Search Console does not know one of the backslash codes, for example \\Z, \\h, \\K or \\u00e9. Use $ instead of \\Z, and type letters such as é without a backslash.',
+        long: 'This regex is longer than 4,096 characters, the limit in the Search Console API. Split it into two parts.',
         empty: 'A leftover | makes the regex match every line. Remove it.',
         w: '\\w does not see accented letters. Use \\S+ instead of \\w+.',
         many: 'Search Console allows at most 1,000 repetitions in curly brackets.',
@@ -33,7 +37,8 @@ const T = en
       lead: 'Zalijepite upite ili adrese, jedan po retku. Alat pokazuje što regex hvata i upozorava na najčešće greške u zapisu. Riječ skrivenu u drugoj riječi (zamka 6) vidite tek na svojim upitima. Ništa ne izlazi iz vašeg preglednika.',
       re: 'Regex', mode: 'Filter', yes: 'Matches regex', no: "Doesn't match regex", list: 'Upiti ili adrese (najviše 1.000 redaka)', demoQ: 'Primjer upita (izmišljeni)', demoU: 'Primjer adresa (izmišljene)', copy: 'Kopiraj pogođene', copied: 'Kopirano',
       note: 'Alat radi u pregledniku i oponaša pravila RE2 sintakse koju koristi Search Console. Prije veće odluke rezultat provjerite i u samom Search Consoleu.',
-      search: 'Pretražite listu', searchPh: 'npr. cijena, njemački, PDF', all: 'Sve', none: 'Nijedan regex ne odgovara pretrazi.', copyRe: 'Kopiraj', tryRe: 'Isprobaj', of: 'od', hit: 'Prikazano', bad: 'Regex nije ispravan:', shown: 'regexa',
+      search: 'Pretražite listu', searchPh: 'npr. cijena, njemački, PDF', all: 'Sve', none: 'Nijedan regex ne odgovara pretrazi.', copyRe: 'Kopiraj', tryRe: 'Isprobaj', back: 'Natrag na listu', of: 'od', hit: 'Prikazano', bad: 'Regex nije ispravan:', shown: 'regexa',
+      b: { title: 'Složite svoj regex od običnih riječi', lead: 'Upišite jednu riječ ili izraz po retku. Alat sam dodaje granice riječi, sređuje posebne znakove i pazi na č, ć, š, ž i đ.', words: 'Riječi ili izrazi, jedan po retku', how: 'Što se računa kao pogodak', modes: [['start', 'Riječ i njezini padeži (upišite početak, npr. fasad)'], ['word', 'Samo točno ta riječ'], ['any', 'Bilo gdje, i unutar drugih riječi']], acc: 'Hvataj i pisanje bez kvačica', out: 'Vaš regex', copy: 'Kopiraj', test: 'Isprobaj u alatu', demo: 'fasad\nčišćenj\nžbuk', anyw: 'Kratke riječi hvatat će se i u dužima, npr. „cijen“ u „pacijent“.', excl: 'Ako te riječi želite izbaciti, zalijepite isti regex i odaberite „Doesn\'t match regex“.' },
       w: {
         look: 'Search Console ne podržava (?=…), (?!…) ni (?<…). Upišite riječ koju želite izbaciti i odaberite „Doesn\'t match regex“.',
         back: 'Search Console ne podržava reference poput \\1, posesivne kvantifikatore ni atomske skupine.',
@@ -41,6 +46,8 @@ const T = en
         ascii: '\\b slova š, č, ć, ž, đ ne vidi kao slova. Ako riječ njima počinje ili završava, upišite (^|\\s)riječ(\\s|$).',
         slash: 'Filter Page gleda cijelu adresu. Počnite s ^https?://[^/]+/ umjesto s ^/.',
         space: 'Oko znaka | su razmaci, pa regex traži i njih. Maknite ih.',
+        esc: 'Search Console ne poznaje jednu od oznaka s obrnutom kosom crtom, npr. \\Z, \\h, \\K ili \\u0161. Umjesto \\Z upišite $, a slova poput š pišite bez kose crte.',
+        long: 'Regex ima više od 4.096 znakova, koliko dopušta Search Console API. Podijelite ga na dva dijela.',
         empty: 'Zbog viška znaka | regex hvata svaki redak. Maknite ga.',
         w: '\\w ne vidi slova š, č, ć, ž i đ. Umjesto \\w+ upišite \\S+.',
         many: 'U vitičastim zagradama smije biti najviše 1.000 ponavljanja.',
@@ -50,11 +57,27 @@ const T = en
       start: '\\bšto\\b',
     };
 ---
+<section class="rx-card" data-mount="rx-gradi">
+  <p class="rx-eyebrow">{T.eyebrow}</p>
+  <h3 class="rx-title">{T.b.title}</h3>
+  <p class="rx-lead">{T.b.lead}</p>
+  <label class="rx-f">{T.b.words}<textarea data-e="w" id="rx-w" rows="4" spellcheck="false">{T.b.demo}</textarea></label>
+  <label class="rx-f">{T.b.how}<select data-e="m" id="rx-m">{T.b.modes.map(([v, l]) => <option value={v}>{l}</option>)}</select></label>
+  <label class="rx-check"><input type="checkbox" data-e="a" id="rx-a" checked /> {T.b.acc}</label>
+  <p class="rx-count">{T.b.out}</p>
+  <code class="rx-built" data-e="o" aria-live="polite"></code>
+  <div class="rx-row">
+    <button type="button" class="rx-btn" data-e="c">{T.b.copy}</button>
+    <button type="button" class="rx-btn" data-e="t">{T.b.test}</button>
+  </div>
+  <p class="rx-note" data-e="n"></p>
+</section>
+
 <section class="rx-card" data-mount="rx-tester" data-i18n={JSON.stringify(T)}>
   <p class="rx-eyebrow">{T.eyebrow}</p>
   <h3 class="rx-title">{T.title}</h3>
   <p class="rx-lead">{T.lead}</p>
-  <label class="rx-f">{T.re}<input type="text" data-e="re" id="rx-re" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="600" value={T.start} /></label>
+  <label class="rx-f">{T.re}<textarea data-e="re" id="rx-re" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off">{T.start}</textarea></label>
   <fieldset class="rx-mode"><legend>{T.mode}</legend>
     <label><input type="radio" name="rx-mode" value="yes" checked /> {T.yes}</label>
     <label><input type="radio" name="rx-mode" value="no" /> {T.no}</label>
@@ -64,6 +87,7 @@ const T = en
   <div class="rx-row">
     <button type="button" class="rx-btn" data-e="dq">{T.demoQ}</button>
     <button type="button" class="rx-btn" data-e="du">{T.demoU}</button>
+    <button type="button" class="rx-btn" data-e="bk" hidden>{T.back}</button>
   </div>
   <p class="rx-count" data-e="count" aria-live="polite"></p>
   <ul class="rx-out" data-e="out"></ul>
@@ -88,11 +112,13 @@ const T = en
   const SCRIPTS = ['Cyrillic', 'Greek', 'Latin', 'Han', 'Hiragana', 'Katakana', 'Hangul', 'Arabic', 'Hebrew', 'Thai', 'Devanagari'];
   // RE2 zapis -> JavaScript. Vraća i popis upozorenja na zamke.
   const compile = (raw: string): { re?: RegExp; err?: string; warn: string[] } => {
-    let s = raw.trim(); const warn: string[] = []; let flags = 'i';
+    let s = raw.replace(/[\r\n]+/g, '').trim(); const warn: string[] = []; let flags = 'i';
     if (!s) return { warn };
     if (/^["'`“„”].*["'`“„”]$/.test(s) && s.length > 2) warn.push('wrap');
     if (/\(\?(=|!|<=|<!)/.test(s)) return { warn: ['look'] };
-    if (/\\[1-9]|[*+?}]\+|\(\?>/.test(s.replace(/\\\\/g, '').replace(/\[[^\]]*\]/g, 'x'))) return { warn: ['back'] };
+    if (/\\[1-9]|[*+?}]\+|\(\?>/.test(s.replace(/\\\\/g, '').replace(/\\[pPx]\{[^}]*\}/g, 'x').replace(/\[[^\]]*\]/g, 'x'))) return { warn: ['back'] };
+    if (/\\(?:[^\x00-\x7F]|[ceghijklmoquyFGHIJKLMNORTUVXYZ])/.test(s.replace(/\\\\/g, ''))) return { warn: ['esc'] };
+    if (s.length > 4096) warn.push('long');
     if ([...s.matchAll(/\{(\d*),?(\d*)\}/g)].some((m) => Number(m[1]) > 1000 || Number(m[2]) > 1000)) return { warn: ['many'] };
     // \b griješi samo uz riječ koja slovom s kvačicom počinje ili završava, ne kad je ono u sredini.
     const words = s.replace(/\[[^\]]*\]/g, 'x').split(/\\[bsS]|[()|^$?*+.\s]/);
@@ -110,11 +136,12 @@ const T = en
   };
 
   const t = place('rx-tester');
+  let from: HTMLElement | null = null;
   let load: ((re: string, lines?: string[]) => void) | null = null;
   const I = JSON.parse(t?.dataset.i18n ?? document.querySelector<HTMLElement>('[data-mount="rx-tester"]')?.dataset.i18n ?? '{}');
   if (t) {
     const $ = <E extends HTMLElement>(k: string) => t.querySelector<E>(`[data-e="${k}"]`)!;
-    const re = $<HTMLInputElement>('re'), input = $<HTMLTextAreaElement>('in'), out = $('out'), count = $('count'), warn = $('warn');
+    const re = $<HTMLTextAreaElement>('re'), input = $<HTMLTextAreaElement>('in'), out = $('out'), count = $('count'), warn = $('warn');
     let hits: string[] = [];
     const run = () => {
       const c = compile(re.value);
@@ -139,8 +166,32 @@ const T = en
     t.querySelectorAll('input[name="rx-mode"]').forEach((x) => x.addEventListener('change', run));
     $('dq').addEventListener('click', () => { input.value = I.q.join('\n'); run(); });
     $('du').addEventListener('click', () => { input.value = I.u.join('\n'); run(); });
+    $('bk').addEventListener('click', () => { $('bk').hidden = true; from?.scrollIntoView({ block: 'center' }); });
     $('copy').addEventListener('click', async (e) => { const b = e.currentTarget as HTMLElement; try { await navigator.clipboard.writeText(hits.join('\n')); b.textContent = I.copied; setTimeout(() => (b.textContent = I.copy), 1600); } catch {} });
     run();
+  }
+
+  const g0 = place('rx-gradi');
+  if (g0) {
+    const $ = <E extends HTMLElement>(k: string) => g0.querySelector<E>(`[data-e="${k}"]`)!;
+    const w = $<HTMLTextAreaElement>('w'), m = $<HTMLSelectElement>('m'), a = $<HTMLInputElement>('a'), o = $('o'), n = $('n');
+    // Slovo s kvačicom -> [čc]; đ i ß imaju i dvoslovni zapis.
+    const letter = (ch: string) => {
+      if (ch === 'đ') return '(đ|dj?)'; if (ch === 'ß') return '(ß|ss)';
+      if (/[äöü]/.test(ch)) return `(${ch}|${ch.normalize('NFD')[0]}e?)`;
+      const b = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return b !== ch && /^[a-z]$/.test(b) ? `[${ch}${b}]` : ch;
+    };
+    const build = () => {
+      const words = [...new Set(w.value.normalize('NFC').toLowerCase().split('\n').map((x) => x.trim().replace(/\s+/g, ' ').slice(0, 300)).filter(Boolean))].slice(0, 200);
+      const parts = words.map((x) => { const e = [...x].map((ch) => (/[.*+?^${}()|[\]\\]/.test(ch) ? `\\${ch}` : a.checked ? letter(ch) : ch)).join(''); return m.value === 'start' ? `${e}\\S*` : e; });
+      const body = parts.join('|');
+      return !parts.length ? '' : m.value === 'any' ? body : `(^|\\s)(${body})${m.value === 'word' ? '([\\s?!.,]|$)' : ''}`;
+    };
+    const run = () => { const r = build(); o.textContent = r; n.textContent = `${r.length > 4096 ? `${I.w.long} ` : ''}${m.value === 'any' ? `${I.b.anyw} ` : ''}${I.b.excl}`; };
+    [w, m, a].forEach((x) => x.addEventListener('input', run)); run();
+    $('c').addEventListener('click', async (e) => { const b = e.currentTarget as HTMLElement; try { await navigator.clipboard.writeText(o.textContent ?? ''); b.textContent = I.copied; setTimeout(() => (b.textContent = I.b.copy), 1600); } catch {} });
+    $('t').addEventListener('click', () => { if (load && o.textContent) { load(o.textContent, [...w.value.split('\n').map((x) => x.trim()).filter(Boolean), ...I.q]); t!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } });
   }
 
   // Kartice u članku: gumbi Kopiraj i Isprobaj.
@@ -153,6 +204,7 @@ const T = en
     if (load) mk(I.tryRe, () => {
       const ex = [...it.querySelectorAll('.rx-ex span')].map((x) => x.textContent!.trim());
       const url = ex.some((x) => /^https?:/.test(x)) && it.dataset.g === (document.documentElement.lang === 'en' ? 'pages' : 'stranice');
+      from = it; t!.querySelector<HTMLElement>('[data-e="bk"]')!.hidden = false;
       load!(src, [...ex, ...(url ? I.u : I.q)]);
       t!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
@@ -209,6 +261,10 @@ const T = en
   .rx-out .is-hit::before { content: '✓'; color: var(--ok); }
   .rx-out .is-miss { color: var(--muted); } .rx-out .is-miss::before { content: '–'; }
   .rx-out mark { background: #ffe39a; color: inherit; border-radius: 3px; padding: 0 1px; }
+  .rx-f select { font: 1rem/1.5 var(--font); padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); width: 100%; min-width: 0; }
+  .rx-check { display: flex; gap: 8px; align-items: center; font-size: 0.95rem; }
+  .rx-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .article .rx-card .rx-built { display: block; min-height: 2.6em; background: var(--navy); color: #fff; border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; font: 0.9rem/1.55 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
   .rx-bar .rx-count { margin-bottom: 0; }
   .rx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .rx-chip { font: inherit; font-size: 0.85rem; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; }
@@ -223,6 +279,7 @@ const T = en
   .rx-ex b { color: var(--text); font-weight: 600; } .rx-ex span + span::before { content: ' · '; }
   .rx-ex i { display: block; font-style: normal; }
   .rx-item .rx-src { font-size: 0.8rem; }
+  .article td code { white-space: nowrap; word-break: normal; }
   .rx-loss { margin: 1.4em 0; }
   .rx-loss__bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; }
   .article div.rx-loss ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.93rem; }

@@ -9,7 +9,7 @@ const en = lang === 'en';
 const T = en
   ? {
       eyebrow: 'Tool', title: 'Test a regex before you paste it into Search Console',
-      lead: 'Paste your queries or URLs, one per line. The tool shows what the regex catches and warns you about the traps described below. Nothing leaves your browser.',
+      lead: 'Paste your queries or URLs, one per line. The tool shows what the regex catches and warns you about the most common syntax mistakes. A word hidden inside another word (trap 6) only shows up when you test your own queries. Nothing leaves your browser.',
       re: 'Regex', mode: 'Filter', yes: 'Matches regex', no: "Doesn't match regex", list: 'Queries or URLs (up to 1,000 lines)', demoQ: 'Example queries (made up)', demoU: 'Example URLs (made up)', copy: 'Copy the matches', copied: 'Copied',
       note: 'The tool runs in your browser and mimics the RE2 rules that Search Console uses. Before a big decision, check the result in Search Console too.',
       search: 'Search the list', searchPh: 'e.g. price, German, PDF', all: 'All', none: 'No regex matches your search.', copyRe: 'Copy', tryRe: 'Try it', of: 'of', hit: 'Shown', bad: 'This regex is not valid:', shown: 'regexes',
@@ -30,7 +30,7 @@ const T = en
     }
   : {
       eyebrow: 'Alat', title: 'Isprobajte regex prije nego što ga zalijepite u Search Console',
-      lead: 'Zalijepite upite ili adrese, jedan po retku. Alat pokazuje što regex hvata i upozorava na zamke opisane u članku. Ništa ne izlazi iz vašeg preglednika.',
+      lead: 'Zalijepite upite ili adrese, jedan po retku. Alat pokazuje što regex hvata i upozorava na najčešće greške u zapisu. Riječ skrivenu u drugoj riječi (zamka 6) vidite tek na svojim upitima. Ništa ne izlazi iz vašeg preglednika.',
       re: 'Regex', mode: 'Filter', yes: 'Matches regex', no: "Doesn't match regex", list: 'Upiti ili adrese (najviše 1.000 redaka)', demoQ: 'Primjer upita (izmišljeni)', demoU: 'Primjer adresa (izmišljene)', copy: 'Kopiraj pogođene', copied: 'Kopirano',
       note: 'Alat radi u pregledniku i oponaša pravila RE2 sintakse koju koristi Search Console. Prije veće odluke rezultat provjerite i u samom Search Consoleu.',
       search: 'Pretražite listu', searchPh: 'npr. cijena, njemački, PDF', all: 'Sve', none: 'Nijedan regex ne odgovara pretrazi.', copyRe: 'Kopiraj', tryRe: 'Isprobaj', of: 'od', hit: 'Prikazano', bad: 'Regex nije ispravan:', shown: 'regexa',
@@ -106,7 +106,7 @@ const T = en
     if (m) { s = s.slice(m[0].length); if (m[1]) flags = ''; }
     s = s.replace(/\\([pP])([LNPSZ])(?!\w*\})/g, '\\$1{$2}').replace(/\\x\{([0-9a-f]+)\}/gi, '\\u{$1}').replace(/\\A/g, '^').replace(/\\z/g, '$');
     if (/\\[pP]\{|\\u\{/.test(s)) { flags += 'u'; s = s.replace(/\\([pP])\{(\w+)\}/g, (a, p, n) => (SCRIPTS.includes(n) ? `\\${p}{Script=${n}}` : a)); }
-    try { return { re: new RegExp(s, flags), warn }; } catch (e) { return { err: (e as Error).message, warn }; }
+    try { const rx = new RegExp(s, flags); return { re: rx, warn: rx.test('') ? warn : warn.filter((k) => k !== 'empty') }; } catch (e) { return { err: (e as Error).message, warn }; }
   };
 
   const t = place('rx-tester');

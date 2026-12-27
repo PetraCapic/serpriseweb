@@ -9,7 +9,7 @@ const en = lang === 'en';
 const T = en
   ? {
       eyebrow: 'Tool', title: 'Check your pitch before you send it',
-      lead: 'Paste your email. The tool checks for what journalists ask for in a pitch and what makes them delete one. The examples are made up, and your text stays in your browser.',
+      lead: 'Paste your email, without any press release below the signature. The tool checks for what journalists ask for in a pitch and what makes them delete one. The examples are made up, and your text stays in your browser.',
       type: 'What are you sending', types: [['news', 'News'], ['story', 'Story idea'], ['expert', 'Expert comment'], ['event', 'Event invitation'], ['data', 'Data or research']],
       topic: "The journalist's beat, in one or two words", topicPh: 'e.g. housing', subj: 'Subject line', body: 'Email text', bad: 'Weak example', good: 'Fixed example',
       score: 'Passed', of: 'of', empty: 'Paste an email or load an example.', words: 'words',
@@ -27,7 +27,7 @@ const T = en
     }
   : {
       eyebrow: 'Alat', title: 'Provjerite mail prije slanja novinaru',
-      lead: 'Zalijepite svoj mail. Alat provjerava ono što novinari traže u mailu i ono zbog čega ga brišu. Učitani primjeri su izmišljeni, a tekst ostaje u vašem pregledniku.',
+      lead: 'Zalijepite svoj mail, bez priopćenja ispod potpisa. Alat provjerava ono što novinari traže u mailu i ono zbog čega ga brišu. Učitani primjeri su izmišljeni, a tekst ostaje u vašem pregledniku.',
       type: 'Što šaljete', types: [['news', 'Vijest'], ['story', 'Ideja za priču'], ['expert', 'Komentar stručnjaka'], ['event', 'Poziv na događaj'], ['data', 'Podaci ili istraživanje']],
       topic: 'Područje novinara, u riječi ili dvije', topicPh: 'npr. stanovanje', subj: 'Naslov maila', body: 'Tekst maila', bad: 'Loš primjer', good: 'Popravljen primjer',
       score: 'Prolazi', of: 'od', empty: 'Zalijepite mail ili učitajte primjer.', words: 'riječi',
@@ -36,7 +36,7 @@ const T = en
       greet: ['nadam se da ste dobro', 'nadamo se da ste dobro', 'nadam se da vas ovaj mail', 'slobodan sam vam se javiti', 'slobodna sam vam se javiti', 'zovem se', 'moje ime je', 'javljamo vam se u ime'],
       promo: ['vodeć', 'inovativn', 'revolucionar', 'jedinstven', 'nove standarde', 's ponosom', 'vrhunsk', 'najkvalitetnij', 'na jednom mjestu', 'renomiran', 'prepoznatljiv', 'sa zadovoljstvom'],
       mass: ['poštovani,', 'poštovana redakcijo', 'poštovani urednici', 'molimo objavu', 'molimo za objavu', 'molimo vas da objavite', 'jeste li vidjeli moj mail', 'samo provjeravam', '[ime]', '{ime}'],
-      att: ['u privitku', 'u prilogu', 'privitak'], src: ['razgovor', 'intervju', 'sugovorni', 'izjav'], when: 'danas|sutra|ponedjelj|utor|srijed|četvrt|petak|petka|ovaj tjedan|\\d{1,2}(:\\d{2})?\\s?h',
+      att: ['u privitku', 'u prilogu', 'privitak'], src: ['razgovor', 'intervju', 'sugovorni', 'izjav'], when: '(?<!\\p{L})(danas|sutra|ponedjelj|utor(ak|k)|srijed|četvrt(ak|k)|petak|petka|ovaj tjedan)|\\d{1,2}(:\\d{2})?\\s?h',
       exBad: { t: 'stanovanje', s: 'Priopćenje za medije', b: 'Poštovani,\n\nnadam se da ste dobro. Modrolist, vodeća tvrtka za inovativna krovna rješenja, s ponosom predstavlja novu uslugu. Naša je vizija postaviti nove standarde kvalitete za naše kupce.\n\nU privitku šaljemo priopćenje i logotip. Molimo objavu u što kraćem roku.\n\nSrdačan pozdrav,\ntim Modrolista' },
       exGood: { t: 'stanovanje', s: 'Stanovanje u Osijeku: propušta svaki treći pregledani krov', b: 'Pozdrav Ana,\n\nu Osijeku propušta svaki treći krov koji smo pregledali ove jeseni. Podaci su za 412 kuća, po kvartovima, od rujna do studenoga.\n\nJavljam se vama jer pišete o stanovanju u Slavoniji.\n\nŠto je novo: najgore stoje kuće građene od 1965. do 1980.\n\nŠto možete dobiti danas:\n- tablicu po kvartovima, s opisom kako smo mjerili\n- šest fotografija u punoj veličini\n- razgovor s voditeljem pregleda, danas od 14 h ili sutra od 9 h\n- vlasnicu kuće koja je pristala govoriti\n\nPodatke do četvrtka ne dobiva nitko drugi. Ako nisu za vas, dovoljno je kratko ne.\n\nIvan Primjer, Modrolist\n01 000 0000 (javljam se cijeli dan)' },
       dTitle: 'Priopćenje, embargo ili ekskluziva?', dLead: 'Četiri pitanja. Podjela na priopćenje i ekskluzivu slijedi savjet britanske novinarke Rosie Taylor, a pitanja i ostali ishodi su naši.',
@@ -97,20 +97,22 @@ const T = en
       if (!s && !b) { list.replaceChildren(); score.textContent = I.empty; return; }
       const find = (a: string[]) => a.filter((x) => all.includes(x.toLowerCase().replace(/’/g, "'")));
       // Korijen riječi (bez zadnja dva slova) da prođu i padeži: stanovanje, stanovanju.
-      const roots = topic.value.toLowerCase().split(/[\s,]+/).filter((x) => x.length > 2).map((x) => (x.length > 5 ? x.slice(0, -2) : x));
+      const roots = topic.value.toLowerCase().split(/[\s,]+/).filter((x) => x.length > 1 && !['and', 'the', 'for', 'of', 'in', 'za', 'na', 'od'].includes(x)).map((x) => (x.length > 5 ? x.slice(0, -2) : x.length === 5 ? x.replace(/[aeiou]$/, '') : x));
       const paras = b.split('\n').map((x) => x.trim()).filter(Boolean);
       const lines = paras.filter((x, i) => !(i === 0 && wc(x) <= 4)).join(' ').split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
       const top = `${s} ${lines}`.toLowerCase();
+      // Kratka područja (IT, AI, EU) traže se kao cijela riječ.
+      const has = (r: string) => (r.length > 3 ? top.includes(r) : new RegExp(`(?<![\\p{L}\\d])${r.replace(/[^\p{L}\d]/gu, '\\$&')}(?![\\p{L}\\d])`, 'u').test(top));
       const n = wc(b), sw = wc(s), [lo, hi] = LEN[type.value];
       const R: [string, boolean, string][] = [];
       const add = (k: string, ok: boolean, no: string) => R.push([k, ok, ok ? I.ok[k] : no]);
-      add('topic', roots.length > 0 && roots.some((r) => top.includes(r)), roots.length ? I.no.topic : I.no.topicEmpty);
+      add('topic', roots.length > 0 && roots.some(has), roots.length ? I.no.topic : I.no.topicEmpty);
       add('subj', sw >= 5 && sw <= 20, sw < 5 ? I.no.subjShort : I.no.subjLong);
       add('len', n >= lo && n <= hi, `${n > hi ? I.no.lenLong : I.no.lenShort} (${n} ${I.words})`);
       const noPhone = all.replace(/\+?\d[\d\s/()-]{7,}\d/g, ' ');
       add('num', /\d/.test(noPhone.replace(/\d{1,2}(:\d{2})?\s?(h|am|pm)\b/g, ' ')), I.no.num);
       const src = find(I.src).length > 0; add('src', src, I.no.src);
-      add('when', new RegExp(I.when, 'i').test(b), I.no.when);
+      add('when', new RegExp(I.when, 'iu').test(b), I.no.when);
       add('phone', /\+?\d[\d\s/()-]{7,}\d/.test(b), I.no.phone);
       const g = find(I.greet), pr = find(I.promo), at = find(I.att), ms = find(I.mass);
       const pretty = (a: string[]) => a.map((x) => { const i = all.indexOf(x.toLowerCase().replace(/’/g, "'")); return (all.slice(i).match(/^[^\s,.]+/)?.[0].length ?? 0) > x.length ? all.slice(i).match(/^[^\s,.]+/)![0] : x; }).map((x) => (document.documentElement.lang === 'en' ? `“${x}”` : `„${x}“`)).join(', ');

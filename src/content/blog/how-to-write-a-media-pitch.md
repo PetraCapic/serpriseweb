@@ -98,7 +98,7 @@ The company, people and numbers are made up.
 
 What changed:
 
-1. **The service became a story.** A new service is an advert. Data about roofs in a city can be news, if you show how you measured. One journalist in the thread deletes studies a company funds to promote its own data, and another wants to see the working out. That is why the method goes with the first email.
+1. **The service became a story.** A new service is an advert. Data about roofs in a city can be news, if you show how you measured. One journalist in the thread deletes studies a company funds to promote its own data, and another wants to see the working out. That is why the first email says how many homes were checked and when, and the full method is ready with the table.
 2. **It says why you picked this journalist.** One sentence shows you have read their work.
 3. **Everything is ready today.** No waiting for a photo or a person to talk to.
 4. **Saying no is easy.** A quick no beats silence, because you can offer the story to someone else.
@@ -121,7 +121,7 @@ An exclusive means one journalist has the story until they publish or decline. S
 
 ## How long should a pitch be?
 
-Short for news: 58% want 200 words or fewer. For story ideas and expert comment the answers are spread out, and 54% and 48% picked more than 200. Data can run longer. These were the most common answers from 1,899 journalists in [Cision's 2026 report](https://www.prnewswire.com/content/dam/prnewswire/resources/white-papers/Cision_2026_State_of_the_Media_Report.pdf):
+Short for news: 58% want 200 words or fewer. Count the text above your signature, not a press release pasted below it. For story ideas and expert comment the answers are spread out, and 54% and 48% picked more than 200. Data can run longer. These were the most common answers from 1,899 journalists in [Cision's 2026 report](https://www.prnewswire.com/content/dam/prnewswire/resources/white-papers/Cision_2026_State_of_the_Media_Report.pdf):
 
 | What you send | Most common answer | Share of journalists |
 |---|---|---|
@@ -142,7 +142,7 @@ Most journalists accept one follow-up and resent repeated ones. PR people say th
 
 <figure class="nv-bars"><div><span>Accept one follow-up</span><i style="width:64%"></i><b>64%</b></div><div><span>Want none</span><i style="width:28%"></i><b>28%</b></div><div><span>Accept more than one</span><i style="width:8%"></i><b>8%</b></div><figcaption>Source: Cision, State of the Media 2026, 1,899 journalists.</figcaption></figure>
 
-The rule both sides can live with: **one follow-up after three to seven days, with something new**. That gap is what 51% of journalists suggest across Muck Rack's surveys. Bring a new figure, another angle or a time slot for the interview. "Just bumping this" is not new. After that, stop writing, but check whether the story ran. The author of BuzzStream's benchmark says, without giving a figure, that most journalists cover a story without ever replying.
+The rule both sides can live with: **one follow-up after three to seven days, with something new**. That gap is what 51% of journalists suggest across Muck Rack's surveys. Bring a new figure, another angle or a time slot for the interview. "Just bumping this" is not new. After that, stop writing, but check whether the story ran. The author of BuzzStream's benchmark says, without giving a figure, that journalists who do cover a story mostly never reply to the pitch.
 
 ## Sources, attachments, phone and LinkedIn
 
@@ -168,7 +168,7 @@ Usually fewer than you think. Across 31 million emails, [BuzzStream](https://www
 1. **Choose five to ten outlets** that covered something similar in the last six months.
 2. **Find who wrote it** and read their last three pieces.
 3. **Take the address from the outlet's site** or the author page.
-4. **Send each email separately**, with one line on why you chose them.
+4. **Send each email separately**, with one line on why you chose them. If you offer an exclusive, treat the list as a queue: write to the next journalist only when the first has declined or the deadline has passed.
 
 ## Pitching journalists in a smaller market
 

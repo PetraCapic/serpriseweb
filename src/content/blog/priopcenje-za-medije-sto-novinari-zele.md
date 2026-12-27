@@ -102,7 +102,7 @@ Tvrtka, osobe i brojke su izmišljene.
 
 Što se promijenilo:
 
-1. **Usluga je postala priča.** Nova usluga je oglas. Podatak o krovovima u gradu može biti vijest, ako pokažete kako ste mjerili. Jedan novinar u raspravi briše studije kojima tvrtke promoviraju svoje podatke, a drugi traži da vidi izračun. Zato opis mjerenja ide uz prvi mail.
+1. **Usluga je postala priča.** Nova usluga je oglas. Podatak o krovovima u gradu može biti vijest, ako pokažete kako ste mjerili. Jedan novinar u raspravi briše studije kojima tvrtke promoviraju svoje podatke, a drugi traži da vidi izračun. Zato već u prvom mailu piše koliko je kuća pregledano i kada, a opis mjerenja je spreman uz tablicu.
 2. **Piše zašto baš taj novinar.** Jedna rečenica pokazuje da ste ga čitali.
 3. **Sve je spremno danas.** Novinar ne mora čekati ni fotografiju ni sugovornika.
 4. **Lako je reći ne.** Kratko „ne“ vrijedi više od šutnje, jer priču možete odmah ponuditi dalje.
@@ -123,9 +123,9 @@ Priopćenje šaljite kad bi vijest objavilo više medija i bez vašeg nagovaranj
 
 Ekskluziva znači da priču ima samo jedan novinar dok je ne objavi ili ne odbije. Ako je u isto vrijeme pošaljete i konkurenciji, riskirate da izgubite obje redakcije. HND-ov [Kodeks časti](https://hnd.hr/kodeks-casti-hrvatskih-novinara/) traži da novinari poštuju embargo, uz iznimku kad se njime skriva nešto od iznimnog javnog interesa.
 
-## Koliko dugačak treba biti tekst?
+## Koliko dugačak treba biti mail?
 
-Za vijest kratak: 58 % novinara traži najviše 200 riječi. Za ideju za priču i komentar stručnjaka odgovori su raspršeni, pa 54 %, odnosno 48 % prihvaća i više od 200. Podaci smiju biti dulji. Ovo su najčešći odgovori 1.899 novinara iz [Cisionova izvješća za 2026.](https://www.prnewswire.com/content/dam/prnewswire/resources/white-papers/Cision_2026_State_of_the_Media_Report.pdf); Hrvatska nije bila među 19 tržišta.
+Za vijest kratak: 58 % novinara traži mail od najviše 200 riječi. Brojite samo tekst do potpisa, bez priopćenja zalijepljenog ispod. Za ideju za priču i komentar stručnjaka odgovori su raspršeni, pa 54 %, odnosno 48 % prihvaća i više od 200. Podaci smiju biti dulji. Ovo su najčešći odgovori 1.899 novinara iz [Cisionova izvješća za 2026.](https://www.prnewswire.com/content/dam/prnewswire/resources/white-papers/Cision_2026_State_of_the_Media_Report.pdf); Hrvatska nije bila među 19 tržišta.
 
 | Što šaljete | Najčešći odgovor | Dio novinara |
 |---|---|---|
@@ -148,7 +148,7 @@ Većina novinara prihvaća jedan podsjetnik, a smetaju im uzastopni. PR-ovci ka�
 
 <figure class="nv-bars"><div><span>Prihvaća jedan podsjetnik</span><i style="width:64%"></i><b>64 %</b></div><div><span>Ne želi nijedan</span><i style="width:28%"></i><b>28 %</b></div><div><span>Prihvaća više od jednog</span><i style="width:8%"></i><b>8 %</b></div><figcaption>Izvor: Cision, State of the Media 2026, 1.899 novinara.</figcaption></figure>
 
-Pravilo koje prolazi kod obje strane: **jedan podsjetnik nakon tri do sedam dana, s nečim novim**. Taj razmak u Muck Rackovim anketama preporučuje 51 % novinara. Donesite novi podatak, drugi kut ili termin sugovornika. „Samo provjeravam jeste li vidjeli moj mail“ nije novo. Nakon toga više ne pišite, ali provjerite je li priča objavljena. Autor BuzzStreamove analize tvrdi, bez brojke, da većina novinara priču objavi, a da na mail nikad ne odgovori.
+Pravilo koje prolazi kod obje strane: **jedan podsjetnik nakon tri do sedam dana, s nečim novim**. Taj razmak u Muck Rackovim anketama preporučuje 51 % novinara. Donesite novi podatak, drugi kut ili termin sugovornika. „Samo provjeravam jeste li vidjeli moj mail“ nije novo. Nakon toga više ne pišite, ali provjerite je li priča objavljena. Autor BuzzStreamove analize tvrdi, bez brojke, da novinari koji priču objave na mail uglavnom nikad ne odgovore.
 
 ## Sugovornik, privici, telefon i LinkedIn
 
@@ -174,7 +174,7 @@ Krenite od impressuma, ne od kupljenog popisa. Zakon o medijima traži da naklad
 1. **Odaberite pet do deset medija** koji su u zadnjih šest mjeseci pisali o sličnoj temi. Za početak vam može poslužiti naš [popis hrvatskih portala](/blog/portali-za-pr-objave/).
 2. **Nađite tko je članak potpisao** i pročitajte zadnja tri njegova teksta.
 3. **Adresu uzmite iz impressuma** ili s autorske stranice. HND ima i [adresar medija](https://hnd.hr/adresar-hr-medija/), ali dio podataka je zastario.
-4. **Pošaljite svakome posebno**, s jednom rečenicom zašto baš njemu.
+4. **Pošaljite svakome posebno**, s jednom rečenicom zašto baš njemu. Ako nudite ekskluzivu, popis je redoslijed: sljedećem pišete tek kad prvi odbije ili mu istekne rok.
 
 Manji popis ima smisla i u brojkama. [BuzzStream](https://www.buzzstream.com/blog/spray-and-pray-study/), koji prodaje alat za slanje, izmjerio je 1,15 % odgovora na listama do 50 mailova i 0,37 % na listama od 1.001 do 5.000. To je korelacija, a ne dokaz: i mali popis krivih novinara može ostati bez odgovora. U novijoj analizi 12,7 milijuna mailova prosjek je oko [jedan odgovor na 135 mailova](https://www.buzzstream.com/blog/digital-pr-email-benchmarks/), pa vas tišina ne treba iznenaditi.
 

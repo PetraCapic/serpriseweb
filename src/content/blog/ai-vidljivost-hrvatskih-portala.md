@@ -2,7 +2,7 @@
 title: "Koje hrvatske portale citiraju ChatGPT i Google AI: istraživanje na 1.779 odgovora"
 description: "Postavili smo 302 pitanja ChatGPT-u i Googleovom AI-ju, dvaput. Index.hr je prvi, Net.hr zadnji. Više od prometa odlučuju linkovi s drugih webova."
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-27
 image: /blog/ai-vidljivost-hrvatskih-portala/naslovna.png
 imageAlt: "Ljestvica 20 hrvatskih portala po broju AI odgovora u kojima su citirani"
 about:
@@ -106,7 +106,7 @@ Tri stvari se ističu:
 
 - **Net.hr je iznimka.** Po prometu je treći, a u 1.779 odgovora citiran je 6 puta. Dnevnik.hr, četvrti po prometu, 13. je po citatima. Oba portala pripadaju istoj medijskoj kući, a citati odlaze na njihove tematske poddomene: Kreni zdravo ima 71 citat, više od Dnevnik.hr i Net.hr zajedno.
 - **Manji portali koji vrijede više nego što su veliki.** Na 100.000 posjeta najviše citata ima Story (15,7), zatim N1 (13,4) i tportal (10,9). 24sata ima 1,9, a Net.hr 0,2.
-- **Poredak je stabilan, pojedinačni odgovori nisu.** Ljestvica iz prvog i drugog kruga gotovo je ista (korelacija 0,99). Ali kad isto pitanje postavite drugi dan, ChatGPT citira isti skup portala u samo 29 % slučajeva, AI pregled u 44 %, a AI Mode u 24 %. Jedno pitanje ne govori ništa; ljestvica od stotina pitanja govori.
+- **Poredak je stabilan, pojedinačni odgovori nisu.** Ljestvica iz prvog i drugog kruga gotovo je ista (korelacija 0,99). Ali kad isto pitanje postavite drugi dan, isti skup portala ponovi se rijetko: u ChatGPT-u kod 29 % pitanja (27 od 94), u AI pregledu kod 44 % (89 od 201), a u AI Modeu kod 24 % (39 od 161). Brojimo samo pitanja kod kojih je barem jednom citiran neki od 20 portala. Jedno pitanje ne govori ništa; ljestvica od stotina pitanja govori.
 
 ## Nalaz 2: linkovi s drugih webova prate AI vidljivost bolje od prometa
 

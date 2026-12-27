@@ -195,7 +195,7 @@ In our case the answer was clear: the city pages sit at positions 4 to 8 for que
 
 Limits worth knowing:
 
-- **An export from the Search Console interface** gives at most 1,000 rows.
+- **An export from the Search Console interface** gives at most 1,000 rows. To get more out of the interface itself, copy one of our [54 regex filters for Search Console](/en/blog/google-search-console-regex/).
 - **One API request** returns up to 25,000 rows. For more, Claude requests the next page (startRow).
 - **50,000 rows is not a daily read quota.** It is a cap on the data: for each day in the data and each search type (web, image, news) the API exposes at most 50,000 rows, sorted by clicks. That is why Google advises querying one day at a time. The reader who corrected us pulled almost a million rows in one run this way, for 16 months by date, page, query, country and device.
 - **The call quota is separate:** 1,200 queries per minute per site and per user. Long date ranges with many dimensions use up the load quota faster; if you hit it, wait 15 minutes.

@@ -215,4 +215,6 @@ AI is great for searching and poor for confirming.
 6. Send only to "valid". Replace accept-all and unknown with a desk address or a message on X.
 7. Record the source of the address in your campaign sheet.
 
+The address is only half the job. For the email itself, see [how to write a media pitch](/en/blog/how-to-write-a-media-pitch/), with a checker that flags what journalists delete.
+
 If you would like us to build the journalist list and verify the addresses for your campaign, [get in touch](/en/contact/).

@@ -41,7 +41,7 @@ Step 3 determines the content of the article. ChatGPT cites Croatian pages more 
 
 ## How does a PR article for AI differ from a classic press release?
 
-A classic press release tells a story and builds an impression. An article for AI gives clear facts that still make sense when lifted out of the text.
+A classic press release tells a story and builds an impression. An article for AI gives clear facts that still make sense when lifted out of the text. For the email that goes with it, see [how to write a media pitch](/en/blog/how-to-write-a-media-pitch/).
 
 ![Comparison table of a classic PR article and a PR article written to be cited in ChatGPT and AI Overviews](/blog/digital-pr-ai-visibility/classic-vs-ai-pr.png)
 

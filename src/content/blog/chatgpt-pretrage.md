@@ -59,7 +59,7 @@ Pretrage koje AI alati šalju Googleu ostaju zabilježene u vašem Search Consol
 
 1) Search Console, **Performance**, **Search results**.
 2) **+ Add filter**, **Query**, **Custom (regex)**.
-3) Upišite `site:` i potvrdite.
+3) Upišite `site:` i potvrdite. Još gotovih filtera je na našoj [listi regexa za Search Console](/blog/regex-google-search-console/).
 
 Upiti koji počinju sa `site:vasadomena.hr` i imaju puno prikaza, a gotovo nijedan klik, uglavnom nisu ljudi. To su AI alati i drugi botovi koji pretražuju vaš web. Riječi iza `site:` pokazuju što su tražili kod vas. Ako se ista tema ponavlja, a nemate stranicu za nju, to je prva stranica koju trebate napisati.
 

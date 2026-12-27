@@ -193,7 +193,7 @@ U našem slučaju odgovor je bio jasan: gradske stranice su na poziciji 4 do 8 z
 
 Granice koje vrijedi znati:
 
-- **Izvoz iz sučelja** Search Consolea daje najviše 1.000 redova.
+- **Izvoz iz sučelja** Search Consolea daje najviše 1.000 redova. Da iz samog sučelja izvučete više, kopirajte neki od naših [60 regexa za Search Console](/blog/regex-google-search-console/).
 - **Jedan upit prema API-ju** vraća do 25.000 redova. Za više redova Claude traži sljedeću stranicu (startRow).
 - **50.000 redova nije dnevna kvota čitanja.** To je granica podataka: za svaki dan u podacima i svaku vrstu pretrage (web, slike, vijesti) API daje najviše 50.000 redova, poredanih po klikovima. Google zato savjetuje da se podaci traže dan po dan. Čitatelj koji nam je ovo ispravio tako je za 16 mjeseci po danu, stranici, upitu, državi i uređaju u jednom prolazu dobio gotovo milijun redova.
 - **Kvota poziva je odvojena:** 1.200 upita u minuti po webu i po korisniku. Upiti za dugo razdoblje s puno dimenzija brže troše kvotu opterećenja; kad je potrošena, pričekajte 15 minuta.

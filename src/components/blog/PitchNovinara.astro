@@ -1,0 +1,179 @@
+---
+// Alati za članke o mailu novinaru i priopćenju za medije (HR i EN).
+// <div data-embed="nv-provjera"></div>: provjera maila novinaru prema onome što novinari navode kao razlog za brisanje.
+// <div data-embed="nv-odluka"></div>: priopćenje, embargo ili ekskluziva.
+// Radi samo u pregledniku; ništa se ne šalje.
+interface Props { lang?: 'hr' | 'en' }
+const { lang = 'hr' } = Astro.props;
+const en = lang === 'en';
+const T = en
+  ? {
+      eyebrow: 'Tool', title: 'Check your pitch before you send it',
+      lead: 'Paste your email. The tool checks for what journalists ask for in a pitch and what makes them delete one. The examples are made up, and your text stays in your browser.',
+      type: 'What are you sending', types: [['news', 'News'], ['story', 'Story idea'], ['expert', 'Expert comment'], ['event', 'Event invitation'], ['data', 'Data or research']],
+      topic: "The journalist's beat, in one or two words", topicPh: 'e.g. housing', subj: 'Subject line', body: 'Email text', bad: 'Weak example', good: 'Fixed example',
+      score: 'Passed', of: 'of', empty: 'Paste an email or load an example.', words: 'words',
+      ok: { topic: "The journalist's beat is in the subject or the first two lines.", subj: 'The subject line is a good length.', len: 'The length fits this type of pitch.', num: 'There is a concrete number.', src: 'You offer someone to talk to.', when: 'You say when that person is available.', phone: 'There is a phone number.', greet: 'No empty opening line.', promo: 'No advertising words.', att: 'Nothing important is hidden in an attachment.', mass: 'It does not read like a mass email.' },
+      no: { topic: "The beat is not in the subject or the first two lines. That is where journalists decide.", topicEmpty: "Type the journalist's beat above. If you do not know it, do not send the email yet.", subjShort: 'The subject is too short to say what the story is.', subjLong: 'The subject is long. Keep the news and drop the rest.', lenLong: 'Too long for this type of pitch. Cut what the journalist can ask you later.', lenShort: 'Very short. Is it clear what is new, for whom and why now?', num: 'There is no concrete number. What exactly did you measure, change or count?', src: 'Nobody is offered for an interview.', when: 'Write when the person is available, for example "today from 2pm or tomorrow from 9am".', phone: 'Add a phone number that someone answers today.', greet: 'Delete the opening line and start with the news:', promo: 'Replace advertising words with facts:', att: 'You mention an attachment. Put the main facts in the email and offer the rest.', mass: 'It looks like a mass email:' },
+      greet: ['hope this email finds you', 'hope you are well', 'hope you’re well', "hope you're well", 'hope you are doing well', 'my name is', 'i wanted to reach out', 'i am reaching out', "i'm reaching out"],
+      promo: ['leading', 'innovative', 'revolutionary', 'unique', 'cutting-edge', 'cutting edge', 'game-changing', 'game changer', 'best-in-class', 'world-class', 'proud to announce', 'excited to announce', 'thrilled', 'state-of-the-art', 'one-stop'],
+      mass: ['dear sir', 'dear editor', 'to whom it may concern', 'dear journalist', 'for immediate release', 'just bumping', 'just following up', 'did you see my email', '[name]', '{name}', '[first name]'],
+      att: ['attached', 'attachment', 'please find'], src: ['interview', 'speak to', 'speak with', 'talk to', 'spokesperson', 'available for'], when: 'today|tomorrow|monday|tuesday|wednesday|thursday|friday|this week|\\d{1,2}\\s?(am|pm)|\\d{1,2}:\\d{2}',
+      exBad: { t: 'housing', s: 'Press release', b: 'Dear Sir or Madam,\n\nI hope this email finds you well. Modrolist, a leading provider of innovative roofing solutions, is proud to announce its new service. Our vision is to set new standards of quality for our customers.\n\nPlease find the press release and our logo attached. We would appreciate it if you could publish it as soon as possible.\n\nKind regards,\nThe Modrolist team' },
+      exGood: { t: 'housing', s: 'Housing data: one in three Leeds roofs we checked leaks', b: 'Hi Anna,\n\nOne in three roofs we inspected in Leeds this autumn lets water in. The data covers 412 homes, by neighbourhood, from September to November.\n\nI am writing to you because you cover housing in Yorkshire.\n\nWhat is new: homes built between 1965 and 1980 are in the worst shape.\n\nWhat you can have today:\n- the table by neighbourhood, with how we measured\n- six full-size photos\n- an interview with our lead inspector, today from 2pm or tomorrow from 9am\n- a homeowner who has agreed to talk\n\nNobody else gets the data before Thursday. If it is not for you, a simple no is fine.\n\nIvan Example, Modrolist\n020 7946 0123 (I answer all day)' },
+      dTitle: 'Press release, embargo or exclusive?', dLead: 'Four questions. The split between a press release and an exclusive follows UK journalist Rosie Taylor; the questions and the other outcomes are ours.',
+      qs: ['Would several outlets run this story even without your push?', 'Do you have something nobody else has: data, a person, photos?', 'Can you give it to one journalist and wait for an answer?', 'Is there a fixed date before which it must not be published?'], yes: 'Yes', nope: 'No',
+      r: { wait: ['Do not send it yet', 'Right now it is an announcement, not a story. Find a number, a person or a local consequence first, or treat it as an ad.'], rel: ['Press release to several outlets', 'Send it to each newsroom separately, with the main facts in the email. Do not call it exclusive.'], emb: ['Press release under embargo', 'Send it early and write the exact date and time of the embargo in the subject and at the top of the email.'], exc: ['Exclusive for one journalist', 'Offer it to the journalist it suits best, set a deadline for an answer and send it to nobody else until then. Add the table, photos and a person to talk to.'], small: ['Individual emails, one by one', 'Without an exclusive, find a separate angle for each newsroom: a different town, number or person.'] },
+    }
+  : {
+      eyebrow: 'Alat', title: 'Provjerite mail prije slanja novinaru',
+      lead: 'Zalijepite svoj mail. Alat provjerava ono što novinari traže u mailu i ono zbog čega ga brišu. Učitani primjeri su izmišljeni, a tekst ostaje u vašem pregledniku.',
+      type: 'Što šaljete', types: [['news', 'Vijest'], ['story', 'Ideja za priču'], ['expert', 'Komentar stručnjaka'], ['event', 'Poziv na događaj'], ['data', 'Podaci ili istraživanje']],
+      topic: 'Područje novinara, u riječi ili dvije', topicPh: 'npr. stanovanje', subj: 'Naslov maila', body: 'Tekst maila', bad: 'Loš primjer', good: 'Popravljen primjer',
+      score: 'Prolazi', of: 'od', empty: 'Zalijepite mail ili učitajte primjer.', words: 'riječi',
+      ok: { topic: 'Područje novinara je u naslovu ili prva dva retka.', subj: 'Duljina naslova je u redu.', len: 'Duljina odgovara ovoj vrsti maila.', num: 'Ima konkretnu brojku.', src: 'Nudite sugovornika.', when: 'Piše kad je sugovornik dostupan.', phone: 'Ima broj telefona.', greet: 'Nema praznog uvoda.', promo: 'Nema reklamnih riječi.', att: 'Ništa važno nije skriveno u privitku.', mass: 'Ne izgleda kao masovni mail.' },
+      no: { topic: 'Područje nije u naslovu ni u prva dva retka. Tu novinar odlučuje.', topicEmpty: 'Gore upišite područje novinara. Ako ga ne znate, mail još nemojte slati.', subjShort: 'Naslov je prekratak da kaže što je priča.', subjLong: 'Naslov je dug. Ostavite vijest, ostalo izbacite.', lenLong: 'Predugo za ovu vrstu maila. Izbacite ono što vas novinar može pitati poslije.', lenShort: 'Vrlo kratko. Je li jasno što je novo, za koga i zašto baš sada?', num: 'Nema konkretne brojke. Što ste točno izmjerili, promijenili ili prebrojili?', src: 'Nikoga ne nudite za razgovor.', when: 'Napišite kad je osoba slobodna, npr. „danas od 14 h ili sutra od 9 h“.', phone: 'Dodajte broj na koji se netko danas javlja.', greet: 'Obrišite uvod i krenite od vijesti:', promo: 'Reklamne riječi zamijenite činjenicama:', att: 'Spominjete privitak. Glavne činjenice stavite u mail, a ostalo ponudite.', mass: 'Izgleda kao masovni mail:' },
+      greet: ['nadam se da ste dobro', 'nadamo se da ste dobro', 'nadam se da vas ovaj mail', 'slobodan sam vam se javiti', 'slobodna sam vam se javiti', 'zovem se', 'moje ime je', 'javljamo vam se u ime'],
+      promo: ['vodeć', 'inovativn', 'revolucionar', 'jedinstven', 'nove standarde', 's ponosom', 'vrhunsk', 'najkvalitetnij', 'na jednom mjestu', 'renomiran', 'prepoznatljiv', 'sa zadovoljstvom'],
+      mass: ['poštovani,', 'poštovana redakcijo', 'poštovani urednici', 'molimo objavu', 'molimo za objavu', 'molimo vas da objavite', 'jeste li vidjeli moj mail', 'samo provjeravam', '[ime]', '{ime}'],
+      att: ['u privitku', 'u prilogu', 'privitak'], src: ['razgovor', 'intervju', 'sugovorni', 'izjav'], when: 'danas|sutra|ponedjelj|utor|srijed|četvrt|petak|petka|ovaj tjedan|\\d{1,2}(:\\d{2})?\\s?h',
+      exBad: { t: 'stanovanje', s: 'Priopćenje za medije', b: 'Poštovani,\n\nnadam se da ste dobro. Modrolist, vodeća tvrtka za inovativna krovna rješenja, s ponosom predstavlja novu uslugu. Naša je vizija postaviti nove standarde kvalitete za naše kupce.\n\nU privitku šaljemo priopćenje i logotip. Molimo objavu u što kraćem roku.\n\nSrdačan pozdrav,\ntim Modrolista' },
+      exGood: { t: 'stanovanje', s: 'Stanovanje u Osijeku: propušta svaki treći pregledani krov', b: 'Pozdrav Ana,\n\nu Osijeku propušta svaki treći krov koji smo pregledali ove jeseni. Podaci su za 412 kuća, po kvartovima, od rujna do studenoga.\n\nJavljam se vama jer pišete o stanovanju u Slavoniji.\n\nŠto je novo: najgore stoje kuće građene od 1965. do 1980.\n\nŠto možete dobiti danas:\n- tablicu po kvartovima, s opisom kako smo mjerili\n- šest fotografija u punoj veličini\n- razgovor s voditeljem pregleda, danas od 14 h ili sutra od 9 h\n- vlasnicu kuće koja je pristala govoriti\n\nPodatke do četvrtka ne dobiva nitko drugi. Ako nisu za vas, dovoljno je kratko ne.\n\nIvan Primjer, Modrolist\n01 000 0000 (javljam se cijeli dan)' },
+      dTitle: 'Priopćenje, embargo ili ekskluziva?', dLead: 'Četiri pitanja. Podjela na priopćenje i ekskluzivu slijedi savjet britanske novinarke Rosie Taylor, a pitanja i ostali ishodi su naši.',
+      qs: ['Bi li priču objavilo više medija i bez vašeg nagovaranja?', 'Imate li nešto što nema nitko drugi: podatke, osobu, fotografije?', 'Možete li je dati jednom novinaru i pričekati odgovor?', 'Postoji li datum prije kojeg se ne smije objaviti?'], yes: 'Da', nope: 'Ne',
+      r: { wait: ['Još je nemojte slati', 'Ovo je zasad obavijest, a ne priča. Prvo nađite brojku, osobu ili lokalnu posljedicu, ili je oglasite.'], rel: ['Priopćenje za više medija', 'Pošaljite ga svakoj redakciji posebno, s glavnim činjenicama u mailu. Nemojte ga zvati ekskluzivom.'], emb: ['Priopćenje pod embargom', 'Pošaljite ranije, a točan datum i sat embarga napišite u naslov i na vrh maila.'], exc: ['Ekskluziva za jednog novinara', 'Ponudite je onome kome najbolje odgovara, dajte rok za odgovor i dotad je ne šaljite nikome. Dodajte tablicu, fotografije i sugovornika.'], small: ['Pojedinačni mailovi, jedan po jedan', 'Bez ekskluzive svakoj redakciji nađite njezin kut: drugi grad, drugu brojku ili drugu osobu.'] },
+    };
+---
+<section class="nv-card" data-mount="nv-provjera" data-i18n={JSON.stringify(T)}>
+  <p class="nv-eyebrow">{T.eyebrow}</p>
+  <h3 class="nv-title">{T.title}</h3>
+  <p class="nv-lead">{T.lead}</p>
+  <div class="nv-row">
+    <button type="button" class="nv-btn" data-e="bad">{T.bad}</button>
+    <button type="button" class="nv-btn" data-e="good">{T.good}</button>
+  </div>
+  <div class="nv-form">
+    <label class="nv-f">{T.type}<select data-e="type" id="nv-type">{T.types.map(([v, l]) => <option value={v}>{l}</option>)}</select></label>
+    <label class="nv-f">{T.topic}<input type="text" data-e="topic" id="nv-topic" maxlength="60" placeholder={T.topicPh} value={T.exBad.t} autocomplete="off" /></label>
+  </div>
+  <label class="nv-f">{T.subj}<input type="text" data-e="subj" id="nv-subj" maxlength="300" value={T.exBad.s} autocomplete="off" /></label>
+  <label class="nv-f">{T.body}<textarea data-e="body" id="nv-body" rows="10">{T.exBad.b}</textarea></label>
+  <p class="nv-score" data-e="score" aria-live="polite"></p>
+  <ul class="nv-list" data-e="list"></ul>
+</section>
+
+<section class="nv-card" data-mount="nv-odluka">
+  <p class="nv-eyebrow">{T.eyebrow}</p>
+  <h3 class="nv-title">{T.dTitle}</h3>
+  <p class="nv-lead">{T.dLead}</p>
+  {T.qs.map((q, i) => (
+    <fieldset class="nv-q"><legend>{q}</legend>
+      <label><input type="radio" name={`nv-q${i}`} value="1" checked={i === 1 || i === 2} /> {T.yes}</label>
+      <label><input type="radio" name={`nv-q${i}`} value="0" checked={!(i === 1 || i === 2)} /> {T.nope}</label>
+    </fieldset>
+  ))}
+  <div class="nv-res" data-e="res" aria-live="polite"></div>
+</section>
+
+<script>
+  const place = (name: string) => {
+    const el = document.querySelector<HTMLElement>(`[data-mount="${name}"]`);
+    const slot = document.querySelector(`[data-embed="${name}"]`);
+    if (el && slot) slot.replaceWith(el);
+    else if (el) el.remove();
+    return el && slot ? el : null;
+  };
+  const I = JSON.parse(document.querySelector<HTMLElement>('[data-mount="nv-provjera"]')?.dataset.i18n ?? '{}');
+  const p = place('nv-provjera');
+  if (p) {
+    const $ = <E extends HTMLElement>(k: string) => p.querySelector<E>(`[data-e="${k}"]`)!;
+    const type = $<HTMLSelectElement>('type'), topic = $<HTMLInputElement>('topic'), subj = $<HTMLInputElement>('subj'), body = $<HTMLTextAreaElement>('body');
+    const wc = (s: string) => s.split(/\s+/).filter((x) => /[\p{L}\d]/u.test(x)).length;
+    // Raspon riječi po vrsti: prema Cision State of the Media 2026, str. 16. Donje granice i gornja za podatke (700) naša su procjena.
+    const LEN: Record<string, [number, number]> = { news: [50, 200], story: [50, 300], expert: [50, 300], event: [30, 200], data: [80, 700] };
+    const run = () => {
+      const s = subj.value.trim(), b = body.value.trim(), all = `${s}\n${b}`.toLowerCase().replace(/’/g, "'");
+      const list = $('list'), score = $('score');
+      if (!s && !b) { list.replaceChildren(); score.textContent = I.empty; return; }
+      const find = (a: string[]) => a.filter((x) => all.includes(x.toLowerCase().replace(/’/g, "'")));
+      // Korijen riječi (bez zadnja dva slova) da prođu i padeži: stanovanje, stanovanju.
+      const roots = topic.value.toLowerCase().split(/[\s,]+/).filter((x) => x.length > 2).map((x) => (x.length > 5 ? x.slice(0, -2) : x));
+      const paras = b.split('\n').map((x) => x.trim()).filter(Boolean);
+      const lines = paras.filter((x, i) => !(i === 0 && wc(x) <= 4)).join(' ').split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+      const top = `${s} ${lines}`.toLowerCase();
+      const n = wc(b), sw = wc(s), [lo, hi] = LEN[type.value];
+      const R: [string, boolean, string][] = [];
+      const add = (k: string, ok: boolean, no: string) => R.push([k, ok, ok ? I.ok[k] : no]);
+      add('topic', roots.length > 0 && roots.some((r) => top.includes(r)), roots.length ? I.no.topic : I.no.topicEmpty);
+      add('subj', sw >= 5 && sw <= 20, sw < 5 ? I.no.subjShort : I.no.subjLong);
+      add('len', n >= lo && n <= hi, `${n > hi ? I.no.lenLong : I.no.lenShort} (${n} ${I.words})`);
+      const noPhone = all.replace(/\+?\d[\d\s/()-]{7,}\d/g, ' ');
+      add('num', /\d/.test(noPhone.replace(/\d{1,2}(:\d{2})?\s?(h|am|pm)\b/g, ' ')), I.no.num);
+      const src = find(I.src).length > 0; add('src', src, I.no.src);
+      add('when', new RegExp(I.when, 'i').test(b), I.no.when);
+      add('phone', /\+?\d[\d\s/()-]{7,}\d/.test(b), I.no.phone);
+      const g = find(I.greet), pr = find(I.promo), at = find(I.att), ms = find(I.mass);
+      const pretty = (a: string[]) => a.map((x) => { const i = all.indexOf(x.toLowerCase().replace(/’/g, "'")); return (all.slice(i).match(/^[^\s,.]+/)?.[0].length ?? 0) > x.length ? all.slice(i).match(/^[^\s,.]+/)![0] : x; }).map((x) => (document.documentElement.lang === 'en' ? `“${x}”` : `„${x}“`)).join(', ');
+      add('greet', !g.length, `${I.no.greet} ${pretty(g)}`);
+      add('promo', !pr.length, `${I.no.promo} ${pretty(pr)}`);
+      add('att', !at.length, I.no.att);
+      add('mass', !ms.length, `${I.no.mass} ${pretty(ms)}`);
+      const ok = R.filter((r) => r[1]).length;
+      score.textContent = `${I.score}: ${ok} ${I.of} ${R.length}`;
+      list.replaceChildren(...[...R.filter((r) => !r[1]), ...R.filter((r) => r[1])].map((r) => { const li = document.createElement('li'); li.className = r[1] ? 'is-ok' : 'is-no'; li.textContent = r[2]; return li; }));
+    };
+    const ex = (e: { t: string; s: string; b: string }) => { topic.value = e.t; subj.value = e.s; body.value = e.b; type.value = 'news'; run(); };
+    $('bad').addEventListener('click', () => ex(I.exBad)); $('good').addEventListener('click', () => ex(I.exGood));
+    [type, topic, subj, body].forEach((x) => x.addEventListener('input', run)); run();
+  }
+  // Popis prije slanja: kvačice se mogu označavati (ne spremaju se).
+  document.querySelectorAll<HTMLInputElement>('.contains-task-list input[type="checkbox"]').forEach((x) => { x.disabled = false; x.setAttribute('aria-label', x.parentElement?.textContent?.trim() ?? ''); });
+  const d = place('nv-odluka');
+  if (d) {
+    const res = d.querySelector<HTMLElement>('[data-e="res"]')!;
+    const run = () => {
+      const a = [0, 1, 2, 3].map((i) => d.querySelector<HTMLInputElement>(`input[name="nv-q${i}"]:checked`)!.value === '1');
+      const k = a[0] ? (a[3] ? 'emb' : 'rel') : !a[1] ? 'wait' : a[2] ? 'exc' : 'small';
+      const h = document.createElement('strong'), t = document.createElement('p'); h.textContent = I.r[k][0]; t.textContent = I.r[k][1]; res.replaceChildren(h, t);
+    };
+    d.querySelectorAll('input').forEach((x) => x.addEventListener('change', run)); run();
+  }
+</script>
+
+<style is:global>
+  .nv-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 1.6em 0; background: var(--surface); }
+  .nv-eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+  .article .nv-title { margin: 0 0 6px; font-size: 1.2rem; }
+  .nv-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .nv-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .nv-btn { font: inherit; font-size: 0.9rem; padding: 8px 14px; min-height: 40px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; }
+  .nv-btn:hover { border-color: var(--accent); }
+  .nv-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 12px; }
+  .nv-f { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-bottom: 12px; align-content: end; }
+  .nv-f input, .nv-f select, .nv-f textarea { font: 1rem/1.5 var(--font); padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); width: 100%; box-sizing: border-box; min-width: 0; }
+  .nv-score { margin: 4px 0 8px; font: 700 1.15rem var(--font-display); color: var(--navy); }
+  .article .nv-card ul.nv-list { list-style: none; padding: 0; margin: 0; }
+  .article .nv-card ul.nv-list li { position: relative; margin: 0; padding: 8px 0 8px 28px; border-top: 1px solid var(--border); font-size: 0.95rem; }
+  .nv-list li::before { position: absolute; left: 4px; font-weight: 700; }
+  .nv-list .is-ok { color: var(--muted); } .nv-list .is-ok::before { content: '✓'; color: var(--ok); }
+  .nv-list .is-no::before { content: '✕'; color: var(--accent); }
+  .nv-q { border: 0; border-top: 1px solid var(--border); margin: 0; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .nv-q legend { float: left; width: 100%; font-weight: 600; font-size: 0.98rem; padding: 0; }
+  .nv-res { background: var(--bg-2); border-radius: 10px; padding: 14px 16px; }
+  .nv-res strong { color: var(--navy); font-size: 1.05rem; } .nv-res p { margin: 4px 0 0; }
+  .nv-bars { margin: 1.4em 0; display: grid; gap: 10px; }
+  .nv-bars > div { display: grid; grid-template-columns: minmax(0, 1fr) 3.4em; gap: 2px 10px; align-items: center; }
+  .nv-bars span { grid-column: 1 / -1; font-size: 0.95rem; }
+  .nv-bars i { display: block; height: 14px; border-radius: 4px; background: var(--accent); }
+  .nv-bars b { font-size: 0.95rem; color: var(--navy); }
+  .nv-bars figcaption, .nv-cap { font-size: 0.85rem; color: var(--muted); }
+  .nv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 1.4em 0; }
+  .nv-two > div { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+  .nv-two h4 { margin: 0 0 8px; font-size: 1rem; color: var(--navy); }
+  .nv-two p { margin: 0 0 10px; font-size: 0.95rem; } .nv-two p:last-child { margin-bottom: 0; }
+  .article .contains-task-list { list-style: none; padding-left: 0; }
+  .contains-task-list li { padding-left: 32px; position: relative; }
+  .contains-task-list input { position: absolute; left: 0; top: 0.2em; width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+  .nv-mail { background: var(--bg-2); } .nv-mail--good { background: #f1f8f4; }
+  .nv-mail s { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+</style>

@@ -164,7 +164,7 @@ Primjer: "Agencija SERPRise iz Žaborića kraj Šibenika analizirala je 45 odgov
 1) Upišite u ChatGPT 5 pitanja koja postavljaju vaši kupci (popis je u članku [Provjera u 20 pitanja](/blog/provjera-ai-vidljivosti/)). Zapišite koje portale citira.
 2) Ako se neki portal ponavlja, on je prvi izbor, bez obzira na DR.
 3) Ako nijedan portal nije citiran, birajte tematski portal sa stvarnim prometom i prođite gornju listu provjere.
-4) Ako je vaša priča vijest (istraživanje, brojka, prvi slučaj), ponudite je uredniku prije nego platite objavu.
+4) Ako je vaša priča vijest (istraživanje, brojka, prvi slučaj), ponudite je uredniku prije nego platite objavu. Kako napisati taj mail, piše u vodiču o [priopćenju za medije](/blog/priopcenje-za-medije-sto-novinari-zele/).
 5) U članku linkajte stranicu koja odgovara na pitanje kupca (usluga, cjenik), ne naslovnicu.
 
 ## Kako to radimo u SERPRiseu

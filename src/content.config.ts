@@ -48,7 +48,33 @@ const blog = defineCollection({
         totalTime: z.string().optional(),
       })
       .optional(),
-  }),
+    // Bilješke "Što se promijenilo": osvježeni podaci (refresh) i ispravci grešaka (correction). Redoslijed upisa nije bitan.
+    // before/after kao brojevi dobivaju izračunatu razliku, kao tekst se samo prikazuju.
+    changes: z
+      .array(
+        z.strictObject({
+          date: z.coerce.date(),
+          kind: z.enum(['refresh', 'correction']),
+          text: z.string().min(1),
+          rows: z
+            .array(
+              z.strictObject({
+                label: z.string().min(1),
+                before: z.union([z.string().min(1), z.number()]),
+                after: z.union([z.string().min(1), z.number()]),
+              }),
+            )
+            .min(1)
+            .optional(),
+        }),
+      )
+      .min(1)
+      .optional(),
+  }).refine(
+    // `updated` je datum na vrhu članka i dateModified u schemi, pa ne smije biti stariji od najnovije bilješke.
+    ({ date, updated, changes }) => !changes || (updated && changes.every((c) => c.date >= date && c.date <= updated)),
+    { path: ['changes'], message: 'Datum svake bilješke mora biti između `date` i `updated`.' },
+  ),
 });
 
 export const collections = { blog };

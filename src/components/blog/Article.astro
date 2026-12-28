@@ -261,7 +261,8 @@ const schema = [
 </script>
 
 <style>
-  .article { margin: 0 auto; }
+  /* overflow-wrap: dugi linkovi (npr. u izvorima) na mobitelu ne smiju raširiti stranicu. */
+  .article { margin: 0 auto; overflow-wrap: break-word; }
   .article :global(.code-wrap) { position: relative; }
   .article :global(.copy-btn) { position: absolute; top: 10px; right: 10px; z-index: 1; border: 0; border-radius: 8px; padding: 6px 12px; background: var(--accent); color: #fff; font: 600 0.8rem var(--font); cursor: pointer; }
   .article h1 { font-size: clamp(2rem, 4.2vw, 3rem); }

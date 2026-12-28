@@ -294,7 +294,12 @@ const themes = data.themes.filter((t: string) => data.thn[t] >= 40);
         draw();
       } catch { $(pq, '[data-qc]').textContent = 'Pitanja se nisu učitala. Preuzmite CSV s podacima ispod članka.'; }
     };
-    new IntersectionObserver((en, ob) => { if (en.some((x) => x.isIntersecting)) { ob.disconnect(); load(); } }, { rootMargin: '400px' }).observe(pq);
+    // Kratka odgoda: skok na sidro niže u članku samo prođe pokraj popisa, pa se popis ne smije učitati i pomaknuti odredište.
+    let wait;
+    new IntersectionObserver((en, ob) => {
+      clearTimeout(wait);
+      if (en.at(-1).isIntersecting) wait = setTimeout(() => { ob.disconnect(); load(); }, 500);
+    }, { rootMargin: '400px' }).observe(pq);
     pq.querySelectorAll('input,select').forEach((x) => x.addEventListener('input', () => { shown = 20; draw(); }));
     $(pq, '[data-qmore]').addEventListener('click', () => { shown += 20; draw(); });
   }

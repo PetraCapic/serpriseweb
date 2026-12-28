@@ -1,8 +1,8 @@
 ---
 title: "Koje hrvatske portale citiraju ChatGPT i Google AI: istraživanje na 1.779 odgovora"
-description: "Postavili smo 302 pitanja ChatGPT-u i Googleovom AI-ju, dvaput. Index.hr je prvi, Net.hr zadnji. Više od prometa odlučuju linkovi s drugih webova."
+description: "Postavili smo 302 pitanja ChatGPT-u i Googleovom AI-ju, dvaput. Index.hr je prvi, Net.hr zadnji. Promet i linkovi s drugih webova podjednako prate AI vidljivost."
 date: 2026-12-11
-updated: 2026-12-27
+updated: 2026-12-28
 image: /blog/ai-vidljivost-hrvatskih-portala/naslovna.png
 imageAlt: "Ljestvica 20 hrvatskih portala po broju AI odgovora u kojima su citirani"
 about:
@@ -28,7 +28,7 @@ faq:
   - q: "Je li najčitaniji portal i najcitiraniji u AI odgovorima?"
     a: "Ne nužno. 24sata je prvi po prometu, a četvrti po AI citatima. Net.hr je treći po prometu, a zadnji od 20 portala sa 6 citata. Story je 13. po prometu, a 6. po citatima."
   - q: "Što najbolje prati AI vidljivost portala?"
-    a: "U našem uzorku od 20 portala najbolje ju prati broj domena koje linkaju na portal (Spearman 0,69), bolje od prometa (0,58) i Domain Ratinga (0,47). Na 20 portala to je smjer, ne dokaz."
+    a: "Nijedna mjera nije jasno bolja od druge. Na svih 335 portala iz naše baze AI citate podjednako prate promet (Spearman 0,51), Domain Rating (0,48) i broj domena koje linkaju na portal (0,46). To je povezanost, ne dokaz uzroka."
   - q: "Izbacuje li blokiranje GPTBota portal iz ChatGPT-a?"
     a: "Ne. HRT u robots.txt blokira GPTBot i ChatGPT-User, a u ChatGPT-u je citiran u 45 odgovora, drugi od 20 portala. OpenAI piše da su postavke za GPTBot i OAI-SearchBot neovisne; za ChatGPT pretragu važan je OAI-SearchBot."
   - q: "Kako ste mjerili AI odgovore?"
@@ -51,6 +51,12 @@ sources:
   - name: "SparkToro: AIs are highly inconsistent when recommending brands"
     url: "https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/"
 changes:
+  - date: 2026-12-28
+    kind: correction
+    text: "Napisali smo da linkovi s drugih webova prate AI vidljivost bolje od prometa. To smo zaključili iz samo 20 portala i nije točno. Na svih 335 portala iz naše baze promet i linkovi podjednako su povezani s brojem AI citata. Ispravili smo i podatak o vlasništvu: Net.hr i Dnevnik.hr ne pripadaju istoj medijskoj kući. Ljestvica portala nije se promijenila."
+    rows:
+      - { label: "Promet", before: "0,58 (20 portala)", after: "0,51 (335 portala)" }
+      - { label: "Domene koje linkaju", before: "0,69 (20 portala)", after: "0,46 (335 portala)" }
   - date: 2026-12-27
     kind: correction
     text: "Kod podatka koliko često AI drugi dan citira isti skup portala nismo napisali na koliko se pitanja postotak odnosi. Postoci su ostali isti, a sada piše da brojimo samo pitanja kod kojih je barem jednom citiran neki od 20 portala."
@@ -60,14 +66,14 @@ changes:
       - { label: "AI Mode", before: "24 %", after: "24 % (39 od 161 pitanja)" }
 ---
 
-U 1.779 odgovora ChatGPT-a i Googleovog AI-ja na 302 pitanja o hrvatskim temama najčešće citirani portal je **Index.hr** (198 odgovora). Najčitaniji portal, 24sata, tek je četvrti, a treći najčitaniji, Net.hr, zadnji je od 20 portala sa 6 citata. Veličina portala, dakle, nije dovoljna. Bolje od prometa AI vidljivost prati to koliko drugih webova linka na portal.
+U 1.779 odgovora ChatGPT-a i Googleovog AI-ja na 302 pitanja o hrvatskim temama najčešće citirani portal je **Index.hr** (198 odgovora). Najčitaniji portal, 24sata, tek je četvrti, a treći najčitaniji, Net.hr, zadnji je od 20 portala sa 6 citata. Veličina portala, dakle, nije dovoljna. Portali s više prometa i portali na koje linka više webova češće su citirani, ali nijedna od te dvije mjere nije jasno bolja.
 
 Pitanje je važno i izvan medija. Kad AI odgovara, većinom se oslanja na tuđe tekstove: prema Muck Racku više od 95 % citata u AI odgovorima dolazi iz neplaćenih izvora, a otprilike četvrtina iz novinarskih tekstova (srpanj 2025.) [4]. BuzzStream i Citation Labs izmjerili su da članci s news portala čine 14 % od oko 4 milijuna citata koje su skupili za 3.600 upita (siječanj 2026.) [5]. Za hrvatsko tržište takvih podataka nije bilo, pa smo ih skupili.
 
 ## Ukratko
 
 - **Ljestvica:** Index.hr (198), Jutarnji list (127), tportal (126), 24sata (116) i Večernji list (108) čine vrh. Net.hr (6), Gol.hr (15) i Hercegovina.info (16) su na dnu.
-- **Teza potvrđena na našem uzorku:** broj domena koje linkaju na portal prati AI vidljivost bolje od prometa (korelacija 0,69 prema 0,58). Domain Rating i broj ključnih riječi, kad se uzme u obzir veličina portala, gotovo ništa ne dodaju.
+- **Teza nije potvrđena:** očekivali smo da linkovi s drugih webova prate AI vidljivost bolje od prometa. Na 20 najvećih portala tako je izgledalo (0,69 prema 0,58), ali na svih 335 iz naše baze podjednako su povezani: promet 0,51, linkovi 0,46.
 - **ChatGPT i Google ne biraju iste portale:** HRT je drugi u ChatGPT-u, a 13. u AI pregledu. Kreni zdravo, Telegram, Dnevno, MojTV i Direktno u 604 ChatGPT odgovora nisu citirani nijednom, a u Googleovim jesu.
 - **Portali nisu glavni izvor:** ChatGPT je nekog od 20 portala citirao u 27 % odgovora, institucije u 37 %, a u 29 % odgovora nije naveo nijedan izvor.
 - **Blokiranje GPTBota ne izbacuje iz ChatGPT-a:** HRT ga blokira, a u ChatGPT-u ima 45 citata.
@@ -112,13 +118,13 @@ Pitanje je važno i izvan medija. Kad AI odgovara, većinom se oslanja na tuđe 
 
 Tri stvari se ističu:
 
-- **Net.hr je iznimka.** Po prometu je treći, a u 1.779 odgovora citiran je 6 puta. Dnevnik.hr, četvrti po prometu, 13. je po citatima. Oba portala pripadaju istoj medijskoj kući, a citati odlaze na njihove tematske poddomene: Kreni zdravo ima 71 citat, više od Dnevnik.hr i Net.hr zajedno.
+- **Net.hr je iznimka.** Po prometu je treći, a u 1.779 odgovora citiran je 6 puta. Dnevnik.hr, četvrti po prometu, 13. je po citatima, ali dio citata odlazi na njegovu poddomenu: Kreni zdravo ima 71 citat, dvostruko više od samog Dnevnika (36).
 - **Manji portali koji vrijede više nego što su veliki.** Na 100.000 posjeta najviše citata ima Story (15,7), zatim N1 (13,4) i tportal (10,9). 24sata ima 1,9, a Net.hr 0,2.
 - **Poredak je stabilan, pojedinačni odgovori nisu.** Ljestvica iz prvog i drugog kruga gotovo je ista (korelacija 0,99). Ali kad isto pitanje postavite drugi dan, isti skup portala ponovi se rijetko: u ChatGPT-u kod 29 % pitanja (27 od 94), u AI pregledu kod 44 % (89 od 201), a u AI Modeu kod 24 % (39 od 161). Brojimo samo pitanja kod kojih je barem jednom citiran neki od 20 portala. Jedno pitanje ne govori ništa; ljestvica od stotina pitanja govori.
 
-## Nalaz 2: linkovi s drugih webova prate AI vidljivost bolje od prometa
+## Nalaz 2: promet i linkovi podjednako prate AI vidljivost
 
-Naša teza bila je da AI citira portale kojima „vjeruje” ostatak weba, a ne samo najveće. Za svih 20 portala izmjerili smo promet, broj ključnih riječi, Domain Rating i broj domena koje linkaju (bez spama), a posebno i domene koje linkaju i same imaju barem 1.000 posjeta mjesečno.
+Naša teza bila je da AI citira portale kojima „vjeruje” ostatak weba, a ne samo najveće. Podaci je nisu potvrdili. Za svih 20 portala izmjerili smo promet, broj ključnih riječi, Domain Rating i broj domena koje linkaju (bez spama), a posebno i domene koje linkaju i same imaju barem 1.000 posjeta mjesečno.
 
 <div data-embed="aip-scatter"></div>
 
@@ -133,11 +139,21 @@ Naša teza bila je da AI citira portale kojima „vjeruje” ostatak weba, a ne 
 
 Što to znači:
 
-- **Veliki portal ima više citata jer je velik, ali ne samo zato.** Kad se utjecaj prometa izuzme, broj ključnih riječi više ne govori ništa (0,05), a domene koje linkaju i dalje govore (0,47).
-- **Domain Rating je slab pokazatelj.** To se slaže s Ahrefsovom analizom 75.000 brendova, u kojoj je DR s AI vidljivošću bio povezan s 0,27 do 0,33, a najjača veza bila su spominjanja brenda na drugim webovima (0,66 do 0,71) [6].
+- **Veliki portal ima više citata jer je velik, ali ne samo zato.** Net.hr je treći po prometu, a zadnji po citatima. Kad se kod ovih 20 portala izuzme utjecaj prometa, broj ključnih riječi više ne govori ništa (0,05).
+- **Domain Rating ne govori više od prometa.** Ahrefs je na 75.000 brendova izmjerio još slabiju vezu DR-a i AI vidljivosti (0,27 do 0,33). Najjača je ondje bila veza sa spominjanjima brenda na drugim webovima (0,66 do 0,71) [6].
 - **„Kvalitetni” linkovi nisu jači od svih linkova.** Očekivali smo da će domene s 1.000+ posjeta biti bolji pokazatelj. Nisu (0,63 prema 0,69). Na 20 portala razlika je premala da bi išta značila.
 
-Oprez: 20 portala je malo. Korelacija od 0,47 na tom uzorku pokazuje smjer, ne dokazuje uzrok. Dvije mjere za domene koje linkaju (Ahrefs i DataForSEO) daju i različite rezultate, pa se oslanjamo na smjer, ne na jednu brojku.
+Na samo 20 portala razlika između 0,69 i 0,58 nije pouzdana: s nešto drukčijim izborom portala lako bi ispala obrnuta. Ovisi i o alatu, jer su s Ahrefsovim brojem domena linkovi (0,55) iza prometa (0,58).
+
+Zato smo isto izračunali za svih 335 portala iz [naše baze](/portali/), odnosno 311 domena kad se poddomene spoje:
+
+| Mjera (Ahrefs) | Korelacija s AI citatima, svi portali |
+| --- | --- |
+| Promet | 0,51 |
+| Domain Rating | 0,48 |
+| Domene koje linkaju | 0,46 |
+
+Razlike su premale da bi se išta proglasilo boljim (raspon razlike između prometa i linkova: od −0,03 do 0,13, uz 95 % pouzdanosti). Sve tri mjere uglavnom govore isto: veći i poznatiji portali češće su citirani. Što je uzrok, iz ovih podataka ne znamo.
 
 ## Nalaz 3: ChatGPT i Google ne citiraju iste portale
 
@@ -201,7 +217,8 @@ Ako uređujete jedan od ovih portala, javite nam se i poslat ćemo vam popis pit
 
 ## Ograničenja
 
-- 20 portala je mali uzorak; korelacije su smjer, ne dokaz.
+- Ljestvica obuhvaća 20 najvećih portala. Korelacije smo provjerili na svih 335, ali one pokazuju povezanost, ne uzrok.
+- Kod dijela odgovora Google prikazuje samo naziv izvora, bez adrese. Te izvore u računu za 335 portala nismo mogli pripisati portalu.
 - Mjerili smo dva dana u prosincu, s jedne lokacije, bez prijavljenog korisnika. Stvarni korisnici mogu dobiti drukčije odgovore.
 - Pitanja iz Ahrefsa biraju upite za koje portali već rangiraju, što ide u korist velikim portalima. Zato smo dodali 143 ručna pitanja.
 - Domene s 1.000+ posjeta računali smo na 3.000 najjačih domena koje linkaju na svaki portal, jer bi sve domene za velike portale bile preskupe. Za velike portale taj broj je zato nešto niži od stvarnog.

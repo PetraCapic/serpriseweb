@@ -20,6 +20,10 @@ dataset:
       url: /data/istrazivanja/chatgpt-citati-hrvatska-domene.csv
     - name: "Searches ChatGPT ran (CSV)"
       url: /data/istrazivanja/chatgpt-citati-hrvatska-pretrage.csv
+changes:
+  - date: 2026-12-28
+    kind: correction
+    text: "We removed the claim that pages with a DR of 0 to 6 were cited in 14 of 45 answers, because that number cannot be calculated from the data we published. In its place are numbers you can check in the CSV: two websites with a DR of 0 were cited in 5 of 45 answers each, and Clutch, with a DR of 91, in 6."
 ---
 
 Across 45 ChatGPT answers to 35 questions about SEO and AI visibility in Croatia, two websites with a Domain Rating of 0 were cited in 5 answers each, almost as often as Clutch with a Domain Rating of 91 (6 answers). So domain authority is not what decides it. What decides it is how the page is written and who else writes about you.
@@ -182,7 +186,7 @@ For the question "which is the best agency", these sources are cited instead of 
 
 ## We repeat the test every month
 
-We ask ChatGPT the same 35 questions on the first day of every month and record who gets cited. We do the same for clients, with their customers' questions: the answers are collected automatically, the Domain Rating and backlinks of the cited pages come from the Ahrefs API, and Google rankings from DataForSEO. Each client sees the results in their own live dashboard, so a change shows up as soon as it happens, not only in the monthly report. The starting point for SERPRise is 1 of 45 answers (30 October), and the 1 November measurement gave the same result. The goal is 10 of 45 by February 2027. The next measurement is on 1 December.
+We ask ChatGPT the same 35 questions on the first day of every month and record who gets cited. We skipped December, so the next measurement is on 1 January 2027. We do the same for clients, with their customers' questions: the answers are collected automatically, the Domain Rating and backlinks of the cited pages come from the Ahrefs API, and Google rankings from DataForSEO. Each client sees the results in their own live dashboard, so a change shows up as soon as it happens, not only in the monthly report. The starting point for SERPRise is 1 of 45 answers (30 October), and the 1 November measurement gave the same result. The goal is 10 of 45 by February 2027.
 
 <div data-embed="tracker"></div>
 

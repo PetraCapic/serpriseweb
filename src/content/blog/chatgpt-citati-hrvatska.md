@@ -18,6 +18,10 @@ dataset:
       url: /data/istrazivanja/chatgpt-citati-hrvatska-domene.csv
     - name: "Pretrage koje je ChatGPT pokrenuo (CSV)"
       url: /data/istrazivanja/chatgpt-citati-hrvatska-pretrage.csv
+changes:
+  - date: 2026-12-28
+    kind: correction
+    text: "Maknuli smo tvrdnju da su stranice s DR-om od 0 do 6 citirane u 14 od 45 odgovora jer se taj broj ne može izračunati iz podataka koje smo objavili. Umjesto nje stoje brojke koje možete provjeriti u CSV-u: dva weba s DR-om 0 citirana su svaki u 5 od 45 odgovora, a Clutch s DR-om 91 u 6."
 ---
 
 Od 45 ChatGPT odgovora na 35 pitanja o SEO-u i AI vidljivosti u Hrvatskoj, dva weba s Domain Ratingom 0 citirana su svaki u 5 odgovora, gotovo jednako često kao Clutch s Domain Ratingom 91 (6 odgovora). Autoritet domene zato nije presudan. Presudno je kako je stranica napisana i tko još o vama piše.
@@ -180,7 +184,7 @@ Za pitanje "koja je najbolja agencija" ovi izvori se citiraju umjesto stranica a
 
 ## Ponavljamo test svaki mjesec
 
-Istih 35 pitanja postavljamo ChatGPT-u prvog dana u mjesecu i bilježimo tko je citiran. Isto radimo i za klijente, s pitanjima njihovih kupaca: odgovore prikupljamo automatski, Domain Rating i backlinkove citiranih stranica povlačimo preko Ahrefs API-ja, a Google pozicije preko DataForSEO-a. Svaki klijent rezultate vidi u svom live dashboardu, pa se promjena vidi čim se dogodi, a ne tek u mjesečnom izvještaju. Polazna točka za SERPRise je 1 od 45 odgovora (30. listopada), a mjerenje 1. studenog dalo je isti rezultat. Cilj je 10 od 45 do veljače 2027. Sljedeće mjerenje je 1. prosinca.
+Istih 35 pitanja postavljamo ChatGPT-u prvog dana u mjesecu i bilježimo tko je citiran. Prosinačko mjerenje smo preskočili, sljedeće je 1. siječnja 2027. Isto radimo i za klijente, s pitanjima njihovih kupaca: odgovore prikupljamo automatski, Domain Rating i backlinkove citiranih stranica povlačimo preko Ahrefs API-ja, a Google pozicije preko DataForSEO-a. Svaki klijent rezultate vidi u svom live dashboardu, pa se promjena vidi čim se dogodi, a ne tek u mjesečnom izvještaju. Polazna točka za SERPRise je 1 od 45 odgovora (30. listopada), a mjerenje 1. studenog dalo je isti rezultat. Cilj je 10 od 45 do veljače 2027.
 
 <div data-embed="tracker"></div>
 

@@ -81,6 +81,12 @@ draft: true                 # ne objavljuje se dok je true
 lang: en                    # engleski članak: ide na /en/blog/, ne na /blog/ (zadano hr)
 path: /stari/url/           # vlastiti URL, npr. stari WordPress URL koji još ima linkove i promet
 translation: ime-datoteke   # isti članak na drugom jeziku (hreflang i prekidač HR/EN)
+changes:                    # bilješke "Što se promijenilo"; datum mora biti između date i updated
+  - date: 2026-11-05
+    kind: refresh           # refresh = osvježeni podaci, correction = ispravak greške
+    text: Što je ponovljeno i što to znači za čitatelja.
+    rows:                   # neobavezno; brojevi dobivaju izračunatu razliku, tekst (npr. "29 %") ne
+      - { label: clutch.co, before: 6, after: 8 }
 ---
 
 Tekst članka u Markdownu. Slike članka stavi u public/blog/<ime-clanka>/.

@@ -17,6 +17,15 @@ faq:
     a: "It should not be. Google treats buying links for ranking as link spam and asks for paid links to be marked with rel=\"sponsored\" or rel=\"nofollow\". News sites handle this differently, so check the attribute in the code of the published article."
   - q: "Which Croatian news site does ChatGPT cite most often?"
     a: "In our test of 45 ChatGPT answers about agencies, news sites were rarely a source. The most cited were the agency slade.hr and the directory clutch.co, in 6 answers each. Lists of agencies came next: assemblio.hr in 4 answers and tako.hr in 2. Of the big news sites, ChatGPT used the price list on index.hr. For local queries ChatGPT cited regional sites: novilist.hr, rijekadanas.com, kaportal.net.hr, sibenik.in and likemetkovic.hr."
+changes:
+  - date: 2026-12-28
+    kind: correction
+    text: "We wrongly said that index.hr and assemblio.hr were cited most often in our test of 45 ChatGPT answers, 4 times each. The most cited were slade.hr and clutch.co; the table shows the number of answers that cited each source."
+    rows:
+      - { label: "slade.hr", before: "not listed", after: 6 }
+      - { label: "clutch.co", before: "not listed", after: 6 }
+      - { label: "assemblio.hr", before: 4, after: 4 }
+      - { label: "tako.hr", before: 3, after: 2 }
 ---
 
 Our catalogue holds 335 news sites from Croatia and the wider region. 186 of them label a paid article as sponsored, 92 publish it without a label, and for 57 we have not checked yet. We pulled DR and traffic for every site from Ahrefs on 28 October 2026.

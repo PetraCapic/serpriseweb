@@ -186,7 +186,7 @@ For the question "which is the best agency", these sources are cited instead of 
 
 ## We repeat the test every month
 
-We ask ChatGPT the same 35 questions on the first day of every month and record who gets cited. We skipped December, so the next measurement is on 1 January 2027. We do the same for clients, with their customers' questions: the answers are collected automatically, the Domain Rating and backlinks of the cited pages come from the Ahrefs API, and Google rankings from DataForSEO. Each client sees the results in their own live dashboard, so a change shows up as soon as it happens, not only in the monthly report. The starting point for SERPRise is 1 of 45 answers (30 October), and the 1 November measurement gave the same result. The goal is 10 of 45 by February 2027. The next measurement is on 1 December.
+We ask ChatGPT the same 35 questions on the first day of every month and record who gets cited. We skipped December, so the next measurement is on 1 January 2027. We do the same for clients, with their customers' questions: the answers are collected automatically, the Domain Rating and backlinks of the cited pages come from the Ahrefs API, and Google rankings from DataForSEO. Each client sees the results in their own live dashboard, so a change shows up as soon as it happens, not only in the monthly report. The starting point for SERPRise is 1 of 45 answers (30 October), and the 1 November measurement gave the same result. The goal is 10 of 45 by February 2027.
 
 <div data-embed="tracker"></div>
 

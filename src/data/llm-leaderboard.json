@@ -1,7 +1,7 @@
 {
   "answers": 45,
   "measured": "2026-10-30",
-  "next": "2026-12-01",
+  "next": "2027-01-01",
   "_kind": "Vrsta citirane stranice: usluzna, naslovnica (naslovnica ili O nama), cjenik, case, lista, direktorij, stari-url.",
   "entries": [
     {"name": "Slade", "domain": "slade.hr", "url": "https://slade.hr/", "cites": 6, "dr": 26, "page": "Naslovnica agencije", "page_en": "The agency's homepage", "type": "agencija", "kind": "naslovnica"},

@@ -2,10 +2,10 @@
 title: "Koje stranice ChatGPT citira kad netko traži agenciju u Hrvatskoj"
 description: "Postavili smo ChatGPT-u 35 hrvatskih pitanja o SEO-u i AI vidljivosti. Citirane su i stranice s DR 0. Evo što su imale i što napraviti na svom webu."
 date: 2026-11-01
-updated: 2026-11-01
+updated: 2026-12-28
 translation: chatgpt-citations-croatia
 image: /blog/chatgpt-citati-hrvatska/naslovna.png
-imageAlt: "14 od 45 ChatGPT odgovora citira stranice s DR 0 do 6"
+imageAlt: "Dva weba s DR-om 0 citirana su svaki u 5 od 45 ChatGPT odgovora, a Clutch s DR-om 91 u 6"
 dataset:
   name: "ChatGPT citati za hrvatska pitanja o SEO-u i AI vidljivosti (listopad 2026.)"
   description: "Domene koje je ChatGPT s web pretragom citirao u 45 odgovora na 35 hrvatskih pitanja o SEO-u, GEO optimizaciji i agencijama, s brojem odgovora u kojima je domena citirana, Domain Ratingom (Ahrefs) i vrstom citirane stranice, te primjeri pretraga koje je ChatGPT pokrenuo."
@@ -20,7 +20,7 @@ dataset:
       url: /data/istrazivanja/chatgpt-citati-hrvatska-pretrage.csv
 ---
 
-Od 45 ChatGPT odgovora na 35 pitanja o SEO-u i AI vidljivosti u Hrvatskoj, stranice s Domain Ratingom od 0 do 6 citirane su u 14 odgovora. Autoritet domene zato nije presudan. Presudno je kako je stranica napisana i tko još o vama piše.
+Od 45 ChatGPT odgovora na 35 pitanja o SEO-u i AI vidljivosti u Hrvatskoj, dva weba s Domain Ratingom 0 citirana su svaki u 5 odgovora, gotovo jednako često kao Clutch s Domain Ratingom 91 (6 odgovora). Autoritet domene zato nije presudan. Presudno je kako je stranica napisana i tko još o vama piše.
 
 SERPRise se u tih 45 odgovora pojavio jednom, i to preko starog URL-a koji više ni ne postoji. Zato smo napravili ovo istraživanje: da vidimo što točno ChatGPT uzima kao izvor kad netko u Hrvatskoj traži agenciju, cijenu ili savjet. Zašto je to važno: ChatGPT ima oko 900 milijuna korisnika tjedno, prema podatku koji je OpenAI objavio u veljači 2026. ([OpenAI](https://openai.com/index/scaling-ai-for-everyone/), [TechCrunch](https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users/)) [1]
 

@@ -2,7 +2,7 @@
 title: "Croatian News Sites for PR Articles: 335 Sites, DR, Traffic and Sponsored Labels"
 description: "Which Croatian news sites ChatGPT cites, what the price of a PR article depends on, what the law says about labels and how to pick a site for your goal."
 date: 2026-11-01
-updated: 2026-12-27
+updated: 2026-12-28
 lang: en
 path: /en/blog/croatian-news-sites-for-pr/
 translation: portali-za-pr-objave
@@ -16,7 +16,7 @@ faq:
   - q: "Is the link in a sponsored article dofollow?"
     a: "It should not be. Google treats buying links for ranking as link spam and asks for paid links to be marked with rel=\"sponsored\" or rel=\"nofollow\". News sites handle this differently, so check the attribute in the code of the published article."
   - q: "Which Croatian news site does ChatGPT cite most often?"
-    a: "In our test of 45 ChatGPT answers about agencies, the most cited were index.hr (its price list) and assemblio.hr, 4 times each, followed by tako.hr with 3. For local queries ChatGPT cited regional sites: novilist.hr, rijekadanas.com, kaportal.net.hr, sibenik.in and likemetkovic.hr."
+    a: "In our test of 45 ChatGPT answers about agencies, news sites were rarely a source. The most cited were the agency slade.hr and the directory clutch.co, in 6 answers each. Lists of agencies came next: assemblio.hr in 4 answers and tako.hr in 2. Of the big news sites, ChatGPT used the price list on index.hr. For local queries ChatGPT cited regional sites: novilist.hr, rijekadanas.com, kaportal.net.hr, sibenik.in and likemetkovic.hr."
 ---
 
 Our catalogue holds 335 news sites from Croatia and the wider region. 186 of them label a paid article as sponsored, 92 publish it without a label, and for 57 we have not checked yet. We pulled DR and traffic for every site from Ahrefs on 28 October 2026.
@@ -113,7 +113,7 @@ When you ask for a quote, send the topic, the format, the deadline and the page 
 
 In two tests, [45 answers about agencies](/en/blog/chatgpt-citations-croatia/) and [12 answers about obituaries and funerals](/en/blog/ai-visibility-case-study-obituaries/), ChatGPT cited news sites like this:
 
-- **For buying queries about agencies** it cited lists and price lists: assemblio.hr and index.hr 4 times each, tako.hr 3 times. Classic news articles (24sata.hr, slobodnadalmacija.hr, mojnovac.hr) were cited once each.
+- **For buying queries about agencies** it mostly cited agency pages, directories and lists: slade.hr and clutch.co in 6 of the 45 answers each, assemblio.hr in 4 and tako.hr in 2. News sites were rare: the price list on index.hr came up for one question, and when we repeated the test on 1 November, so did 24sata.hr, slobodnadalmacija.hr and mojnovac.hr.
 - **For local queries** it cited regional sites: novilist.hr and the Novi list classifieds for Rijeka and Zadar, rijekadanas.com, kaportal.net.hr, sibenik.in, likemetkovic.hr.
 
 For a local service (a clinic, a lawyer, a restaurant, a repair shop), an article on the regional site of your city is therefore often worth more than one on a national site. The catalogue has 103 regional sites, from Istria to Slavonia.

@@ -50,6 +50,14 @@ sources:
     url: "https://blog.cloudflare.com/content-independence-day-ai-options/"
   - name: "SparkToro: AIs are highly inconsistent when recommending brands"
     url: "https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/"
+changes:
+  - date: 2026-12-27
+    kind: correction
+    text: "Kod podatka koliko često AI drugi dan citira isti skup portala nismo napisali na koliko se pitanja postotak odnosi. Postoci su ostali isti, a sada piše da brojimo samo pitanja kod kojih je barem jednom citiran neki od 20 portala."
+    rows:
+      - { label: "ChatGPT", before: "29 %", after: "29 % (27 od 94 pitanja)" }
+      - { label: "AI pregled", before: "44 %", after: "44 % (89 od 201 pitanja)" }
+      - { label: "AI Mode", before: "24 %", after: "24 % (39 od 161 pitanja)" }
 ---
 
 U 1.779 odgovora ChatGPT-a i Googleovog AI-ja na 302 pitanja o hrvatskim temama najčešće citirani portal je **Index.hr** (198 odgovora). Najčitaniji portal, 24sata, tek je četvrti, a treći najčitaniji, Net.hr, zadnji je od 20 portala sa 6 citata. Veličina portala, dakle, nije dovoljna. Bolje od prometa AI vidljivost prati to koliko drugih webova linka na portal.

@@ -18,6 +18,10 @@ dataset:
       url: /data/istrazivanja/chatgpt-citati-hrvatska-domene.csv
     - name: "Pretrage koje je ChatGPT pokrenuo (CSV)"
       url: /data/istrazivanja/chatgpt-citati-hrvatska-pretrage.csv
+changes:
+  - date: 2026-12-28
+    kind: correction
+    text: "Maknuli smo tvrdnju da su stranice s DR-om od 0 do 6 citirane u 14 od 45 odgovora jer se taj broj ne može izračunati iz podataka koje smo objavili. Umjesto nje stoje brojke koje možete provjeriti u CSV-u: dva weba s DR-om 0 citirana su svaki u 5 od 45 odgovora, a Clutch s DR-om 91 u 6."
 ---
 
 Od 45 ChatGPT odgovora na 35 pitanja o SEO-u i AI vidljivosti u Hrvatskoj, dva weba s Domain Ratingom 0 citirana su svaki u 5 odgovora, gotovo jednako često kao Clutch s Domain Ratingom 91 (6 odgovora). Autoritet domene zato nije presudan. Presudno je kako je stranica napisana i tko još o vama piše.

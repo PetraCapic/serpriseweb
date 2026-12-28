@@ -20,6 +20,10 @@ dataset:
       url: /data/istrazivanja/chatgpt-citati-hrvatska-domene.csv
     - name: "Searches ChatGPT ran (CSV)"
       url: /data/istrazivanja/chatgpt-citati-hrvatska-pretrage.csv
+changes:
+  - date: 2026-12-28
+    kind: correction
+    text: "We removed the claim that pages with a DR of 0 to 6 were cited in 14 of 45 answers, because that number cannot be calculated from the data we published. In its place are numbers you can check in the CSV: two websites with a DR of 0 were cited in 5 of 45 answers each, and Clutch, with a DR of 91, in 6."
 ---
 
 Across 45 ChatGPT answers to 35 questions about SEO and AI visibility in Croatia, two websites with a Domain Rating of 0 were cited in 5 answers each, almost as often as Clutch with a Domain Rating of 91 (6 answers). So domain authority is not what decides it. What decides it is how the page is written and who else writes about you.

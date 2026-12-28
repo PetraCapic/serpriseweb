@@ -25,6 +25,7 @@ import AiPortali from './AiPortali.astro';
 import Advent from './Advent.astro';
 import GscRegex from './GscRegex.astro';
 import PitchNovinara from './PitchNovinara.astro';
+import Changes from './Changes.astro';
 import { getPosts, formatDate, readingTime, postUrl } from '../../lib/blog';
 import { site, team } from '../../lib/site';
 
@@ -32,8 +33,8 @@ const { post } = Astro.props;
 const lang = post.data.lang;
 const isEn = lang === 'en';
 const t = isEn
-  ? { crumbs: 'Breadcrumb', home: 'Home', blog: '/en/blog/', published: 'published', updated: 'Last updated', read: 'min read', faq: 'FAQ', sources: 'Sources', toc: 'In this article', copy: 'Copy', copied: 'Copied', copyFail: 'Select and copy manually' }
-  : { crumbs: 'Putanja', home: 'Početna', blog: '/blog/', published: 'objavljeno', updated: 'Zadnje ažurirano', read: 'min čitanja', faq: 'Česta pitanja', sources: 'Izvori', toc: 'U ovom članku', copy: 'Kopiraj', copied: 'Kopirano', copyFail: 'Označite i kopirajte ručno' };
+  ? { crumbs: 'Breadcrumb', home: 'Home', blog: '/en/blog/', published: 'published', updated: 'Last updated', read: 'min read', faq: 'FAQ', sources: 'Sources', changes: 'What changed', changesId: 'what-changed', toc: 'In this article', copy: 'Copy', copied: 'Copied', copyFail: 'Select and copy manually' }
+  : { crumbs: 'Putanja', home: 'Početna', blog: '/blog/', published: 'objavljeno', updated: 'Zadnje ažurirano', read: 'min čitanja', faq: 'Česta pitanja', sources: 'Izvori', changes: 'Što se promijenilo', changesId: 'sto-se-promijenilo', toc: 'U ovom članku', copy: 'Kopiraj', copied: 'Kopirano', copyFail: 'Označite i kopirajte ručno' };
 // Isti članak na drugom jeziku (hreflang i prekidač HR/EN).
 const other = post.data.translation ? (await getPosts('all')).find((p) => p.id === post.data.translation) : undefined;
 const alternates = other ? (isEn ? { hr: postUrl(other), en: postUrl(post) } : { hr: postUrl(post), en: postUrl(other) }) : undefined;
@@ -50,7 +51,7 @@ if (showToc) {
     else if (h.depth === 3 && withSubs && toc.length) toc[toc.length - 1].subs.push({ slug: h.slug, text: h.text });
   }
 }
-const { title, description, date, updated, author, image, imageAlt, dataset, about, hasPart, faq, sources } = post.data;
+const { title, description, date, updated, author, image, imageAlt, dataset, about, hasPart, faq, sources, changes } = post.data;
 const allPosts = hasPart ? await getPosts('all') : [];
 const parts = (hasPart ?? []).map((slug) => allPosts.find((p) => p.id === slug)).filter((p) => p !== undefined);
 const url = `${site.url}${postUrl(post)}`;
@@ -157,7 +158,7 @@ const schema = [
       <nav class="muted crumbs" aria-label={t.crumbs}><a href={t.blog}>Blog</a></nav>
       <h1>{title}</h1>
       <p class="muted article__meta">
-        {person?.profile ? <a href={person.profile} rel="author">{author}</a> : author} · {t.published} <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>{updated && <> · <strong class="article__upd">{t.updated}: <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></strong></>} · {readingTime(post.body)} {t.read}
+        {person?.profile ? <a href={person.profile} rel="author">{author}</a> : author} · {t.published} <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>{updated && <> · <strong class="article__upd">{t.updated}: <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></strong></>}{changes && <> (<a href={`#${t.changesId}`}>{t.changes}</a>)</>} · {readingTime(post.body)} {t.read}
       </p>
       {image && <img src={image} alt={imageAlt ?? ''} class="article__img" />}
       {showToc && (
@@ -176,6 +177,7 @@ const schema = [
                 </li>
               ))}
               {faq && !post.body?.includes(`## ${t.faq}`) && <li><a href={`#${isEn ? 'faq' : 'cesta-pitanja'}`}>{t.faq}</a></li>}
+              {changes && <li><a href={`#${t.changesId}`}>{t.changes}</a></li>}
               {sources && <li><a href={`#${isEn ? 'sources' : 'izvori'}`}>{t.sources}</a></li>}
             </ol>
           </details>
@@ -213,6 +215,7 @@ const schema = [
           ))}
         </section>
       )}
+      {changes && <Changes changes={changes} lang={lang} id={t.changesId} title={t.changes} />}
       {sources && (
         <section class="article__sources" id={isEn ? 'sources' : 'izvori'}>
           <h2>{t.sources}</h2>

@@ -15,6 +15,15 @@ faq:
     a: "Ne bi trebao biti. Google kupnju linkova radi rangiranja smatra link spamom, a plaćene linkove traži označiti s rel=\"sponsored\" ili rel=\"nofollow\". Portali to provode različito, zato atribut provjerite u kodu objavljenog članka."
   - q: "Koji portal ChatGPT najčešće citira?"
     a: "U našem testu od 45 ChatGPT odgovora o agencijama portali su rijetko bili izvor. Najčešće su citirani agencija slade.hr i direktorij clutch.co, svaki u 6 odgovora. Slijede liste agencija: assemblio.hr u 4 odgovora i tako.hr u 2. Od velikih portala ChatGPT je koristio cjenik na index.hr. Za lokalna pitanja ChatGPT je citirao regionalne portale: novilist.hr, rijekadanas.com, kaportal.net.hr, sibenik.in i likemetkovic.hr."
+changes:
+  - date: 2026-12-28
+    kind: correction
+    text: "Krivo smo napisali da su u testu od 45 ChatGPT odgovora najčešće citirani index.hr i assemblio.hr, svaki 4 puta. Najčešće su citirani slade.hr i clutch.co; u tablici je broj odgovora u kojima je pojedini izvor citiran."
+    rows:
+      - { label: "slade.hr", before: "nije naveden", after: 6 }
+      - { label: "clutch.co", before: "nije naveden", after: 6 }
+      - { label: "assemblio.hr", before: 4, after: 4 }
+      - { label: "tako.hr", before: 3, after: 2 }
 ---
 
 U našem katalogu je 335 portala iz Hrvatske i regije. 186 ih plaćeni članak označava kao sponzorirani, 92 objavljuje bez oznake, a za 57 to još nismo provjerili. DR i promet za svaki portal povukli smo iz Ahrefsa 28. listopada 2026.

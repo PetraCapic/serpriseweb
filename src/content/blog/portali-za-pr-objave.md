@@ -2,7 +2,7 @@
 title: "Hrvatski portali za PR objave: 335 portala, DR, promet i oznaka sponzorirano"
 description: "Koje hrvatske portale ChatGPT stvarno citira, o čemu ovisi cijena objave, što zakon kaže o oznaci sponzorirano i kako odabrati portal prema cilju."
 date: 2026-11-01
-updated: 2026-12-27
+updated: 2026-12-28
 translation: croatian-news-sites-for-pr
 image: /blog/portali-za-pr-objave/naslovna.png
 imageAlt: "Hrvatski portali za PR objave"
@@ -14,7 +14,7 @@ faq:
   - q: "Je li link sa sponzoriranog članka dofollow?"
     a: "Ne bi trebao biti. Google kupnju linkova radi rangiranja smatra link spamom, a plaćene linkove traži označiti s rel=\"sponsored\" ili rel=\"nofollow\". Portali to provode različito, zato atribut provjerite u kodu objavljenog članka."
   - q: "Koji portal ChatGPT najčešće citira?"
-    a: "U našem testu od 45 ChatGPT odgovora o agencijama najčešće su citirani index.hr (cjenik) i assemblio.hr, po 4 puta, pa tako.hr 3 puta. Za lokalna pitanja ChatGPT je citirao regionalne portale: novilist.hr, rijekadanas.com, kaportal.net.hr, sibenik.in i likemetkovic.hr."
+    a: "U našem testu od 45 ChatGPT odgovora o agencijama portali su rijetko bili izvor. Najčešće su citirani agencija slade.hr i direktorij clutch.co, svaki u 6 odgovora. Slijede liste agencija: assemblio.hr u 4 odgovora i tako.hr u 2. Od velikih portala ChatGPT je koristio cjenik na index.hr. Za lokalna pitanja ChatGPT je citirao regionalne portale: novilist.hr, rijekadanas.com, kaportal.net.hr, sibenik.in i likemetkovic.hr."
 ---
 
 U našem katalogu je 335 portala iz Hrvatske i regije. 186 ih plaćeni članak označava kao sponzorirani, 92 objavljuje bez oznake, a za 57 to još nismo provjerili. DR i promet za svaki portal povukli smo iz Ahrefsa 28. listopada 2026.
@@ -111,7 +111,7 @@ Kad tražite ponudu, pošaljite temu, željeni format, rok i stranicu na koju č
 
 U dva testa, [45 odgovora o agencijama](/blog/chatgpt-citati-hrvatska/) i [12 odgovora o osmrtnicama i sprovodima](/blog/case-study-ai-vidljivost-osmrtnice/), ChatGPT je citirao portale ovako:
 
-- **Za kupovna pitanja o agencijama** citirao je liste i cjenike: assemblio.hr i index.hr po 4 puta, tako.hr 3 puta. Klasični novinski članci (24sata.hr, slobodnadalmacija.hr, mojnovac.hr) citirani su po jednom.
+- **Za kupovna pitanja o agencijama** uglavnom je citirao stranice agencija, direktorije i liste: slade.hr i clutch.co u po 6 od 45 odgovora, assemblio.hr u 4, tako.hr u 2. Portali su bili rijetki: cjenik na index.hr pojavio se kod jednog pitanja, a kad smo test ponovili 1. studenog, i 24sata.hr, slobodnadalmacija.hr i mojnovac.hr.
 - **Za lokalna pitanja** citirao je regionalne portale: novilist.hr i oglasnik Novog lista za Rijeku i Zadar, rijekadanas.com, kaportal.net.hr, sibenik.in, likemetkovic.hr.
 
 Za lokalnu uslugu (ordinacija, odvjetnik, restoran, servis) članak na regionalnom portalu vašeg grada zato često vrijedi više od članka na nacionalnom. U katalogu je 103 regionalna portala, od Istre do Slavonije.

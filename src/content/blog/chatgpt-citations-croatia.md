@@ -2,12 +2,12 @@
 title: "Which pages ChatGPT cites when someone looks for an agency in Croatia"
 description: "We asked ChatGPT 35 Croatian questions about SEO and AI visibility. Even DR 0 sites got cited. What those pages had and what to do on your own site."
 date: 2026-11-01
-updated: 2026-11-01
+updated: 2026-12-28
 lang: en
 path: /en/blog/chatgpt-citations-croatia/
 translation: chatgpt-citati-hrvatska
 image: /blog/chatgpt-citations-croatia/cover.png
-imageAlt: "14 of 45 ChatGPT answers cite pages with a DR of 0 to 6"
+imageAlt: "Cover: Which pages ChatGPT cites when someone looks for an agency in Croatia"
 dataset:
   name: "ChatGPT citations for Croatian questions about SEO and AI visibility (October 2026)"
   description: "Domains that ChatGPT with web search cited in 45 answers to 35 Croatian questions about SEO, GEO and agencies, with the number of answers citing each domain, Domain Rating (Ahrefs) and the type of page cited, plus examples of the searches ChatGPT ran."
@@ -22,7 +22,7 @@ dataset:
       url: /data/istrazivanja/chatgpt-citati-hrvatska-pretrage.csv
 ---
 
-Across 45 ChatGPT answers to 35 questions about SEO and AI visibility in Croatia, pages with a Domain Rating of 0 to 6 were cited in 14 answers. So domain authority is not what decides it. What decides it is how the page is written and who else writes about you.
+Across 45 ChatGPT answers to 35 questions about SEO and AI visibility in Croatia, two websites with a Domain Rating of 0 were cited in 5 answers each, almost as often as Clutch with a Domain Rating of 91 (6 answers). So domain authority is not what decides it. What decides it is how the page is written and who else writes about you.
 
 SERPRise showed up once in those 45 answers, and through an old URL that no longer even exists. That is why we ran this study: to see exactly what ChatGPT uses as a source when someone in Croatia is looking for an agency, a price or advice. Why it matters: ChatGPT has around 900 million weekly users, according to figures OpenAI published in February 2026. ([OpenAI](https://openai.com/index/scaling-ai-for-everyone/), [TechCrunch](https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users/)) [1]
 

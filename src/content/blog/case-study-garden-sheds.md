@@ -1,5 +1,6 @@
 ---
 title: "Case study: s 7. na 2. mjesto za „garden sheds“ uz 20 članaka u 4 mjeseca"
+metaTitle: "Case study: s 7. na 2. mjesto za „garden sheds“"
 description: "Britanskom trgovcu vrtnim objektima radili smo samo linkove. Tri ciljane kategorije ušle su u prva tri rezultata. Što je radilo, a što se nije zadržalo."
 date: 2026-12-30
 showBeforeDate: true

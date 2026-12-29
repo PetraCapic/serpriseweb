@@ -1,5 +1,6 @@
 ---
 title: "Case study: +13 % klikova na kategorije i +34 % organskog prihoda nakon redizajna weba, uz 2 linka mjesečno"
+metaTitle: "Case study: +34 % organskog prihoda nakon redizajna"
 description: "Trgovac namještajem zatvorio je poslovnice, prešao na online i napravio novi web. Kako su se promet i prihod iz Googlea vratili uz 2 linka mjesečno."
 date: 2026-12-29
 category: case-study
@@ -60,7 +61,7 @@ Klikovi su počeli padati prije novog weba: s 32.539 u siječnju na 16.255 u tra
 
 Do studenog 2026. klikovi su narasli 2,7 puta i gotovo dostigli studeni 2025. (32.342 naspram 33.201), iako je web imao 26 % manje prikaza. Udio klikova u prikazima (CTR) narastao je s 3,8 % na 5,0 %. Zaostatak za prošlom godinom smanjio se s 13 % u rujnu na 3 % u studenom. Ahrefsova procjena još je niža nego lani: 52.191 naspram 65.701 posjeta (−21 %).
 
-![Snimka zaslona Search Consolea s klikovima i prikazima za 16 mjeseci](/blog/case-study-webshop-namjestaj-redizajn/search-console-16-mjeseci.png)
+![Snimka zaslona Search Consolea s klikovima i prikazima za 16 mjeseci](/blog/case-study-namjestaj/search-console-16-mjeseci.png)
 
 *Google Search Console, zadnjih 16 mjeseci. Pad u drugoj polovici prosinca vidljiv je obje godine.*
 

@@ -1,5 +1,6 @@
 ---
 title: "Case study: kako je portal za osmrtnice u 15 mjeseci došao do 5 puta više klikova iz Googlea"
+metaTitle: "Case study: portal za osmrtnice, 5× više klikova"
 description: "Portal za osmrtnice izgubio je 70 % prometa. Uz redovit sadržaj i linkove klikovi iz Googlea narasli su sa 16.384 na 82.604 mjesečno. Što je radilo, a što nije."
 date: 2026-12-29
 category: case-study
@@ -43,7 +44,7 @@ Paralelno smo gradili linkove. Prema Ahrefsu je broj domena koje vode na portal 
 
 Rast je došao u dva vala. Od rujna 2025. do srpnja 2026. klikovi su narasli s 16.384 na 41.678. U kolovozu i rujnu su pali, a od listopada ponovno rastu: s 30.140 u rujnu na 70.473 u studenom 2026.
 
-![Snimka zaslona Search Consolea s klikovima i prikazima za 16 mjeseci](/blog/case-study-portal-osmrtnice-5x-klikova/search-console-16-mjeseci.png)
+![Snimka zaslona Search Consolea s klikovima i prikazima za 16 mjeseci](/blog/case-study-osmrtnice/search-console-16-mjeseci.png)
 
 *Google Search Console, zadnjih 16 mjeseci: 594 tisuće klikova i 20,3 milijuna prikaza.*
 
@@ -55,7 +56,7 @@ Najviše donose stranice s popisom umrlih po gradovima. U rujnu 2025. imale su 4
 
 Takva stranica odgovara na upit koji se ponavlja svaki dan, a svaka nova osmrtnica automatski je osvježi.
 
-![Snimka zaslona stranice Umrli Zagreb sa zamućenim imenima](/blog/case-study-portal-osmrtnice-5x-klikova/stranica-umrli-zagreb.png)
+![Snimka zaslona stranice Umrli Zagreb sa zamućenim imenima](/blog/case-study-osmrtnice/stranica-umrli-zagreb.png)
 
 *Primjer stranice grada. Podaci o preminulima su zamućeni.*
 

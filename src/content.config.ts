@@ -6,6 +6,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    // Kraći naslov za <title> i og:title kad je H1 predug (do ~50 znakova, dodaje se " | SERPRise").
+    metaTitle: z.string().max(60).optional(),
     description: z.string().max(170),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),

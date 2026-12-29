@@ -21,3 +21,14 @@ export const formatDate = (d: Date, lang: 'hr' | 'en' = 'hr') =>
 // Okvirno vrijeme čitanja (200 riječi u minuti).
 export const readingTime = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
 export const postMinutes = (post: Post) => post.data.minutes ?? readingTime(post.body);
+
+// Kategorije bloga: naziv, URL popisa i opis (stranica /blog/<kategorija>/).
+export const categories = {
+  'case-study': {
+    name: 'Case study',
+    url: '/blog/case-study/',
+    title: 'Case study: stvarni projekti, stvarne brojke',
+    description: 'Case studyji SERPRise: što smo radili na webovima klijenata i vlastitim projektima, s brojkama iz Search Consolea, Ahrefsa i GA4 i s onim što nije išlo po planu.',
+  },
+} as const;
+export type Category = keyof typeof categories;

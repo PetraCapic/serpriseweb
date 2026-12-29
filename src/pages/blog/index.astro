@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
-import { getPosts, formatDate, postMinutes, postUrl } from '../../lib/blog';
+import PostGrid from '../../components/blog/PostGrid.astro';
+import { getPosts, categories } from '../../lib/blog';
 import { site } from '../../lib/site';
 
 const posts = await getPosts();
@@ -35,18 +36,13 @@ const posts = await getPosts();
         posts.length === 0 ? (
           <p class="muted">Prvi članci stižu uskoro.</p>
         ) : (
-          <div class="grid posts">
-            {posts.map((p) => (
-              <a href={postUrl(p)} class="card card--link post">
-                {p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} loading="lazy" class="post__img" />}
-                <p class="muted post__meta">
-                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time> · {postMinutes(p)} min čitanja
-                </p>
-                <h2 class="post__title">{p.data.title}</h2>
-                <p>{p.data.description}</p>
-              </a>
-            ))}
-          </div>
+          <>
+            <nav class="cats" aria-label="Kategorije">
+              <a href="/blog/" class="cats__a is-on" aria-current="page">Svi članci</a>
+              {Object.values(categories).map((c) => <a href={c.url} class="cats__a">{c.name}</a>)}
+            </nav>
+            <PostGrid posts={posts} />
+          </>
         )
       }
     </div>
@@ -56,9 +52,7 @@ const posts = await getPosts();
 </Base>
 
 <style>
-  .posts { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-  .post { color: var(--text); text-decoration: none; display: flex; flex-direction: column; }
-  .post__img { border-radius: 10px; margin-bottom: 16px; aspect-ratio: 1200 / 630; object-fit: cover; width: 100%; }
-  .post__meta { font-size: 0.85rem; margin-bottom: 8px; }
-  .post__title { font-size: 1.3rem; margin-bottom: 0.4em; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .cats__a { padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 0.9rem; }
+  .cats__a.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
 </style>

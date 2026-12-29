@@ -2,6 +2,7 @@
 title: "Case study: kako je portal za osmrtnice ušao u odgovore ChatGPT-a"
 description: "Portal za osmrtnice crawlerima je slao praznu stranicu. Nakon tehničke promjene: do 604 klika dnevno iz Googleovih AI odgovora i 4,8 puta više klikova nego lani."
 date: 2026-11-01
+category: case-study
 translation: ai-visibility-case-study-obituaries
 updated: 2026-12-10
 image: /blog/case-study-ai-vidljivost-osmrtnice/naslovna.png

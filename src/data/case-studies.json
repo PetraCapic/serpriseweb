@@ -1,0 +1,1098 @@
+{
+ "osm-ahrefs": {
+  "type": "line",
+  "title": "Prije novog sadržaja portal je izgubio 70 % prometa",
+  "sub": "Ahrefs, procjena organskog prometa po mjesecima, siječanj 2024. – rujan 2025.",
+  "unit": "posjeta (procjena)",
+  "x": [
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09"
+  ],
+  "series": [
+   {
+    "name": "Organski promet (procjena)",
+    "values": [
+     27589,
+     21700,
+     23100,
+     21100,
+     20700,
+     19700,
+     20000,
+     19300,
+     16400,
+     13900,
+     9566,
+     11100,
+     12300,
+     14200,
+     16781,
+     16400,
+     15800,
+     14100,
+     12300,
+     10600,
+     8275
+    ],
+    "exact": [
+     0,
+     10,
+     14,
+     20
+    ],
+    "labels": [
+     0,
+     10,
+     14,
+     20
+    ]
+   }
+  ]
+ },
+ "osm-timeline": {
+  "type": "timeline",
+  "title": "Što smo objavljivali i kada",
+  "sub": "Kolovoz 2025. – prosinac 2026.",
+  "items": [
+   {
+    "when": "kolovoz 2025.",
+    "title": "Arhiva osmrtnica i groblja",
+    "text": "16.664 osmrtnice, 465 stranica groblja, 22 stranice pogrebnih poduzeća"
+   },
+   {
+    "when": "od rujna 2025.",
+    "title": "Nove osmrtnice svaki mjesec",
+    "text": "400 – 1.000 mjesečno, u studenom 2026. čak 1.815"
+   },
+   {
+    "when": "od srpnja 2025.",
+    "title": "Digitalni memorijali",
+    "text": "36 do rujna, još 89 do prosinca"
+   },
+   {
+    "when": "rujan – studeni 2025.",
+    "title": "Novi blog članci",
+    "text": "46 članaka (9, 10 i 27 po mjesecu)"
+   },
+   {
+    "when": "studeni 2026.",
+    "title": "Dva velika blog klastera",
+    "text": "sanjarica i uzrok smrti: gotovo 600 stranica"
+   },
+   {
+    "when": "listopad – prosinac 2026.",
+    "title": "Imenik tvrtki",
+    "text": "1.055 unosa"
+   }
+  ]
+ },
+ "osm-klikovi": {
+  "type": "bar",
+  "title": "Klikovi iz Googlea: s 16.384 na 82.604 mjesečno",
+  "sub": "Google Search Console, klikovi po mjesecima",
+  "unit": "klikova",
+  "note": "* prosinac 2026. do 27. 12.",
+  "partialLast": true,
+  "x": [
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "series": [
+   {
+    "name": "Klikovi",
+    "values": [
+     16384,
+     20604,
+     21918,
+     22122,
+     34166,
+     28509,
+     33927,
+     38661,
+     37121,
+     39998,
+     41678,
+     39107,
+     30140,
+     37509,
+     70473,
+     82604
+    ],
+    "exact": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "labels": [
+     0,
+     10,
+     12,
+     14,
+     15
+    ]
+   }
+  ],
+  "strong": [
+   14,
+   15
+  ]
+ },
+ "osm-tipovi": {
+  "type": "stack",
+  "title": "Stranice „umrli + grad“ nose najveći dio prometa",
+  "sub": "Google Search Console, klikovi po tipu stranice",
+  "unit": "klikova",
+  "note": "* prosinac 2026. do 27. 12. Udio je izračunat od ukupnih klikova u mjesecu.",
+  "partialLast": true,
+  "x": [
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "totals": [
+   16384,
+   20604,
+   21918,
+   22122,
+   34166,
+   28509,
+   33927,
+   38661,
+   37121,
+   39998,
+   41678,
+   39107,
+   30140,
+   37509,
+   70473,
+   82604
+  ],
+  "series": [
+   {
+    "name": "Umrli po gradovima",
+    "values": [
+     4909,
+     9161,
+     16047,
+     16684,
+     26704,
+     23404,
+     27883,
+     31220,
+     30095,
+     33371,
+     34462,
+     29937,
+     23589,
+     24131,
+     39598,
+     45334
+    ]
+   },
+   {
+    "name": "Osmrtnice, groblja i ostalo",
+    "values": [
+     3866,
+     3834,
+     2169,
+     2585,
+     3859,
+     2459,
+     3312,
+     4832,
+     4352,
+     4095,
+     5517,
+     7413,
+     5304,
+     10887,
+     20398,
+     14977
+    ]
+   },
+   {
+    "name": "Blog",
+    "values": [
+     5573,
+     5901,
+     2599,
+     1705,
+     1633,
+     1473,
+     1628,
+     1808,
+     1336,
+     1142,
+     1035,
+     1235,
+     848,
+     1049,
+     5609,
+     13034
+    ]
+   },
+   {
+    "name": "Sprovodi",
+    "values": [
+     2036,
+     1708,
+     1103,
+     1148,
+     1970,
+     1173,
+     1104,
+     801,
+     1338,
+     1390,
+     664,
+     522,
+     399,
+     1442,
+     4868,
+     9259
+    ]
+   }
+  ],
+  "exactAll": true
+ },
+ "mima-timeline": {
+  "type": "timeline",
+  "title": "Što se mijenjalo kod klijenta i što smo radili",
+  "sub": "Narančasto: odluka klijenta. Plavo: naš SEO rad.",
+  "items": [
+   {
+    "when": "srpanj 2023. – kolovoz 2024.",
+    "title": "Intenzivna faza linkova",
+    "text": "80 objava na portalima, 4 – 7 mjesečno",
+    "kind": "nas"
+   },
+   {
+    "when": "studeni 2024.",
+    "title": "Zatvorene sve poslovnice",
+    "text": "prodaja samo online, uskoro i manji asortiman",
+    "kind": "klijent"
+   },
+   {
+    "when": "od ožujka 2025.",
+    "title": "Novi, manji ritam",
+    "text": "2 linka mjesečno na najvažnije kategorije",
+    "kind": "nas"
+   },
+   {
+    "when": "od travnja 2026.",
+    "title": "Redoviti blog",
+    "text": "3 – 4 članka mjesečno, nakon razdoblja bez novih članaka",
+    "kind": "nas"
+   },
+   {
+    "when": "svibanj 2026.",
+    "title": "Novi web",
+    "text": "nova struktura URL-ova, kategorije redizajnirane prema našim uputama",
+    "kind": "klijent"
+   },
+   {
+    "when": "od srpnja 2026.",
+    "title": "Linkovi na nove URL-ove",
+    "text": "kutne garniture, ormari i druge kategorije",
+    "kind": "nas"
+   }
+  ]
+ },
+ "mima-ahrefs": {
+  "type": "line",
+  "title": "Promet nakon zatvaranja poslovnica i nakon redizajna",
+  "sub": "Ahrefs, procjena organskog prometa po mjesecima, siječanj 2023. – studeni 2026.",
+  "unit": "posjeta (procjena)",
+  "x": [
+   "2023-01",
+   "2023-02",
+   "2023-03",
+   "2023-04",
+   "2023-05",
+   "2023-06",
+   "2023-07",
+   "2023-08",
+   "2023-09",
+   "2023-10",
+   "2023-11",
+   "2023-12",
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "series": [
+   {
+    "name": "Organski promet (procjena)",
+    "values": [
+     57100,
+     57500,
+     57279,
+     51000,
+     45900,
+     41200,
+     39117,
+     45200,
+     50300,
+     54600,
+     64000,
+     53900,
+     67427,
+     64300,
+     61400,
+     60000,
+     61400,
+     52400,
+     50300,
+     57800,
+     88863,
+     72185,
+     44900,
+     26797,
+     29300,
+     30800,
+     33000,
+     30100,
+     30800,
+     27032,
+     31500,
+     36600,
+     45900,
+     54600,
+     65701,
+     65400,
+     64700,
+     64700,
+     55300,
+     43000,
+     30100,
+     21654,
+     30100,
+     41200,
+     45200,
+     50300,
+     52191
+    ],
+    "exact": [
+     2,
+     6,
+     12,
+     20,
+     21,
+     23,
+     29,
+     34,
+     41,
+     46
+    ],
+    "labels": [
+     6,
+     20,
+     23,
+     29,
+     34,
+     41,
+     46
+    ]
+   }
+  ],
+  "marks": [
+   {
+    "at": 22.5,
+    "text": "zatvorene poslovnice, manji asortiman",
+    "when": "studeni 2024."
+   },
+   {
+    "at": 40,
+    "text": "novi web, novi URL-ovi",
+    "when": "svibanj 2026."
+   }
+  ],
+  "sub2": {
+   "name": "Novi linkovi mjesečno",
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    6,
+    5,
+    6,
+    6,
+    5,
+    7,
+    5,
+    4,
+    6,
+    7,
+    5,
+    5,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "unit": "linkova"
+  },
+  "hideMobile": [
+   29
+  ]
+ },
+ "mima-klikovi": {
+  "type": "bar",
+  "title": "Od dna u lipnju do studenog 2026.: 2,7 puta više klikova",
+  "sub": "Google Search Console, klikovi po mjesecima",
+  "unit": "klikova",
+  "x": [
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "series": [
+   {
+    "name": "Klikovi",
+    "values": [
+     26900,
+     29700,
+     33201,
+     21300,
+     32539,
+     24300,
+     21900,
+     16255,
+     14100,
+     12028,
+     18900,
+     21000,
+     23400,
+     26700,
+     32342
+    ],
+    "exact": [
+     2,
+     4,
+     7,
+     9,
+     14
+    ],
+    "labels": [
+     2,
+     9,
+     14
+    ]
+   }
+  ],
+  "strong": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "marks": [
+   {
+    "at": 8.5,
+    "text": "novi web u drugoj polovici svibnja",
+    "when": "svibanj 2026."
+   }
+  ]
+ },
+ "mima-tipovi": {
+  "type": "stack",
+  "title": "Kategorije su iznad razine prije redizajna",
+  "sub": "Google Search Console, klikovi po tipu stranice. Kategorije uključuju stare i nove URL-ove.",
+  "unit": "klikova",
+  "x": [
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "totals": [
+   26900,
+   29700,
+   33201,
+   21300,
+   32539,
+   24300,
+   21900,
+   16255,
+   14100,
+   12028,
+   18900,
+   21000,
+   23400,
+   26700,
+   32342
+  ],
+  "series": [
+   {
+    "name": "Kategorije",
+    "values": [
+     15700,
+     17600,
+     19638,
+     12600,
+     20600,
+     14500,
+     13000,
+     8900,
+     7400,
+     6941,
+     12000,
+     13900,
+     16300,
+     18400,
+     22154
+    ],
+    "exact": [
+     2,
+     9,
+     14
+    ]
+   },
+   {
+    "name": "Naslovnica",
+    "values": [
+     4300,
+     4500,
+     5800,
+     3400,
+     5500,
+     4700,
+     4300,
+     3300,
+     3500,
+     3700,
+     5200,
+     4900,
+     4700,
+     5100,
+     5900
+    ],
+    "exact": []
+   },
+   {
+    "name": "Blog",
+    "values": [
+     4700,
+     4700,
+     4382,
+     3200,
+     3800,
+     3100,
+     2600,
+     2200,
+     1700,
+     900,
+     1300,
+     1100,
+     1100,
+     1300,
+     1244
+    ],
+    "exact": [
+     2,
+     14
+    ]
+   },
+   {
+    "name": "Proizvodi i ostalo",
+    "values": [
+     2200,
+     2900,
+     3381,
+     2100,
+     2639,
+     2000,
+     2000,
+     1855,
+     1500,
+     487,
+     400,
+     1100,
+     1300,
+     1900,
+     3044
+    ],
+    "exact": []
+   }
+  ],
+  "totalExact": [
+   2,
+   4,
+   7,
+   9,
+   14
+  ]
+ },
+ "gbd-timeline": {
+  "type": "timeline",
+  "title": "Kategorije smo mijenjali po sezoni",
+  "sub": "54 članka u 12 mjeseci, svibanj 2025. – travanj 2026.",
+  "items": [
+   {
+    "when": "svibanj – kolovoz 2025.",
+    "title": "Vrtne kućice",
+    "text": "20 članaka u glavnoj sezoni, npr. „garden sheds“ i „garden storage sheds“"
+   },
+   {
+    "when": "rujan – studeni 2025.",
+    "title": "Log cabine i vrtne sobe",
+    "text": "15 članaka za jesen, npr. „log cabins“ i „garden rooms“"
+   },
+   {
+    "when": "prosinac 2025.",
+    "title": "Vrtni uredi",
+    "text": "4 članka, npr. „garden offices“"
+   },
+   {
+    "when": "siječanj – veljača 2026.",
+    "title": "Vrtne kućice i log cabine",
+    "text": "8 članaka, npr. „garden storage sheds“ i „log cabins“"
+   },
+   {
+    "when": "ožujak – travanj 2026.",
+    "title": "Vrtni uredi, drvene i metalne kućice",
+    "text": "7 članaka, linkovi i na vodiče o dozvolama i porezu"
+   }
+  ]
+ },
+ "gbd-pozicije": {
+  "type": "dumbbell",
+  "title": "Glavni pojmovi skočili su među prva tri rezultata",
+  "sub": "Ahrefs, pozicija na Googleu u UK-u: 30. travnja 2025. (prije kampanje) i 15. rujna 2025.",
+  "rows": [
+   [
+    "garden sheds",
+    7,
+    2
+   ],
+   [
+    "garden shed",
+    10,
+    3
+   ],
+   [
+    "log cabin",
+    10,
+    2
+   ],
+   [
+    "garden offices",
+    6,
+    2
+   ],
+   [
+    "garden office",
+    4,
+    2
+   ]
+  ],
+  "from": "prije kampanje",
+  "to": "rujan 2025."
+ },
+ "gbd-kategorije": {
+  "type": "multiples",
+  "title": "Sve tri ciljane kategorije narasle su od svibnja do rujna 2025.",
+  "sub": "Ahrefs, procjena organskog prometa po mjesecima, siječanj 2024. – travanj 2026. Sivi stupci: broj naših članaka s linkom na tu kategoriju u mjesecu.",
+  "unit": "posjeta (procjena)",
+  "x": [
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04"
+  ],
+  "shadeFrom": 16,
+  "shadeLabel": "naša kampanja",
+  "panels": [
+   {
+    "name": "Vrtne kućice",
+    "values": [
+     13500,
+     12800,
+     15700,
+     19100,
+     17100,
+     17400,
+     11400,
+     13300,
+     14100,
+     13600,
+     11400,
+     11400,
+     8500,
+     8300,
+     13600,
+     14300,
+     10439,
+     9900,
+     15100,
+     16500,
+     16611,
+     14300,
+     13300,
+     9700,
+     9200,
+     8900,
+     9200,
+     8900
+    ],
+    "exact": [
+     16,
+     20
+    ],
+    "labels": [
+     16,
+     20
+    ],
+    "articles": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     5,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "name": "Log cabine",
+    "values": [
+     3900,
+     3200,
+     3200,
+     3200,
+     2600,
+     1100,
+     900,
+     1100,
+     2200,
+     1500,
+     1600,
+     2600,
+     3400,
+     10500,
+     6300,
+     5500,
+     4943,
+     4900,
+     8000,
+     14000,
+     16282,
+     9700,
+     5400,
+     3600,
+     1000,
+     800,
+     900,
+     1174
+    ],
+    "exact": [
+     16,
+     20,
+     27
+    ],
+    "labels": [
+     16,
+     20,
+     27
+    ],
+    "articles": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     2,
+     2,
+     2,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Vrtni uredi",
+    "values": [
+     13200,
+     13400,
+     10600,
+     14300,
+     17200,
+     15100,
+     14700,
+     13200,
+     10800,
+     12500,
+     14300,
+     12100,
+     17700,
+     18800,
+     19700,
+     20100,
+     19342,
+     18000,
+     25500,
+     36800,
+     37895,
+     31500,
+     25200,
+     18800,
+     17813,
+     26400,
+     28345,
+     28600
+    ],
+    "exact": [
+     16,
+     20,
+     24,
+     26
+    ],
+    "labels": [
+     16,
+     20,
+     24,
+     26
+    ],
+    "articles": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     2,
+     0
+    ],
+    "hideMobile": [
+     24
+    ]
+   }
+  ]
+ }
+}

@@ -4,6 +4,10 @@ import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import VodicCta from '../components/VodicCta.astro';
 import Clients from '../components/Clients.astro';
+import PostGrid from '../components/blog/PostGrid.astro';
+import { getPosts } from '../lib/blog';
+
+const caseStudies = (await getPosts()).filter((p) => p.data.category === 'case-study').slice(0, 3);
 
 const faq = [
   {
@@ -151,6 +155,20 @@ const faq = [
       </div>
     </div>
   </section>
+
+  {caseStudies.length > 0 && (
+    <section class="section" id="case-study">
+      <div class="container">
+        <span class="eyebrow">Case study</span>
+        <h2>Što smo radili i što se dogodilo s prometom</h2>
+        <p class="lead">Stvarne brojke iz Search Consolea, Ahrefsa i GA4, uključujući ono što nije išlo po planu.</p>
+        <div style="margin-top:32px">
+          <PostGrid posts={caseStudies} headingLevel={3} />
+        </div>
+        <p style="margin-top:24px"><a href="/blog/case-study/" class="btn btn--ghost">Svi case studyji</a></p>
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="container why">

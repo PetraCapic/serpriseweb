@@ -51,7 +51,8 @@ if (showToc) {
     else if (h.depth === 3 && withSubs && toc.length) toc[toc.length - 1].subs.push({ slug: h.slug, text: h.text });
   }
 }
-const { title, description, date, updated, author, image, imageAlt, dataset, about, hasPart, faq, sources, changes } = post.data;
+const { title, description, date, updated, author, image, imageAlt, imageMobile, note, dataset, about, hasPart, faq, sources, changes } = post.data;
+const tocFaq = Boolean(faq && !post.body?.includes(`## ${t.faq}`));
 const allPosts = hasPart ? await getPosts('all') : [];
 const parts = (hasPart ?? []).map((slug) => allPosts.find((p) => p.id === slug)).filter((p) => p !== undefined);
 const url = `${site.url}${postUrl(post)}`;
@@ -117,7 +118,7 @@ const schema = [
           isAccessibleForFree: true,
           datePublished: date.toISOString().slice(0, 10),
           dateModified: (updated ?? date).toISOString().slice(0, 10),
-          temporalCoverage: dataset.measured.toISOString().slice(0, 10),
+          temporalCoverage: [dataset.measuredFrom, dataset.measured].filter((d) => d !== undefined).map((d) => d.toISOString().slice(0, 10)).join('/'),
           spatialCoverage: { '@type': 'Place', name: 'Hrvatska' },
           measurementTechnique: dataset.method,
           creator: { '@id': `${site.url}/#organization` },
@@ -158,13 +159,16 @@ const schema = [
       <nav class="muted crumbs" aria-label={t.crumbs}><a href={t.blog}>Blog</a></nav>
       <h1>{title}</h1>
       <p class="muted article__meta">
-        {person?.profile ? <a href={person.profile} rel="author">{author}</a> : author} · {t.published} <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>{updated && <> · <strong class="article__upd">{t.updated}: <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></strong></>}{changes && <> (<a href={`#${t.changesId}`}>{t.changes}</a>)</>} · {readingTime(post.body)} {t.read}
+        {person?.profile ? <a href={person.profile} rel="author">{author}</a> : author} · {t.published} <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>{updated && <> · <strong class="article__upd">{t.updated}: <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></strong></>}{changes && !note && <> (<a href={`#${t.changesId}`}>{t.changes}</a>)</>} · {readingTime(post.body)} {t.read}
       </p>
-      {image && <img src={image} alt={imageAlt ?? ''} class="article__img" />}
+      {note && <p class="article__note">{note}{changes && <> <a href={`#${t.changesId}`}>{t.changes}</a></>}</p>}
+      {image && (imageMobile
+        ? <picture><source media="(max-width: 620px)" srcset={imageMobile} /><img src={image} alt={imageAlt ?? ''} class="article__img" /></picture>
+        : <img src={image} alt={imageAlt ?? ''} class="article__img" />)}
       {showToc && (
         <nav class="article__toc" aria-label={t.toc}>
           <details>
-            <summary>{t.toc} <span class="article__toc-n">({toc.length})</span></summary>
+            <summary>{t.toc} <span class="article__toc-n">({toc.length + Number(tocFaq) + Number(Boolean(changes)) + Number(Boolean(sources))})</span></summary>
             <ol>
               {toc.map((h) => (
                 <li>
@@ -176,7 +180,7 @@ const schema = [
                   )}
                 </li>
               ))}
-              {faq && !post.body?.includes(`## ${t.faq}`) && <li><a href={`#${isEn ? 'faq' : 'cesta-pitanja'}`}>{t.faq}</a></li>}
+              {tocFaq && <li><a href={`#${isEn ? 'faq' : 'cesta-pitanja'}`}>{t.faq}</a></li>}
               {changes && <li><a href={`#${t.changesId}`}>{t.changes}</a></li>}
               {sources && <li><a href={`#${isEn ? 'sources' : 'izvori'}`}>{t.sources}</a></li>}
             </ol>
@@ -272,6 +276,7 @@ const schema = [
   .crumbs { font-size: 0.9rem; margin-bottom: 12px; }
   .article__meta { font-size: 0.95rem; }
   .article__upd { font-weight: 600; color: var(--navy); }
+  .article__note { margin: 10px 0 0; padding: 8px 14px; border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: 0 8px 8px 0; font-size: 0.95rem; }
   .article__faq details { border-bottom: 1px solid var(--border); padding: 14px 0; }
   .article__faq summary { cursor: pointer; font-weight: 600; color: var(--navy); }
   .article__faq details p { margin: 10px 0 0; color: var(--muted); }

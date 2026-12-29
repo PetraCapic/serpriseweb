@@ -125,6 +125,8 @@ U dva testa, [45 odgovora o agencijama](/blog/chatgpt-citati-hrvatska/) i [12 od
 
 Za lokalnu uslugu (ordinacija, odvjetnik, restoran, servis) članak na regionalnom portalu vašeg grada zato često vrijedi više od članka na nacionalnom. U katalogu je 103 regionalna portala, od Istre do Slavonije.
 
+Da su portali kod kupovnih pitanja rijetki, pokazuje i veći test na 300 pitanja iz 15 tema. ChatGPT i Googleov AI zajedno naveli su neki od 335 portala u 9 % odgovora kod pitanja o kupnji i u 43 % kod tema koje se mijenjaju iz dana u dan (sam ChatGPT u 3 % i 32 %). Koliko je puta naveden svaki portal, piše na [ljestvici 335 portala u AI odgovorima](/blog/ai-vidljivost-hrvatskih-portala/).
+
 <div data-embed="portali-karta"></div>
 
 ## Mini katalog

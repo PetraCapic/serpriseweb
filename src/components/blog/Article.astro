@@ -25,8 +25,10 @@ import AiPortali from './AiPortali.astro';
 import Advent from './Advent.astro';
 import GscRegex from './GscRegex.astro';
 import PitchNovinara from './PitchNovinara.astro';
+import Statistike from './Statistike.astro';
 import Changes from './Changes.astro';
-import { getPosts, formatDate, readingTime, postUrl } from '../../lib/blog';
+import { getPosts, formatDate, postMinutes, postUrl } from '../../lib/blog';
+import statistics from '../../data/seo-statistics.json';
 import { site, team } from '../../lib/site';
 
 const { post } = Astro.props;
@@ -64,6 +66,9 @@ const hasTerms = Boolean(post.body?.includes('data-term="'));
 const hasGa4 = Boolean(post.body?.includes('data-embed="ga4-'));
 const { howto } = post.data;
 const hasCitati = Boolean(post.body?.includes('data-embed="citati-'));
+const hasStatistics = has('seo-statistics');
+// Izvori za schemu "citation". Stranica sa statistikama ima izvor uz svaku brojku, pa nema zaseban popis na dnu.
+const cited = sources ?? (hasStatistics ? statistics.citations : undefined);
 
 const schema = [
   {
@@ -92,7 +97,7 @@ const schema = [
         url: `${site.url}${postUrl(p)}`,
       })),
     }),
-    ...(sources && { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) }),
+    ...(cited && { citation: cited.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) }),
   },
   {
     '@context': 'https://schema.org',
@@ -119,7 +124,7 @@ const schema = [
           datePublished: date.toISOString().slice(0, 10),
           dateModified: (updated ?? date).toISOString().slice(0, 10),
           temporalCoverage: [dataset.measuredFrom, dataset.measured].filter((d) => d !== undefined).map((d) => d.toISOString().slice(0, 10)).join('/'),
-          spatialCoverage: { '@type': 'Place', name: 'Hrvatska' },
+          spatialCoverage: dataset.places ? dataset.places.map((name) => ({ '@type': 'Place', name })) : { '@type': 'Place', name: 'Hrvatska' },
           measurementTechnique: dataset.method,
           creator: { '@id': `${site.url}/#organization` },
           publisher: { '@id': `${site.url}/#organization` },
@@ -155,11 +160,11 @@ const schema = [
 
 <Base title={title} description={description} schema={schema} ogType="article" image={image} lang={lang} alternates={alternates}>
   <article class="section">
-    <div class="container prose article">
+    <div class="container prose article" style={hasStatistics ? 'max-width: 900px' : undefined}>
       <nav class="muted crumbs" aria-label={t.crumbs}><a href={t.blog}>Blog</a></nav>
       <h1>{title}</h1>
       <p class="muted article__meta">
-        {person?.profile ? <a href={person.profile} rel="author">{author}</a> : author} · {t.published} <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>{updated && <> · <strong class="article__upd">{t.updated}: <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></strong></>}{changes && !note && <> (<a href={`#${t.changesId}`}>{t.changes}</a>)</>} · {readingTime(post.body)} {t.read}
+        {person?.profile ? <a href={person.profile} rel="author">{author}</a> : author} · {t.published} <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>{updated && <> · <strong class="article__upd">{t.updated}: <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></strong></>}{changes && !note && <> (<a href={`#${t.changesId}`}>{t.changes}</a>)</>} · {postMinutes(post)} {t.read}
       </p>
       {note && <p class="article__note">{note}{changes && <> <a href={`#${t.changesId}`}>{t.changes}</a></>}</p>}
       {image && (imageMobile
@@ -207,6 +212,7 @@ const schema = [
       {post.body?.includes('data-embed="adv-') && <Advent />}
       {post.body?.includes('data-embed="rx-') && <GscRegex lang={lang} />}
       {post.body?.includes('data-embed="nv-') && <PitchNovinara lang={lang} />}
+      {hasStatistics && <Statistike />}
       {/* Vidljiv FAQ iz frontmattera, osim ako ga članak već ima u tekstu */}
       {faq && !post.body?.includes(`## ${t.faq}`) && (
         <section class="article__faq" id={isEn ? 'faq' : 'cesta-pitanja'}>

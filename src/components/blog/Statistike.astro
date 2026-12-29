@@ -1,0 +1,372 @@
+---
+// Stranica "SEO and digital PR statistics" (samo engleski). Sve brojke i rečenice dolaze iz src/data/seo-statistics.json,
+// a CSV-i za preuzimanje iz public/data/istrazivanja/. U Markdownu je označava <div data-embed="seo-statistics"></div>.
+// Stil je zaseban CSS koji učitava samo ova stranica, a svako pravilo počinje s #stats, pa ne može promijeniti druge članke.
+// Bez JavaScripta: tablice i svi blokovi su otvoreni, a gumbi i birači (klasa .jo) skriveni.
+import D from '../../data/seo-statistics.json';
+import Redci from './StatistikeRedci.astro';
+import css from './statistike.css?url';
+
+const nf = (n: number) => n.toLocaleString('en-US');
+const lines = D.lines as Record<string, { num: string; text: string; who: string; note: string; url: string; own?: boolean; more?: { before: string; label: string; url: string } }>;
+const pick = (ids: number[]) => ids.map((i) => ({ id: `n${i}`, ...lines[i] }));
+const ai = D.ai.map((r) => ({ ...r, own: true }));
+const { counts, sources: S, campaign: C, metrics, searches, calculator } = D;
+const fig = D.figures;
+
+// Karta
+const eu = Object.entries(D.countries) as [string, { n: string; v: Record<string, number[]> }][];
+const byCode = Object.fromEntries(eu);
+const five = metrics.slice(0, 5);
+const m0 = metrics[0];
+const shade = (v: number | undefined) => (v === undefined ? 'fx' : `f${m0.steps[m0.bins.filter((b) => v >= b).length]}`);
+const legend = m0.steps.map((s, i) => [s, i === 0 ? `under ${m0.bins[0]}%` : i === m0.bins.length ? `${m0.bins[i - 1]}% or more` : `${m0.bins[i - 1]} to ${m0.bins[i]}%`]);
+
+// 100 pretraga: točke za prvu državu, ostale crta skripta
+const s100 = Object.entries(searches);
+const de = searches.DE;
+const dots = de.d.flatMap((n, g) => Array<number>(n).fill(g));
+
+// Kampanja, dan po dan
+const marked = new Set([11, 15, 22, ...C.days.map((d) => d.day)]);
+const allDays = Array.from({ length: 17 }, (_, i) => i + 11);
+const daysText = `From 11 to 27 December 2026: ${C.days.map((d) => `${d.day} December, ${d.sites.length} news site${d.sites.length > 1 ? 's' : ''}`).join('; ')}.`;
+
+const chapterId = (k: number) => `q${k + 1}`;
+// Poveznice na naše vodiče, ispod poglavlja kojem pripadaju (redni broj poglavlja).
+const next: Record<number, { before: string; label: string; href: string; after: string }[]> = {
+  2: [
+    { before: 'To see where you stand, use our', label: '20-question check of whether ChatGPT mentions your company', href: '/en/blog/ai-visibility-check/', after: '.' },
+    { before: ' What decides which pages get cited is in our', label: 'guide to LLM visibility', href: '/en/blog/llm-visibility/', after: '.' },
+  ],
+  3: [{ before: 'Before you send one, read our guide on', label: 'how to write a media pitch', href: '/en/blog/how-to-write-a-media-pitch/', after: '.' }],
+  4: [{ before: 'If you plan an article in the media, see', label: "how a PR article ends up in ChatGPT's answer", href: '/en/blog/digital-pr-ai-visibility/', after: '.' }],
+};
+
+const data = '/data/istrazivanja';
+// Podaci za skriptu na stranici. "<" je zamijenjen da tekst ne može zatvoriti oznaku <script>.
+const client = JSON.stringify({ m: metrics, c: D.countries, s: searches, k: calculator.types, ty: D.siteTypes, fig, tl: D.copy, cond: D.companyNote }).replace(/</g, '\\u003c');
+---
+
+<link rel="stylesheet" href={css} />
+<div id="stats">
+  <script is:inline>document.getElementById('stats').classList.add('js')</script>
+
+  <p class="lead">{counts.kept} numbers that help business owners in the EU decide whether search, AI answers and media coverage are worth the money. New: we asked ChatGPT and Google's AI 20 buying questions in ten EU countries.</p>
+  <p>{counts.own} of the numbers are our own. For the other {counts.others} we went back to the team that measured them. Serprise is a Croatian agency that sells SEO, link building and digital PR, so check our numbers like anyone else's.</p>
+  <ul class="top">
+    {D.tiles.map((t) => (
+      <li class={t.tag ? 'own1' : undefined}>
+        <a href={t.href}>{t.tag && <span class="tag">{t.tag}</span>}<span class="b">{t.big}</span><small>{t.text}</small><em>{t.note}</em></a>
+        <button type="button" class="jo" data-copy={t.copy}>Copy with source</button>
+      </li>
+    ))}
+  </ul>
+  <p class="s">Red boxes are our own numbers. Blue boxes come from other teams.</p>
+
+  <nav aria-label="Contents">
+    <div>
+      <strong>Charts and tools</strong>
+      <ul>
+        <li><a href="#ai-sources">What AI cites when customers buy</a></li>
+        <li><a href="#your-country">Map: compare your country</a></li>
+        <li><a href="#searches">What happens to 100 searches</a></li>
+        <li><a href="#calculator">Calculator: clicks lost to AI</a></li>
+        <li><a href="#campaign">One campaign, day by day</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>What do you want to know?</strong>
+      <ol>{D.chapters.map((c, k) => <li><a href={`#${chapterId(k)}`}>{c.title}</a></li>)}</ol>
+    </div>
+  </nav>
+
+  <section class="own">
+    <h2 id="own">What did we measure ourselves?</h2>
+    <p>On 28 December 2026 we asked ChatGPT, Google AI Overviews and Google AI Mode the same 20 buying questions in ten EU countries, in the local language, twice. {nf(S.answers)} answers named at least one source. No client data is included.</p>
+
+    <div class="viz" id="ai-sources" data-num="own">
+      <h3>{fig.sources.title}</h3>
+      <p class="cp jo"><button type="button" class="c" data-copy="sources">Copy with source</button></p>
+      <p class="sub">The chart shows which types of sites the answers named as their sources. We asked, for example, which robot vacuum to buy, which accountant to hire and which plumber to call.</p>
+      <table class="bars">
+        <caption class="vh">Share of cited websites by type of site, in percent of all citations in each AI tool</caption>
+        <thead>
+          <tr><th scope="col"><span class="vh">Type of site</span></th>{S.tools.map((t) => <th scope="col">{t.name}<small>{nf(t.citations)} citations</small></th>)}</tr>
+        </thead>
+        <tbody>
+          {S.rows.map((r, j) => (
+            <tr class={j === 0 ? 'hot' : undefined}>
+              <th scope="row">{r.name}{r.desc && <small>{r.desc}</small>}</th>
+              {r.share.map((v, i) => <td><div class="bw"><i style={`--v:${v.toFixed(1)}`}></i><b>{r.label[i].replace('under ', '<')}</b></div></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="s defs">{S.rows.slice(1).filter((r) => r.desc).map((r) => <><b>{r.name}</b>: {r.desc}.{' '}</>)}</p>
+      <p class="s src">{S.cited}. AI Overviews are the AI answers in Google's results. AI Mode is Google's separate AI search.</p>
+      <div class="tb">
+        <button type="button" class="bt jo" data-png="sources">Download PNG</button>
+        <a class="bt" download href={`${data}/serprise-ai-sources-ten-countries-2026.csv`}>Results (CSV)</a>
+        <a class="bt" download href={`${data}/serprise-ai-sources-questions-2026.csv`}>All 200 questions (CSV)</a>
+        <span class="fr">Free to use with a link to this page</span>
+      </div>
+      <div class="lim">
+        <strong>What this chart does not show</strong>
+        <ul>
+          <li>A source is not a recommendation. It does not mean a visit or a sale either.</li>
+          <li>It covers 20 buying questions on one day between Christmas and New Year, not all AI answers and not the whole EU.</li>
+          <li>With other questions like these, the share of companies could be {S.ranges[0][0]}% to {S.ranges[0][1]}% in ChatGPT, {S.ranges[1][0]}% to {S.ranges[1][1]}% in AI Overviews and {S.ranges[2][0]}% to {S.ranges[2][1]}% in AI Mode.</li>
+        </ul>
+      </div>
+      <div class="sep" id="ai-country">
+        <h4>What do AI answers cite in your country?</h4>
+        <p class="cp jo"><button type="button" class="c" data-copy="country">Copy with source</button></p>
+        <div class="pick jo"><div><label for="asel">Country</label><select id="asel">{S.countries.map((c) => <option value={eu.find(([, e]) => e.n === c.name)![0]}>{c.name}</option>)}</select></div></div>
+        <div id="aout" class="jo"></div>
+        <p class="s more-s">The most cited single sites are often not companies. Citations of companies are spread over {nf(S.companySites)} different sites, so few of them come up often.</p>
+        <details open>
+          <summary>All ten countries in a table</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Results by country">
+            <table class="t ten">
+              <caption class="vh">Results by country, average of the three AI tools</caption>
+              <thead><tr><th scope="col">Country</th><th scope="col">Sites from the same country</th><th scope="col">Likely range</th><th scope="col">Companies that sell</th><th scope="col">Answers with a source</th><th scope="col" class="tx">Most cited sites (answers)</th></tr></thead>
+              <tbody>
+                {S.countries.map((c) => (
+                  <tr><th scope="row">{c.name}</th><td>{c.home}%</td><td>{c.lo} to {c.hi}%</td><td>{c.companies}%</td><td>{c.answers}</td><td class="tx">{c.top.map(([d, n]) => `${d} (${n})`).join(', ')}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <script is:inline>document.currentScript.previousElementSibling.open=false</script>
+      </div>
+      <details open>
+        <summary>How we measured</summary>
+        <ul id="ai-method">
+          <li>The countries are Germany, France, Italy, Spain, Poland, the Netherlands, Sweden, Ireland, Croatia and Romania. The questions cover home products, business services, local services in the capital, software, and travel and finance.</li>
+          <li>We wrote the questions down before the first request. Native speakers did not check them, and they are not word for word the same in every language.</li>
+          <li>1,193 of 1,200 requests worked. We got 1,151 answers, and 1,052 of them named at least one source. A site counts once per answer.</li>
+          <li>AI models sorted {nf(S.sitesSorted)} sites by type. AI also checked the disputed ones and all news sites again, and about one in five of those pages could not be opened. A separate AI check of 80 random sites gave the same type for 76.</li>
+          <li>All figures were calculated a second time from the raw answers.</li>
+          <li>Which countries differ in how often news sites are cited depends on how we sort the sites, so we do not compare countries on this. The raw shares are in the CSV.</li>
+        </ul>
+      </details>
+      <script is:inline>document.currentScript.previousElementSibling.open=false</script>
+    </div>
+
+    <h3>Four results that matter most</h3>
+    <Redci rows={ai.slice(0, 4)} />
+    <details open class="more"><summary>Four more results from the same test</summary><Redci rows={ai.slice(4)} /></details>
+    <script is:inline>document.currentScript.previousElementSibling.open=false</script>
+  </section>
+
+  <section id="your-country">
+    <h2>How does your country compare?</h2>
+    <p class="ans">In all 27 EU countries, most companies with 10 or more employees have a website, and in {D.mostSearch} of 27 most people look up products and services online. Far fewer companies sell online or use AI for marketing. These surveys do not say how many people look for a company like yours.</p>
+    <div class="viz">
+      <h3 id="mt">{m0.title}</h3>
+      <p class="cp jo"><button type="button" class="c" data-copy="map">Copy map with source</button></p>
+      <p class="sub" id="mw">{m0.what}</p>
+      <p class="s jo hint">Pick your country from the list, or click it on the map. On a phone the list is easier for small countries.</p>
+      <div class="pick jo">
+        <div><label for="csel">Your country</label><select id="csel">{eu.map(([k, c]) => <option value={k}>{c.n}</option>)}</select></div>
+        <div><label for="msel">Show on the map</label><select id="msel">{metrics.map((m) => <option value={m.id}>{m.short.replace('products and services online', 'products online')}</option>)}</select></div>
+      </div>
+      <p class="now jo" id="now"></p>
+      <div class="eu2">
+        <div class="mapcol">
+          <div class="map">
+            <svg id="eumap" viewBox="0 0 1000 1010" role="img" aria-labelledby="mt">
+              <defs><pattern id="hx" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#fff" /><rect width="5" height="14" fill="#a2bace" /></pattern></defs>
+              <path class="ctx" d={D.map.context} />
+              {D.map.shapes.map((s) => {
+                const v = byCode[s.c].v[m0.id]?.[0];
+                const title = `${byCode[s.c].n}, ${v}%`;
+                return s.d
+                  ? <path class={`k ${shade(v)}`} data-c={s.c} d={s.d}><title>{title}</title></path>
+                  : <circle class={`k ${shade(v)}`} data-c={s.c} cx={s.x} cy={s.y} r="17"><title>{title}</title></circle>;
+              })}
+              <path id="sel" d="" />
+            </svg>
+            <div id="tip" class="tip" hidden></div>
+          </div>
+          <ul class="lg" id="mlg">{legend.map(([s, t]) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" class={`f${s}`} /></svg>{t}</li>)}</ul>
+          <p class="s src" id="ms">{m0.who}. <a href={m0.url} rel="noopener">Source</a>. Map: Serprise, borders from Natural Earth. Overseas regions and small islands are not drawn.</p>
+        </div>
+        <div class="cty jo" id="card"></div>
+      </div>
+      <div class="tb jo">
+        <button type="button" class="bt" data-copy="card">Copy country numbers</button>
+        <button type="button" class="bt" data-link="1">Copy link to this country</button>
+        <button type="button" class="bt" data-png="map">Download PNG</button>
+        <span class="fr">Free to use with a link to this page</span>
+      </div>
+      <details open>
+        <summary>All 27 countries in a table</summary>
+        <p class="s">{D.companyNote}</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Numbers for all EU countries">
+          <table class="t eu">
+            <caption class="vh">Five numbers for each EU country, 2026, in percent</caption>
+            <thead><tr><th scope="col">Country</th>{five.map((m) => <th scope="col" data-num="other">{m.short}</th>)}</tr></thead>
+            <tbody>
+              <tr><th scope="row">EU average</th>{five.map((m) => <td>{m.eu}%</td>)}</tr>
+              {eu.map(([k, c]) => (
+                <tr id={`country-${k.toLowerCase()}`}><th scope="row">{c.n}</th>{five.map((m) => <td>{c.v[m.id] ? `${c.v[m.id][0].toFixed(1)}%` : 'no figure'}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <script is:inline>document.currentScript.previousElementSibling.open=false</script>
+    </div>
+    <Redci rows={pick(D.mapLines)} />
+  </section>
+
+  {D.chapters.map((c, k) => (
+    <section>
+      <h2 id={chapterId(k)}>{c.title}</h2>
+      <p class="ans">{c.answer}</p>
+      <Redci rows={pick(c.lines)} />
+
+      {c.chart === 'searches' && (
+        <div class="viz" id="searches" data-num="other">
+          <h3>{fig.searches.title}</h3>
+          <p class="cp jo"><button type="button" class="c" data-copy="searches">Copy with source</button></p>
+          <div role="radiogroup" aria-label="Country" class="seg jo">{s100.map(([key, s]) => <label><input type="radio" name="sc" value={key} checked={key === 'DE'} />{s.n}</label>)}</div>
+          <div class="hun">
+            <div>
+              <svg id="dots" viewBox="0 0 400 400" role="img" aria-label={`Of 100 Google searches in Germany, ${de.v[0]} lead to a click to another website, ${de.v[1]} to a click to another Google service, ${de.v[2]} end without a click and ${de.v[3]} lead to a new search.`}>
+                {dots.map((g, i) => <circle class={`p${g}`} cx={20 + (i % 10) * 40} cy={20 + Math.floor(i / 10) * 40} r="13" />)}
+              </svg>
+            </div>
+            <div aria-live="polite">
+              <h4 class="h4" id="sh">100 Google searches in Germany</h4>
+              <p class="sub" id="sg">{de.y} of 100 searches get a click. {de.no} do not.</p>
+              <ul class="lg3" id="slg">{D.searchLabels.map((l, g) => <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle class={`p${g}`} cx="16" cy="16" r="12" /></svg><b>{de.v[g]}</b><span>{l}</span></li>)}</ul>
+            </div>
+          </div>
+          <p class="s src">{fig.searches.w}. <a href={D.searchUrl} rel="noopener">Source</a>. {D.searchNote} Each dot is one search. The dots are rounded so that they add up to 100. SparkToro's table and charts differ by 0.1 in places; we use the version that adds up. Searches in the Google app are not included. {D.searchFrance}</p>
+          <div class="tb"><button type="button" class="bt jo" data-png="searches">Download PNG</button><span class="fr">Free to use with a link to this page</span></div>
+          <details open>
+            <summary>All three countries in a table</summary>
+            <div class="scroll" tabindex="0" role="region" aria-label="100 Google searches in three countries">
+              <table class="t">
+                <caption class="vh">What happens to 100 Google searches in three countries</caption>
+                <thead><tr><th scope="col">Of 100 Google searches</th>{s100.map(([, s]) => <th scope="col">{s.n}</th>)}</tr></thead>
+                <tbody>
+                  {D.searchLabels.map((l, g) => <tr><th scope="row">{l}</th>{s100.map(([, s]) => <td>{s.v[g].toFixed(1)}</td>)}</tr>)}
+                  <tr><th scope="row">All searches without a click</th>{s100.map(([, s]) => <td>{s.no.toFixed(1)}</td>)}</tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <script is:inline>document.currentScript.previousElementSibling.open=false</script>
+        </div>
+      )}
+
+      {c.chart === 'calculator' && (
+        <div class="viz" id="calculator">
+          <h3>{calculator.title}</h3>
+          <p class="sub jo">Put in your own clicks and see what the same share would mean for you. You find the number in Google Search Console. Leave out searches for your company name.</p>
+          <div class="pick jo">
+            <div><label for="cl">Clicks from Google per month</label><input id="cl" type="text" inputmode="numeric" autocomplete="off" maxlength="16" value="1,000" /></div>
+            <div><label for="ct">Type of website</label><select id="ct">{calculator.types.map(([n], i) => <option value={i} selected={n === 'Business & Work'}>{n}</option>)}</select></div>
+          </div>
+          <div class="res jo"><output id="co" for="cl ct"></output></div>
+          <p class="cp jo"><button type="button" class="c" data-copy="calc">Copy result with source</button></p>
+          <p class="s src">SISTRIX, more than 100 million keywords, Germany, updated 2 April 2026. <a href={calculator.url} rel="noopener">Source</a>. SISTRIX sells SEO software. <span class="jo">The calculator works in your browser and sends nothing.</span></p>
+          <div class="lim">
+            <strong>This is an estimate for Germany</strong>
+            <ul>
+              <li>The source gives these shares only for Germany. For other countries this is just a rough guide.</li>
+              <li>The range is ours. The lower number takes the share from the clicks you have today. The higher one takes it from the clicks you would have without AI answers. SISTRIX does not say which one it means.</li>
+              <li>Single sites differ a lot. SISTRIX names one that loses 30.15% and one that loses 0.46%.</li>
+              <li>It covers AI Overviews only, and it counts clicks, not customers.</li>
+            </ul>
+          </div>
+          <details open>
+            <summary>All types of websites in a table</summary>
+            <div class="scroll" tabindex="0" role="region" aria-label="Clicks lost by type of website">
+              <table class="t">
+                <caption class="vh">Estimated clicks lost to AI answers per 1,000 monthly clicks, Germany</caption>
+                <thead><tr><th scope="col">Type of website</th><th scope="col">Share of clicks lost</th><th scope="col">Lost per 1,000 clicks</th></tr></thead>
+                <tbody>{calculator.types.map(([n, p], i) => <tr><th scope="row">{n}</th><td>{p}%</td><td>{calculator.lost[i]}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </details>
+          <script is:inline>document.currentScript.previousElementSibling.open=false</script>
+        </div>
+      )}
+
+      {c.chart === 'campaign' && (
+        <div class="viz" id="campaign" data-num="own">
+          <h3>246 first emails and about 120 <span class="nw">follow-ups</span> brought 12 news sites and 7 links</h3>
+          <p class="cp jo"><button type="button" class="c" data-copy="campaign">Copy with source</button></p>
+          <p class="sub">This is our own campaign for one study. The emails went to newsrooms and tourist boards in Croatia. It comes to about one news site for every 20 first emails. The earliest article we can date came out three days after the first emails.</p>
+          <ul class="fun">
+            <li><b>246</b><span>first emails, plus about 120 follow-ups</span></li>
+            <li class="ar" aria-hidden="true"></li>
+            <li class="rd"><b>12</b><span>news sites ran the study</span></li>
+            <li class="ar" aria-hidden="true"></li>
+            <li class="rd"><b>7</b><span>of them linked to it</span></li>
+          </ul>
+          <div class="tl" role="img" aria-label={daysText}>
+            {C.days.map((d) => <div class="d" style={`grid-column:${d.day - 10}`}>{d.sites.map((s) => <i class={s.link ? 'y' : undefined}></i>)}</div>)}
+            {allDays.map((d) => <div class:list={['x', marked.has(d) && 'e']} style={`grid-column:${d - 10}`}>{d}</div>)}
+            <div class="m m1">Study published</div>
+            <div class="m m2">First emails sent</div>
+          </div>
+          <ul class="lg">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="#ba2525" stroke="#ba2525" stroke-width="3" /></svg>links to the study</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="#fff" stroke="#ba2525" stroke-width="3" /></svg>names us without a link</li>
+          </ul>
+          <p class="s lg-s">Two sites and one link are not shown because we could not confirm the date.</p>
+          <details open>
+            <summary>Who wrote about it and when, with links</summary>
+            <ol class="days">
+              <li><b>11 Dec</b><span>We published <a href={C.study} rel="noopener">the study</a>, a comparison of 48 Croatian Christmas markets (in Croatian).</span></li>
+              <li><b>15 Dec</b><span>The first emails go out. The last ones follow on 22 December.</span></li>
+              {C.days.map((d) => (
+                <li><b>{d.day} Dec</b><span>{d.sites.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.name}</a>{s.link && ' (link)'}</>)}</span></li>
+              ))}
+              <li><b>No date</b><span>{C.undated.join(' and ')}. We could not confirm when they published it.</span></li>
+            </ol>
+          </details>
+          <script is:inline>document.currentScript.previousElementSibling.open=false</script>
+          <p class="s src">{C.who}. <a href={C.url} rel="noopener">Source</a>. One seasonal topic in one country, so it is not a promise for the next campaign. Three pairs of sites ran the same article. We opened ten of the 12 articles again on 28 December: six link to the study and four name us without a link. The seventh link is from our own records.</p>
+          <div class="tb"><button type="button" class="bt jo" data-png="campaign">Download PNG</button><span class="fr">Free to use with a link to this page</span></div>
+        </div>
+      )}
+
+      {next[k] && <p class="next">{next[k].map((n) => <>{n.before} <a href={n.href}>{n.label}</a>{n.after}</>)}</p>}
+    </section>
+  ))}
+
+  <section>
+    <h2 id="small">Smaller studies from Croatia</h2>
+    <p>We also ran four small studies between 30 October and 11 December 2026: 302 questions put to AI tools twice, 45 ChatGPT answers about agencies, 19 shopping searches and one autumn of Google Trends data.</p>
+    <details open class="more"><summary>Five numbers from these studies</summary><Redci rows={pick(D.smallLines)} /></details>
+    <script is:inline>document.currentScript.previousElementSibling.open=false</script>
+  </section>
+
+  <section>
+    <h2 id="how">How did we check these numbers?</h2>
+    <p>We collected {counts.total} numbers and kept {counts.kept}. The other {counts.rejected} were rejected: duplicates, data that says little about the EU, samples that are too small, comparisons that could be chance, and one of our own numbers that we could not recalculate. The figures behind the charts and the calculator are not counted.</p>
+    <p>When an article quoted a number, we went back to the team that measured it. Then every source was opened again and the number, its meaning, the date and the sample were compared with our line. If they did not match, the line was fixed or rejected. We preferred the last two years, public agencies, universities, trade bodies and large surveys.</p>
+    <p>AI tools helped us search, sort and compare. Many sources sell SEO, PR or web tools themselves, and that is written next to each of their numbers. If you find a mistake, <a href="/en/contact/">tell us</a> and we will correct the line.</p>
+    <p>You are free to use the numbers and the charts with a link to this page. For a number that someone else measured, name that team too. Our own ten-country data is under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a> licence.</p>
+    <div class="tb">
+      <a class="bt" download href={`${data}/seo-digital-pr-statistics-2026.csv`}>{counts.kept} numbers with sources (CSV)</a>
+      <a class="bt" download href={`${data}/seo-digital-pr-statistics-rejected-2026.csv`}>{counts.rejected} rejected numbers with reasons (CSV)</a>
+    </div>
+    <div class="sign"><p><strong>Jure Kljajić</strong><br />CEO and founder, <a href="/en/">serprise.agency</a><br />SERP RISE d.o.o.</p></div>
+  </section>
+
+  <div id="live" class="vh" aria-live="polite"></div>
+  <script is:inline type="application/json" id="stats-data" set:html={client} />
+</div>
+
+<script>
+  import './statistike.js';
+</script>

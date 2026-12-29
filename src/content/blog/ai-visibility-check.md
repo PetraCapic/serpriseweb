@@ -75,6 +75,8 @@ Note: we could not check the current ChatGPT interface live while writing this u
 
 This is our recommendation based on the research, not a number from it. SparkToro ran each question 60 to 100 times per tool ([Search Engine Journal](https://www.searchenginejournal.com/ai-recommendations-change-with-nearly-every-query-sparktoro/566242/)), which is unrealistic for a business.
 
+The cited websites change too. When we asked 20 buying questions in ten EU countries twice within the hour, half or fewer of the cited sites came back: 50% in ChatGPT, 46% in AI Overviews and 39% in AI Mode ([our SEO and digital PR statistics](/en/blog/seo-digital-pr-statistics/#ai-repeat)).
+
 **The Croatian market.** SparkToro found that answers are more stable in narrow categories with few options, for example cloud providers for SaaS or Volvo dealers in Los Angeles, and more scattered in broad categories such as science fiction ([SparkToro](https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/)). The Croatian market was not part of the research. Local services in Croatia often have few options per city, so we expect more stable answers than for global categories, but that is our assumption, not measured data.
 
 ## 20 questions by type

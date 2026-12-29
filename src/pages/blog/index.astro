@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
-import { getPosts, formatDate, readingTime, postUrl } from '../../lib/blog';
+import { getPosts, formatDate, postMinutes, postUrl } from '../../lib/blog';
 import { site } from '../../lib/site';
 
 const posts = await getPosts();
@@ -40,7 +40,7 @@ const posts = await getPosts();
               <a href={postUrl(p)} class="card card--link post">
                 {p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} loading="lazy" class="post__img" />}
                 <p class="muted post__meta">
-                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time> · {readingTime(p.body)} min čitanja
+                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time> · {postMinutes(p)} min čitanja
                 </p>
                 <h2 class="post__title">{p.data.title}</h2>
                 <p>{p.data.description}</p>

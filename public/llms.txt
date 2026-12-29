@@ -24,3 +24,4 @@
 - [Contact](https://serprise.agency/en/contact/)
 - [Google Search Console regex list](https://serprise.agency/en/blog/google-search-console-regex/): 54 tested filters with a free tester, including other languages
 - [How to write a media pitch](https://serprise.agency/en/blog/how-to-write-a-media-pitch/): what journalists say they want, a before-and-after example and a pitch checker
+- [SEO and digital PR statistics](https://serprise.agency/en/blog/seo-digital-pr-statistics/): 46 checked numbers with sources, a map of 27 EU countries and our own test of which websites AI answers cite in ten of them

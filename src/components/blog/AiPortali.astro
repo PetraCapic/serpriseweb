@@ -11,13 +11,14 @@
 import data from '../../data/ai-portali.json';
 import { site } from '../../lib/site';
 
-type P = { d: string; i?: string; n: number; t: number; k: string; s?: number; m?: (number | null)[]; mr?: number[]; a?: number[]; r?: number[]; q?: number[][]; x?: number[]; g?: number; f?: number[]; o?: string };
+type P = { d: string; i?: string; n: number; t: number; k: string; s?: number; m?: (number | null)[]; mr?: number[]; a?: number[]; r?: number[]; q?: number[][]; x?: number[]; g?: number; f?: number[]; o?: string; u?: [string, number][]; us?: number; e?: number };
 const L = data.portali as P[];
 const fmt = (n: number) => n.toLocaleString('hr-HR');
 const nOdg = data.odg.reduce((a, b) => a + b);
 const promet = new Map([...L].sort((a, b) => b.t - a.t).map((p, i) => [p.d, i + 1]));
-const mjesto = ([a, b]: (number | null)[]) => (b === null ? `od ${a}.` : a === b ? `${a}.` : `${a}.–${b}.`);
-const raspon = (p: P) => (p.m![1] === null ? `od ${p.mr![0]}.` : p.mr![0] === p.mr![1] ? `samo ${p.mr![0]}.` : mjesto(p.mr!));
+// Poredak po broju odgovora i vjerojatni raspon mjesta (95 %). Kad donja granica nije sigurna (HRT bez poddomena), piše „ili niže”.
+const poredak = (p: P) => 1 + L.filter((x) => x.n > p.n).length;
+const raspon = (p: P) => (p.m![1] === null ? `vjerojatno ${p.mr![0]}. ili niže` : p.mr![0] === p.mr![1] ? `sigurno ${p.mr![0]}.` : `vjerojatno ${p.mr![0]}.–\u2060${p.mr![1]}.`);
 // Teme portala: zbroj odgovora po temi iz popisa pitanja u kojima je naveden (svaki bit maske je jedan alat u jednom krugu).
 const bit = (m: number) => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
 const teme = (p: P) => {
@@ -25,13 +26,13 @@ const teme = (p: P) => {
   for (const [q, m] of p.q ?? []) { const t = data.pitanja[q][0] as number; c.set(t, (c.get(t) ?? 0) + bit(m)); }
   return [...c].sort((a, b) => b[1] - a[1]);
 };
-const S = L.filter((p) => p.m), M = L.filter((p) => p.n && !p.m), Z = L.filter((p) => !p.n);
+const S = L.filter((p) => p.m), M = L.filter((p) => p.n && !p.m), N = L.filter((p) => !p.n && p.x), Z = L.filter((p) => !p.n && !p.x);
 const max = L[0].n;
 
 // Raspon: uže i šire pravilo za prepoznavanje iste stranice u AI pregledu i na prvoj stranici Googlea (obje neovisne obrade).
 const GOOGLE = [[32, 38, 438], [29, 36, 438], [29, 35, 438], [24, 34, 437], [24, 31, 432], [22, 28, 422], [21, 27, 401], [20, 27, 345], [24, 28, 155]];
 const VRSTE = [
-  { l: 'Svježe teme', o: 'odgovor se mijenja iz dana u dan', v: 43, r: [32, 54], n: '93 od 215' },
+  { l: 'Svježe teme', o: 'odgovor se mijenja iz dana u dan', v: 43, r: [32, 55], n: '93 od 215' },
   { l: 'Stalna pitanja', o: 'upute, objašnjenja, recepti', v: 29, r: [25, 33], n: '319 od 1.095' },
   { l: 'Kupnja', o: 'što kupiti, koliko košta', v: 9, r: [5, 13], n: '25 od 283' },
 ];
@@ -42,6 +43,7 @@ const ALATI = [
 ];
 ---
 <section class="aip-card aip-lj" data-aip="ljestvica" id="aip-ljestvica" aria-label="Ljestvica 335 portala">
+  <p class="aip-lead aip-js" hidden>Upišite naziv ili odaberite temu i alat. Klik na portal otvara karticu s pitanjima u kojima je naveden i rečenicom za kopiranje.</p>
   <div class="aip-form aip-js" hidden>
     <label class="aip-sel">Portal<input type="search" data-q placeholder="npr. Jutarnji ili index.hr" autocomplete="off" /></label>
     <label class="aip-sel">Tema<select data-t><option value="">Sve teme</option>{data.teme.map((t, i) => <option value={i}>{t.n}</option>)}</select></label>
@@ -49,25 +51,27 @@ const ALATI = [
   <div class="aip-tabs aip-js" role="group" aria-label="Alat" hidden>
     {['Svi alati', 'ChatGPT', 'AI pregled', 'AI Mode'].map((l, i) => <button type="button" data-a={i - 1} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
   </div>
-  <p class="aip-count" data-info aria-live="polite">U koliko je od {fmt(nOdg)} AI odgovora portal naveden kao izvor. 300 pitanja, 28. i 29. prosinca 2026., poddomene zasebno.</p>
+  <p class="aip-count" data-info aria-live="polite">U koliko je od {fmt(nOdg)} AI odgovora portal naveden kao izvor (300 pitanja, 28. i 29. prosinca 2026., poddomene zasebno). Veliki broj je poredak po broju odgovora. Ispod njega je raspon u kojem bi portal vjerojatno bio s drugim, sličnim pitanjima (95 %).</p>
   <div class="aip-scroll">
     <table class="aip-t">
-      <thead><tr><th scope="col" data-h1>Mjesto</th><th scope="col">Portal</th><th scope="col">Odgovora</th><th scope="col" class="w">ChatGPT</th><th scope="col" class="w">AI pregled</th><th scope="col" class="w">AI Mode</th><th scope="col" class="w">Po prometu</th></tr></thead>
+      <thead><tr><th scope="col" class="m" data-h1>Mjesto</th><th scope="col">Portal</th><th scope="col" class="o">Odgovora</th><th scope="col" class="w">ChatGPT</th><th scope="col" class="w">AI pregled</th><th scope="col" class="w">AI Mode</th><th scope="col" class="w">Promet s Googlea</th></tr></thead>
       <tbody data-b>
         {S.map((p) => (
-          <tr data-d={p.d}><td>{mjesto(p.m!)}<small>{raspon(p)}</small></td><th scope="row">{p.i ?? p.d}<small>{teme(p).filter((x, i, a) => x[1] >= 5 && x[1] === a[0][1]).slice(0, 2).map((x) => data.teme[x[0]].n).join(', ')}</small></th><td><i style={`width:${Math.round((p.n / max) * 100)}%`}></i><b>{p.n}</b>{p.x && <small>{p.x[0]}–{p.x[1]}</small>}</td>{p.a!.map((v) => <td class="w">{v}</td>)}<td class="w">{promet.get(p.d)}.</td></tr>
+          <tr data-d={p.d}><td class="m">{poredak(p)}.<small>{raspon(p)}</small></td><th scope="row">{p.i ?? p.d}<small>{teme(p).filter((x, i, a) => x[1] >= 5 && x[1] === a[0][1]).slice(0, 2).map((x) => data.teme[x[0]].n).join(', ')}</small></th><td class="o"><i style={`--v:${(p.n / max).toFixed(3)}`}></i><b>{p.n}</b>{p.x && <small>{p.x[0]}–{p.x[1]}</small>}</td>{p.a!.map((v) => <td class="w">{v}</td>)}<td class="w">{promet.get(p.d)}.</td></tr>
         ))}
         <tr class="g"><th colspan="3">Premalo podataka za mjesto ({M.length} portala): manje od 10 odgovora ili manje od 5 pitanja</th><td class="w" colspan="4"></td></tr>
         {M.map((p) => (
-          <tr data-d={p.d}><td class="z">premalo podataka</td><th scope="row">{p.i ?? p.d}</th><td><i style={`width:${Math.round((p.n / max) * 100)}%`}></i><b>{p.n}</b>{p.x && <small>{p.x[0]}–{p.x[1]}</small>}</td>{p.a!.map((v) => <td class="w">{v}</td>)}<td class="w">{promet.get(p.d)}.</td></tr>
+          <tr data-d={p.d}><td class="m z">premalo podataka</td><th scope="row">{p.i ?? p.d}</th><td class="o"><i style={`--v:${(p.n / max).toFixed(3)}`}></i><b>{p.n}</b>{p.x && <small>{p.x[0]}–{p.x[1]}</small>}</td>{p.a!.map((v) => <td class="w">{v}</td>)}<td class="w">{promet.get(p.d)}.</td></tr>
         ))}
+        <tr class="g"><th colspan="3">Ne može se utvrditi ({N.length} portala): Google ih možda skriva iza zajedničkog naziva kuće</th><td class="w" colspan="4"></td></tr>
+        {N.map((p) => <tr data-d={p.d}><td class="m z">ne može se utvrditi</td><th scope="row">{p.i ?? p.d}</th><td class="o"><b>{p.x![0]}–{p.x![1]}</b></td><td class="w" colspan="3"></td><td class="w">{promet.get(p.d)}.</td></tr>)}
         <tr class="g"><th colspan="3">Nije naveden ni u jednom odgovoru ({Z.length} portala)</th><td class="w" colspan="4"></td></tr>
-        {Z.map((p) => <tr data-d={p.d}><td class="z">nije naveden</td><th scope="row">{p.i ?? p.d}</th><td><b>0</b></td><td class="w" colspan="3"></td><td class="w">{promet.get(p.d)}.</td></tr>)}
+        {Z.map((p) => <tr data-d={p.d}><td class="m z">nije naveden</td><th scope="row">{p.i ?? p.d}</th><td class="o"><b>0</b></td><td class="w" colspan="3"></td><td class="w">{promet.get(p.d)}.</td></tr>)}
       </tbody>
     </table>
   </div>
   <button type="button" class="aip-btn aip-js" data-more hidden></button>
-  <p class="aip-note">Sitno ispod mjesta je 95 % raspon. Sitno uz broj odgovora: najmanje i najviše, jer Google dio stranica HRT-a, 24sata i Večernjeg označava samo zajedničkim nazivom. Promet: Ahrefsova procjena, listopad 2026.</p>
+  <p class="aip-note">Dva broja uz odgovore, npr. 23–40, znače najmanje i najviše: Google dio stranica HRT-a, 24sata, Večernjeg i Storyja označava samo zajedničkim nazivom, pa ne vidimo poddomenu. Zato se i portalima u blizini mjesto može pomaknuti za jedno ili dva, što piše u njihovoj kartici. Promet je organski promet iz Googlea, Ahrefsova procjena, listopad 2026.</p>
 </section>
 
 <section class="aip-card" data-aip="google">
@@ -96,12 +100,12 @@ const ALATI = [
   <ul class="aip-r">
     {[...data.vrste].sort((a, b) => (b[1] as number) - (a[1] as number)).map(([l, v, a, b]) => <li class:list={[{ on: String(l).includes('335') }]} title={`${l}: oko ${v} %, raspon ${a}–${b} %`}><span>{String(l).replace(/ \(.*/, '').replace('Mediji i portali s popisa 335', '335 portala s popisa')}</span><span class="aip-tr"><i style={`width:${(v as number) * 4}%`}></i></span><b>{v} %</b></li>)}
   </ul>
-  <p class="aip-note">Os ide od 0 do 25 %. Točno je prebrojan samo udio 335 portala. Ostale vrste razvrstao je AI, dio na uzorku, pa su postoci približni.</p>
+  <p class="aip-note">Os ide od 0 do 25 %. Udio 335 portala prebrojan je točno (793 od 5.483 navoda). Većinu ostalih izvora po vrstama je razvrstao AI, dio na uzorku, pa su ti postoci približni.</p>
 </section>
 
 <section class="aip-card" data-aip="pitanja" id="aip-pitanja">
   <h3 class="aip-title">Pretražite 602 pitanja i vidite koga je AI naveo</h3>
-  <p class="aip-lead">Upišite riječ (npr. „mirovina”, „krumpir”) ili odaberite portal.</p>
+  <p class="aip-lead">Upišite riječ (npr. „mirovina” ili „krumpir”) ili odaberite portal. Pretraga hvata i većinu padeža.</p>
   <div class="aip-form">
     <label class="aip-sel">Riječ<input type="search" data-q placeholder="npr. krumpir" /></label>
     <label class="aip-sel">Tema<select data-qt><option value="">Sve teme</option>{data.teme.map((t, i) => <option value={i}>{t.n}</option>)}</select></label>
@@ -113,7 +117,7 @@ const ALATI = [
   <button type="button" class="aip-btn" data-qmore hidden>Prikaži još</button>
 </section>
 
-<section class="aip-card" data-aip="robots">
+<section class="aip-card" data-aip="robots" id="aip-robots">
   <h3 class="aip-title">Koje AI crawlere vaš robots.txt blokira?</h3>
   <p class="aip-lead">Zalijepite sadržaj datoteke vasportal.hr/robots.txt. Provjera radi u vašem pregledniku, ništa se ne šalje.</p>
   <textarea class="aip-ta" data-rin rows="5" aria-label="Sadržaj robots.txt" placeholder="User-agent: *&#10;Disallow: /admin/"></textarea>
@@ -147,29 +151,39 @@ const ALATI = [
     const ime = (p) => p.i || p.d, bit = (m) => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
     const tr = Object.fromEntries([...L].sort((a, b) => b.t - a.t).map((p, i) => [p.d, i + 1]));
     const jed = (n) => n % 10 === 1 && n % 100 !== 11, u = (n) => `${fmt(n)} ${jed(n) ? 'odgovoru' : 'odgovora'}`;
-    const mj = ([a, b]) => (b === null ? `od ${a}.` : a === b ? `${a}.` : `${a}.–${b}.`);
-    const od = (a, b) => (a === b ? `samo ${a}. mjesto` : `od ${a}. do ${b}. mjesta`);
+    const mj = ([a, b]) => (a === b ? `${a}.` : `${a}.–\u2060${b}.`), pk = (p) => 1 + L.filter((x) => x.n > p.n).length;
+    const od = (a, b) => (a === b ? `sigurno ${a}. mjesto` : `od ${a}. do ${b}. mjesta`);
+    const malo = (n) => n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14), tis = (n) => `${n} ${jed(n) ? 'tisuću' : malo(n) ? 'tisuće' : 'tisuća'}`;
+    const nab = (x) => (x.length < 2 ? x.join('') : `${x.slice(0, -1).join(', ')} i ${x.at(-1)}`);
+    // Skupina portala u drugom padežu: oblik uz 2, 3 i 4, pa oblik uz ostale brojeve.
+    const SK = { vijesti: ['nacionalna portala', 'nacionalnih portala'], regija: ['regionalna i lokalna portala', 'regionalnih i lokalnih portala'], lifestyle: ['lifestyle portala'], zdravlje: ['portala o zdravlju i ljepoti'], roditelji: ['portala za roditelje'], sport: ['sportska portala', 'sportskih portala'], tech: ['portala o tehnologiji i autima'], biznis: ['poslovna portala', 'poslovnih portala'], gastro: ['portala o hrani'], putovanja: ['portala o putovanjima'], dom: ['portala o domu i vrtu'], edu: ['portala o obrazovanju i kulturi'], ostalo: ['ostalih portala'] };
+    const TK = { vijesti: 'aktualno', regija: 'aktualno', lifestyle: 'lifestyle i slavni', zdravlje: 'zdravlje', roditelji: 'zdravlje', sport: 'sport', tech: 'tech i auto', biznis: 'financije i mirovine', gastro: 'recepti', putovanja: 'putovanja', dom: 'dom i vrt', edu: 'povijest i obrazovanje', ostalo: 'korisno' };
     const naz = (p) => (p.i && norm(p.i).replace(/[^a-z0-9]/g, '') !== norm(p.d).replace(/[^a-z0-9]/g, '') ? `${p.i} (${p.d})` : ime(p));
     const body = $(lj, '[data-b]'), info = $(lj, '[data-info]'), more = $(lj, '[data-more]'), h1 = $(lj, '[data-h1]'), q = $(lj, '[data-q]'), ts = $(lj, '[data-t]'), ab = $$(lj, '[data-a]');
     const svi = [...body.children], info0 = info.textContent;
     let t = '', a = -1, stup = 0, otvoren = '';
     // Na mobitelu su vidljiva 3 stupca, pa kartica mora obuhvatiti samo njih.
-    const uski = matchMedia('(max-width: 620px)');
-    uski.addEventListener('change', () => { const c = $(body, '.aip-kr > td'); if (c) c.colSpan = uski.matches ? 3 : 7; });
+    const uski = matchMedia('(max-width: 620px)'), sirina = () => (uski.matches ? 3 : 7) - (t === '' && a < 0 ? 0 : 1);
+    uski.addEventListener('change', () => { const c = $(body, '.aip-kr > td'); if (c) c.colSpan = sirina(); });
     lj.classList.add('is-js');
     $$(lj, '.aip-js').forEach((e) => (e.hidden = false));
     const gumb = (r) => { const h = $(r, 'th[scope=row]'); if (h && !$(h, 'button')) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.append(...[...h.childNodes].filter((n) => n.nodeType === 3)); h.prepend(b); } };
     svi.forEach(gumb);
 
-    // Rečenica za kopiranje: samo ono što ljestvica podnosi (raspon, alat, premalo podataka).
+    // Rečenica za kopiranje: samo ono što ljestvica podnosi. Mjesto imaju portali s dovoljno podataka, ostali dobivaju skupinu i primjer pitanja.
+    const pitanja = (p) => [...(p.q || [])].sort((x, y) => bit(y[1]) - bit(x[1])).map(([i, m]) => [D.pitanja[i][1], m]);
+    const zbroj = (p) => ['24sata.hr', 'hrt.hr', 'vecernji.hr'].includes(p.d) && D.domene[p.o];
+    const nGpt = L.filter((p) => p.n && p.a[0]).length;
     const recenica = (p) => {
-      const kuca = ['24sata.hr', 'hrt.hr', 'vecernji.hr'].includes(p.d) && D.domene[p.o], sto = 'odgovora ChatGPT-a i Googleova AI-ja na 300 neutralno odabranih pitanja';
-      if (kuca) return `Portal ${ime(p)} sa svim poddomenama naveden je kao izvor u ${kuca.n} od ${fmt(N)} ${sto} i drži ${kuca.m[0]}. mjesto među 301 domenom (95 % raspon: ${od(kuca.m[1], kuca.m[2])}).`;
-      const min = !p.x ? '' : p.x[0] === p.n ? 'najmanje ' : 'najviše ';
-      let s = `Portal ${naz(p)} naveden je kao izvor u ${min}${p.n} od ${fmt(N)} ${sto}`;
-      s += p.m ? `, što je ${mj(p.m)} mjesto među 335 portala (95 % raspon: ${od(...p.mr)}).` : '. To je premalo podataka za mjesto na ljestvici.';
-      if (!p.a[0]) s += ' Svi su navodi iz Googleovih alata, ChatGPT ga na tim pitanjima nije naveo.';
-      return s;
+      const kuca = zbroj(p), sto = 'odgovora ChatGPT-a i Googleova AI-ja na 300 neutralno odabranih pitanja';
+      if (kuca) return `Portal ${ime(p)} sa svim poddomenama naveden je kao izvor u ${kuca.n} od ${fmt(N)} ${sto} i ${kuca.e ? 'dijeli' : 'drži'} ${kuca.m[0]}. mjesto među 301 domenom (95 % raspon: ${od(kuca.m[1], kuca.m[2])}).`;
+      if (p.m) {
+        const min = !p.x ? '' : p.x[0] === p.n ? 'najmanje ' : 'najviše ', pod = p.u ? `, uključujući ${nab(p.u.map((x) => x[0]))},` : '';
+        return `Portal ${naz(p)}${pod} naveden je kao izvor u ${min}${p.n} od ${fmt(N)} ${sto}${p.e ? ' i dijeli' : ', što je'} ${mj(p.m).replace('\u2060', '')} mjesto među 335 portala kad se ${p.u ? 'ostale ' : ''}poddomene broje zasebno (95 % raspon: ${od(...p.mr)}).${p.a[0] ? '' : ' Svi su navodi iz Googleovih alata.'}`;
+      }
+      const g = L.filter((x) => x.k === p.k), k = g.filter((x) => x.n).length, ob = SK[p.k];
+      const skup = `${g.some((x) => !x.n && x.x) ? 'najmanje ' : ''}${k} ${malo(k) ? ob[0] : ob.at(-1)}`;
+      return `Portal ${naz(p)} jedan je od ${skup} (od ${g.length} na popisu) koje su ChatGPT ili Googleov AI naveli kao izvor na 300 neutralno odabranih pitanja, npr. na pitanje „${pitanja(p)[0][0]}”. ${p.a[0] ? `Ujedno je jedan od ${nGpt} portala s popisa od 335 koje je naveo ChatGPT.` : 'Naveo ga je Googleov AI.'}`;
     };
     const kopiraj = async (btn, txt) => {
       const l = btn.textContent;
@@ -184,21 +198,28 @@ const ALATI = [
       const dm = p.o && D.domene[p.o], link = `${URL_}?portal=${p.d}`, stat = (h, v, s) => `<div><dt>${h}</dt><dd>${v}<small>${s}</small></dd></div>`;
       const c = {}; (p.q || []).forEach(([i, m]) => { const k = D.pitanja[i][0]; c[k] = (c[k] || 0) + bit(m); });
       const tm = Object.entries(c).sort((x, y) => y[1] - x[1]);
-      const red = [];
-      if (p.x) red.push(`Google dio stranica ove kuće označava samo zajedničkim nazivom. Sigurno je naveden u ${p.x[0]}, a najviše u ${u(p.x[1])}.`);
-      if (dm && dm.n > p.n) red.push(`Sve poddomene domene ${p.o} zajedno: ${dm.n} od ${fmt(N)} odgovora${dm.m ? `, ${dm.m[0]}. mjesto među 301 domenom (raspon: ${od(dm.m[1], dm.m[2])})` : ''}.`);
+      const red = [], kuca = zbroj(p), qn = (p.q || []).length;
+      if (!p.n && p.x) red.push(`Google dio stranica ove kuće označava samo zajedničkim nazivom, pa ne znamo pripada li koja ovom portalu. Broj odgovora zato može biti od ${p.x[0]} do ${p.x[1]}.`);
+      else if (p.x) red.push(`Google dio stranica ove kuće označava samo zajedničkim nazivom. Sigurno je naveden u ${p.x[0]}, a najviše u ${u(p.x[1])}.`);
+      if (!p.n && !p.x) red.push('Nula znači da portala nema u izvorima na ovih 300 pitanja. Na drugima može biti drukčije.');
+      if (p.n && !p.m) red.push(p.n < 10 ? 'Premalo podataka za mjesto: manje od 10 odgovora.' : `Premalo podataka za mjesto: ${u(p.n)}, ali iz samo ${qn} pitanja. Za mjesto ih treba najmanje 5.`);
+      if (p.m && p.m[1] === null) red.push(`Bez stranica koje Google označava samo s „${esc(ime(p))}” ne bi imao dovoljno podataka za mjesto.`);
+      else if (p.m && p.m[0] !== p.m[1]) red.push(`Mjesto je ${p.m[1] - p.m[0] > 1 ? `od ${p.m[0]}. do ${p.m[1]}.` : `${p.m[0]}. ili ${p.m[1]}.`}, ovisno o tome kojoj se poddomeni pripišu stranice HRT-a, 24sata i Večernjeg koje Google označava zajedničkim nazivom.`);
+      if (p.u) red.push(`U broj ${p.u.length > 1 ? 'ulaze i poddomene koje nisu' : 'ulazi i poddomena koja nije'} zasebno na popisu: ${nab(p.u.map(([h, n]) => `${h} (${n})`))}.${p.us && !p.x ? ` Sama adresa ${p.d} navedena je u ${u(p.us)}.` : ''}`);
+      if (p.d === 'index.hr') red.push(`Kad se zbroje sve poddomene, ispred njega je dnevnik.hr (${D.domene['dnevnik.hr'].n} prema ${p.n}), ali razlika nije sigurna.`);
+      if (dm && dm.n > p.n) red.push(`Sve poddomene domene ${p.o} zajedno: ${dm.n} od ${fmt(N)} odgovora${!dm.m ? '' : p.o === 'dnevnik.hr' ? `, 1.–2. mjesto među 301 domenom. Razlika prema domeni index.hr (${BY['index.hr'].n}) nije sigurna` : `, ${dm.e ? 'dijeli ' : ''}${dm.m[0]}. mjesto među 301 domenom (raspon: ${od(dm.m[1], dm.m[2])})`}.`);
       if (p.f) red.push(`Na prvoj stranici Googlea bio je u ${p.f[0]} ${jed(p.f[0]) ? 'pretrazi' : 'pretraga'} s AI pregledom. AI pregled ga je naveo u ${p.f[1]}.`);
-      if (p.g) red.push(`ChatGPT je dohvatio njegove stranice u ${u(p.g)}, ${p.a[0] ? `a naveo ih u ${p.a[0]}` : 'ali ih nije naveo'}.`);
+      if (p.g) red.push(`ChatGPT je dohvatio njegove stranice u ${u(p.g)}, ${p.a && p.a[0] ? `a naveo ih u ${p.a[0]}` : 'ali ih nije naveo'}.`);
       red.push(p.s ? `Na 302 stara pitanja (10. i 11. 12.): ${p.s} od ${fmt(D.odgStara)} odgovora. Ona su išla u prilog najvećim portalima, pa brojeve ne uspoređujte izravno.` : `Na 302 stara pitanja (10. i 11. 12.) nije naveden.`);
       const pit = [...(p.q || [])].sort((x, y) => bit(y[1]) - bit(x[1]));
       return `<div class="aip-k"><p class="aip-k__h"><b>${esc(ime(p))}</b> <span>${p.i && norm(p.i) !== p.d ? `${esc(p.d)} · ` : ''}${esc(D.kat[p.k])}</span></p><dl>${
-        stat('Mjesto', p.m ? mj(p.m) : '–', p.m ? `od 335, raspon: ${p.m[1] === null ? `od ${p.mr[0]}. mjesta naniže` : od(...p.mr)}` : p.n ? 'premalo podataka' : 'nije naveden')
-        + stat('Odgovora', p.n, `od ${fmt(N)}${p.n ? `, raspon ${p.r[0]}–${p.r[1]}` : ''}`)
-        + stat('Pitanja', (p.q || []).length, 'od 300')
-        + stat('Mjesto po prometu', `${tr[p.d]}.`, `oko ${p.t >= 1e6 ? `${(p.t / 1e6).toFixed(1).replace('.', ',')} mil.` : p.t >= 1e4 ? `${Math.round(p.t / 1e3)} tisuća` : fmt(p.t)} posjeta mjesečno`)}</dl>${
+        stat('Mjesto', p.m ? `${pk(p)}.` : '–', p.m ? `${p.e ? 'dijeli ga, ' : ''}od 335${kuca ? ', bez poddomena' : ''}; ${p.m[1] === null ? `vjerojatno ${p.mr[0]}. ili niže` : p.mr[0] === p.mr[1] ? `sigurno ${p.mr[0]}.` : `vjerojatno ${mj(p.mr)}`}` : p.n ? 'premalo podataka' : p.x ? 'ne može se utvrditi' : 'nije naveden')
+        + stat('Odgovora', !p.n && p.x ? `${p.x[0]}–${p.x[1]}` : p.n, `od ${fmt(N)}${p.n ? `, raspon ${p.r[0]}–${p.r[1]}` : ''}`)
+        + stat('Pitanja', !p.n && p.x ? '–' : qn, 'od 300')
+        + stat('Mjesto po prometu', `${tr[p.d]}.`, `oko ${p.t >= 1e6 ? `${(p.t / 1e6).toFixed(1).replace('.', ',')} mil.` : p.t >= 1e4 ? tis(Math.round(p.t / 1e3)) : fmt(p.t)} posjeta mjesečno iz Googlea (procjena Ahrefsa)`)}</dl>${
         p.n ? `<ul class="aip-r">${AL.map((l, i) => `<li><span>${l}</span><span class="aip-tr">${p.a[i] ? `<i style="width:${(p.a[i] / D.odg[i]) * 833}%"></i>` : ''}</span><b>${p.a[i]} <small>od ${D.odg[i]}</small></b></li>`).join('')}</ul><p class="aip-k__o"><small>Traka je udio u odgovorima tog alata, od 0 do 12 %.</small></p><p><b>Najčešće teme:</b> ${tm.slice(0, 3).map(([k, v]) => `${esc(D.teme[k].n)} (${v})`).join(', ')}</p>` : ''
       }<ul class="aip-k__l">${red.map((x) => `<li>${x}</li>`).join('')}</ul>${
-        pit.length ? `<details><summary>Pitanja u kojima je naveden (${pit.length})</summary><ul>${pit.map(([i, m]) => `<li>${esc(D.pitanja[i][1])} <small>${AL.map((l, k) => { const n = bit((m >> (2 * k)) & 3); return n ? `${l}${n === 2 ? ' u oba kruga' : ''}` : ''; }).filter(Boolean).join(', ')}</small></li>`).join('')}</ul></details><p class="aip-k__q" data-rec>${esc(recenica(p))}</p>` : ''
+        pit.length ? `<details><summary>Pitanja u kojima je naveden (${pit.length})</summary><ul>${pit.map(([i, m]) => `<li>${esc(D.pitanja[i][1])} <small>${AL.map((l, k) => { const n = bit((m >> (2 * k)) & 3); return n ? `${l}${n === 2 ? ' u oba kruga' : ''}` : ''; }).filter(Boolean).join(', ')}</small></li>`).join('')}</ul></details><p class="aip-k__t">${kuca ? 'Rečenica za kopiranje, sa svim poddomenama:' : 'Rečenica za kopiranje:'}</p><p class="aip-k__q" data-rec>${esc(recenica(p))}</p>` : `<p><b>Što dalje:</b> <a href="#aip-robots">provjerite blokira li vaš robots.txt AI crawlere</a> i <a href="#aip-ljestvica" data-kt="${D.teme.findIndex((x) => x.n === TK[p.k])}">pogledajte koga AI navodi u temi ${esc(TK[p.k])}</a>.</p>`
       }<div class="aip-row">${pit.length ? '<button type="button" class="aip-btn aip-btn--p" data-kr>Kopiraj rečenicu s izvorom</button>' : ''}<button type="button" class="aip-btn" data-kl>Kopiraj poveznicu</button><button type="button" class="aip-btn" data-kz>Zatvori</button></div></div>`;
     };
     const zatvori = () => { $$(body, '.aip-kr').forEach((x) => x.remove()); $$(body, '[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false')); otvoren = ''; };
@@ -206,7 +227,7 @@ const ALATI = [
     const otvori = (d) => {
       const r = $$(body, 'tr[data-d]').find((x) => x.dataset.d === d); if (!r) return;
       zatvori(); otvoren = d; $(r, 'button').setAttribute('aria-expanded', 'true');
-      const k = document.createElement('tr'), c = document.createElement('td'); k.className = 'aip-kr'; c.colSpan = uski.matches ? 3 : 7; c.innerHTML = kartica(BY[d]); k.append(c); r.after(k);
+      const k = document.createElement('tr'), c = document.createElement('td'); k.className = 'aip-kr'; c.colSpan = sirina(); c.innerHTML = kartica(BY[d]); k.append(c); r.after(k);
     };
 
     // Redci za odabranu temu ili alat, izračunati iz popisa pitanja.
@@ -216,24 +237,31 @@ const ALATI = [
       return { p, n, qn, v };
     }).filter((x) => x.n).sort((x, y) => y.n - x.n);
     const TEMA_ = { zdravlje: 'Jasno vodi Kreni zdravo, na novim i na starim pitanjima.', politika: 'Kad se zbroje sve poddomene, najčešći je HRT (20), a Index.hr ima 7. Na starim pitanjima to se nije vidjelo.' };
-    const ALAT_ = ['Neki od 335 portala naveden je u 55 od 600 odgovora ChatGPT-a (9 %). Najčešći je HRT kad se zbroje poddomene (21), ali prednost nije sigurna.', 'Neki od 335 portala naveden je u 219 od 446 AI pregleda (49 %). Prvi je Index.hr.', 'Neki od 335 portala naveden je u 175 od 600 odgovora AI Modea (29 %). Prvi je Index.hr.'];
+    const ALAT_ = ['Neki od 335 portala naveden je u 55 od 600 odgovora ChatGPT-a (9 %). Najčešći je HRT kad se zbroje poddomene (21), ali prednost nije sigurna.', 'Neki od 335 portala naveden je u 219 od 446 AI pregleda (49 %). Kad se poddomene broje zasebno, prvi je Index.hr (47). Kad se zbroje, ispred njega je dnevnik.hr (60), ali razlika nije sigurna.', 'Neki od 335 portala naveden je u 175 od 600 odgovora AI Modea (29 %). Kad se poddomene broje zasebno, prvi je Index.hr (39). Kad se zbroje, ispred njega je dnevnik.hr (50), ali razlika nije sigurna.'];
+    // Tko uz ovaj odabir ima dovoljno podataka (isti prag kao ljestvica). ChatGPT i AI Mode pokazuju adresu; AI pregled kod nekih kuća samo zajednički naziv.
+    const dosta = (f) => {
+      const x = f.filter(({ p, n, qn }) => n >= 10 && qn >= 5 && (a === 0 || a === 2 || !p.x || p.x[0] === p.n)).map((y) => ime(y.p));
+      return !x.length ? 'Nijedan portal uz ovaj odabir nema dovoljno podataka za usporedbu (barem 10 odgovora iz 5 pitanja).' : `Dovoljno podataka (barem 10 odgovora iz 5 pitanja) ${x.length === 1 ? `ima samo ${x[0]}` : x.length < 5 ? `imaju ${nab(x)}` : `ima ${x.length} portala`}.`;
+    };
+    const nS = L.filter((p) => p.m).length, nP = L.filter((p) => p.n && !p.m).length, KOR = [10, nS, nS + nP + 1, 1e4];
     const crtaj = () => {
       const bez = t === '' && a < 0, w = norm(q.value.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '')).replace(/[^a-z0-9]/g, '');
-      zatvori(); h1.textContent = bez ? 'Mjesto' : 'Pitanja';
-      let red;
+      zatvori(); h1.hidden = !bez;
+      let red, prazno = 'Portal nije na našem popisu od 335. Provjerite naziv ili upišite domenu.';
       if (bez) { red = svi; info.textContent = info0; }
       else {
         const f = filtar(), mx = f.length ? f[0].n : 1;
-        red = f.map(({ p, n, qn, v }) => { const r = document.createElement('tr'); r.dataset.d = p.d; r.innerHTML = `<td>${qn}${n < 10 || qn < 5 ? '<small>premalo podataka</small>' : ''}</td><th scope="row">${esc(ime(p))}</th><td><i style="width:${(n / mx) * 100}%"></i><b>${n}</b></td>${v.map((y) => `<td class="w">${y}</td>`).join('')}<td class="w">${tr[p.d]}.</td>`; gumb(r); return r; });
+        red = f.map(({ p, n, qn, v }) => { const r = document.createElement('tr'); r.dataset.d = p.d; r.innerHTML = `<th scope="row">${esc(ime(p))}</th><td class="o"><i style="--v:${(n / mx).toFixed(3)}"></i><b>${n}</b><small>iz ${qn} pitanja</small></td>${v.map((y) => `<td class="w">${y}</td>`).join('')}<td class="w">${tr[p.d]}.</td>`; gumb(r); return r; });
         const T = t !== '' && D.teme[t], nz = T && (a < 0 ? T.a[0] + T.a[1] + T.a[2] : T.a[a]);
-        info.textContent = T ? `Tema ${T.n}${a < 0 ? `: neki od 335 portala naveden je u ${T.p} od ${nz} odgovora (${Math.round((T.p / nz) * 100)} %, raspon ${T.od}–${T.do} %).` : `, ${AL[a]}: ${nz} ${jed(nz) ? 'odgovor' : 'odgovora'}.`} ${a < 0 ? TEMA_[T.n] || 'Nijedan portal nema sigurno vodstvo.' : 'Za jednu temu i jedan alat podataka je malo.'}` : ALAT_[a];
+        info.textContent = T ? `Tema ${T.n}${a < 0 ? `: neki od 335 portala naveden je u ${T.p} od ${nz} odgovora (${Math.round((T.p / nz) * 100)} %, raspon ${T.od}–${T.do} %).` : `, ${AL[a]}: ${nz} ${jed(nz) ? 'odgovor' : 'odgovora'}.`} ${a < 0 ? TEMA_[T.n] || 'Nijedan portal nema sigurno vodstvo.' : 'Za jednu temu i jedan alat podataka je malo.'} ${f.length ? dosta(f) : ''}` : `${ALAT_[a]} ${dosta(f)}`;
+        prazno = w ? 'Traženi portal nije naveden uz ovaj odabir. Vratite „Sve teme” i „Svi alati”.' : `${a < 0 ? 'AI' : AL[a]} u temi ${T.n} nije naveo nijedan od 335 portala (${nz} ${jed(nz) ? 'odgovor' : 'odgovora'}).`;
       }
       if (w) { red = red.filter((r) => r.dataset.d && (norm(ime(BY[r.dataset.d])) + '|' + norm(r.dataset.d)).replace(/[^a-z0-9|]/g, '').includes(w)); }
-      const kor = bez && !w ? [10, D.portali.filter((p) => p.m).length, D.portali.filter((p) => p.n).length + 1, 1e4] : [w ? 1e4 : 10, 1e4], k = Math.min(stup, kor.length - 1);
+      const kor = bez && !w ? KOR : [w ? 1e4 : 10, 1e4], k = Math.min(stup, kor.length - 1);
       body.replaceChildren(...red.slice(0, kor[k]));
-      if (!red.length) body.innerHTML = `<tr><td colspan="3" class="aip-muted">${w && !bez ? 'Traženi portal nije naveden uz ovaj odabir. Vratite „Sve teme” i „Svi alati”.' : 'Portal nije na našem popisu od 335. Provjerite naziv ili upišite domenu.'}</td></tr>`;
+      if (!red.length) body.innerHTML = `<tr><td colspan="3" class="aip-muted">${prazno}</td></tr>`;
       more.hidden = red.length <= kor[k];
-      more.textContent = bez ? ['Prikaži svih 19 portala s mjestom', 'Prikaži i 85 portala s premalo podataka', 'Prikaži i 231 portal koji nije naveden'][k] : `Prikaži svih ${red.length} portala`;
+      more.textContent = bez ? [`Prikaži svih ${nS} portala s mjestom`, `Prikaži i ${nP} portala s premalo podataka`, `Prikaži i ${L.length - nS - nP} ${jed(L.length - nS - nP) ? 'portal' : 'portala'} bez sigurnog navoda`][k] : `Prikaži svih ${red.length} portala`;
       if (w.length > 2) { const x = red.filter((r) => r.dataset.d), tocno = x.length === 1 ? x[0] : x.find((r) => [r.dataset.d.replace(/[^a-z0-9]/g, ''), norm(ime(BY[r.dataset.d])).replace(/[^a-z0-9]/g, '')].includes(w)); if (tocno) otvori(tocno.dataset.d); }
     };
     q.addEventListener('input', () => { stup = 0; crtaj(); });
@@ -241,7 +269,8 @@ const ALATI = [
     ab.forEach((b) => b.addEventListener('click', () => { a = +b.dataset.a; press(ab, b); stup = 0; crtaj(); }));
     more.addEventListener('click', () => { const d = otvoren; stup++; crtaj(); if (d) otvori(d); });
     body.addEventListener('click', (e) => {
-      const p = BY[otvoren], x = e.target.closest('button');
+      const p = BY[otvoren], x = e.target.closest('button'), v = e.target.closest('[data-kt]');
+      if (v) { e.preventDefault(); q.value = ''; t = ts.value = v.dataset.kt; stup = 0; crtaj(); url(''); lj.scrollIntoView({ block: 'start' }); ts.focus({ preventScroll: true }); return; }
       if (e.target.closest('.aip-kr')) {
         if (!x) return;
         if ('kr' in x.dataset) kopiraj(x, `${recenica(p)} Izvor: SERPRise, 29. 12. 2026., ${URL_}?portal=${p.d}`);
@@ -256,7 +285,7 @@ const ALATI = [
     const trazen = (new URLSearchParams(location.search).get('portal') || '').toLowerCase().replace(/^www\./, '');
     if (BY[trazen]) {
       const i = svi.findIndex((r) => r.dataset.d === trazen);
-      while ([10, 19, 105, 1e4][stup] <= i) stup++;
+      while (KOR[stup] <= i) stup++;
       crtaj(); otvori(trazen);
       const skok = () => $$(body, 'tr[data-d]').find((r) => r.dataset.d === trazen)?.scrollIntoView({ block: 'start', behavior: 'instant' });
       if (document.readyState === 'complete') skok(); else addEventListener('load', skok, { once: true });
@@ -264,14 +293,15 @@ const ALATI = [
   }
 
   // 2. Pretraživač pitanja (podaci se učitavaju kad dio dođe na ekran)
+  // Riječi dulje od četiri slova traže se bez završnog samoglasnika, pa „mirovina” nađe i „mirovinu” i „mirovine”.
   const pq = document.querySelector('[data-aip="pitanja"]');
   if (pq) {
     let Q = null, shown = 5;
     const EN = ['ChatGPT', 'AI pregled', 'AI Mode'];
     const draw = () => {
       if (!Q) return;
-      const w = norm($(pq, '[data-q]').value.trim()), t = $(pq, '[data-qt]').value, p = $(pq, '[data-qp]').value, s = $(pq, '[data-qs]').value;
-      const res = Q.q.filter((x) => (!s || (x[0] > 1000) === (s === 'n')) && (!t || x[1] === +t) && (!w || norm(x[2] + ' ' + x[3]).includes(w)) && (!p || x.slice(4).some((e) => e && e[0].includes(+p))));
+      const w = norm($(pq, '[data-q]').value.trim()).split(/\s+/).filter(Boolean).map((x) => (x.length > 4 ? x.replace(/[aeiou]$/, '') : x)), t = $(pq, '[data-qt]').value, p = $(pq, '[data-qp]').value, s = $(pq, '[data-qs]').value;
+      const res = Q.q.filter((x) => (!s || (x[0] > 1000) === (s === 'n')) && (!t || x[1] === +t) && (!w.length || w.every((y) => norm(x[2] + ' ' + x[3]).includes(y))) && (!p || x.slice(4).some((e) => e && e[0].includes(+p))));
       $(pq, '[data-qc]').textContent = `${res.length} od ${Q.q.length} pitanja. Uz svaki alat su svi portali s popisa i najviše tri druga izvora, oba kruga zajedno.`;
       $(pq, '[data-ql]').innerHTML = res.slice(0, shown).map((x) => `<li><p class="aip-q">${esc(x[2])} <small>Google: „${esc(x[3])}” · ${esc(Q.t[x[1]])} · ${x[0] > 1000 ? 'novo pitanje' : 'staro pitanje'}</small></p><dl>${
         EN.map((l, k) => { const e = x[4 + k]; return `<dt>${l}</dt><dd>${!e ? '<span class="aip-muted">Google nije prikazao AI odgovor</span>' : e[0].map((d) => `<span class="aip-chip aip-chip--p${p && d === +p ? ' is-hit' : ''}">${esc(Q.p[d][1])}</span>`).join('') + e[1].map((o) => `<span class="aip-chip">${esc(o)}</span>`).join('') || '<span class="aip-muted">bez izvora</span>'}</dd>`; }).join('')
@@ -359,6 +389,7 @@ const ALATI = [
 
 <style is:global>
   .aip-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 1.6em 0; background: var(--surface); }
+  .aip-card[id] { scroll-margin-top: 90px; }
   .article .aip-card .aip-title { margin: 0 0 6px; font-size: 1.2rem; }
   .aip-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
   .aip-note { font-size: 0.82rem; line-height: 1.5; color: var(--muted); margin: 12px 0 0; }
@@ -384,26 +415,26 @@ const ALATI = [
   .article .aip-card .aip-t { display: table; width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; font-size: 0.92rem; line-height: 1.35; overflow: visible; }
   .article .aip-card .aip-t :is(th, td) { border: 0; border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: middle; background: none; font-weight: 400; overflow-wrap: anywhere; }
   .article .aip-card .aip-t thead th { font-size: 0.75rem; color: var(--muted); font-weight: 600; vertical-align: bottom; overflow-wrap: normal; }
-  .aip-t thead th:nth-child(1) { width: 76px; }
-  .aip-t thead th:nth-child(3) { width: 26%; }
-  .aip-t thead th.w { width: 66px; }
+  .aip-t thead th.m { width: 124px; }
+  .aip-t thead th.o { width: 26%; }
+  .aip-t thead th.w { width: 64px; }
   .article .aip-card .aip-t .w { text-align: right; font-variant-numeric: tabular-nums; }
   .aip-t small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 400; }
-  .article .aip-card .aip-t td:first-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .article .aip-card .aip-t td.m { font-weight: 600; font-variant-numeric: tabular-nums; }
   .article .aip-card .aip-t td.z { font-weight: 400; font-size: 0.75rem; color: var(--muted); }
   .article .aip-card .aip-t th[scope='row'] { font-weight: 600; }
   .aip-t th[scope='row'] button { all: unset; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
   .aip-t th[scope='row'] button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
   .aip-lj.is-js .aip-t tr[data-d] { cursor: pointer; scroll-margin-top: 90px; }
   .aip-lj.is-js .aip-t tr[data-d]:hover { background: var(--bg-2); }
-  .aip-t td:nth-child(3) i { display: inline-block; height: 12px; max-width: calc(100% - 38px); min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); vertical-align: middle; margin-right: 7px; }
-  .aip-t td:nth-child(3) b { font-variant-numeric: tabular-nums; }
+  .aip-t td.o i { display: inline-block; height: 12px; width: calc((100% - 38px) * var(--v)); min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); vertical-align: middle; margin-right: 7px; }
+  .aip-t td.o b { font-variant-numeric: tabular-nums; }
   .article .aip-card .aip-t tr.g th { padding-top: 18px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
   @media (max-width: 620px) {
     .aip-card { padding: 16px 14px; }
     .article .aip-card .aip-t .w { display: none; }
-    .aip-t thead th:nth-child(1) { width: 70px; }
-    .aip-t thead th:nth-child(3) { width: 38%; }
+    .aip-t thead th.m { width: 82px; }
+    .aip-t thead th.o { width: 36%; }
   }
 
   /* Kartica portala */
@@ -422,6 +453,7 @@ const ALATI = [
   .aip-k details { margin-top: 10px; }
   .aip-k summary { cursor: pointer; font-weight: 600; }
   .aip-k details ul { max-height: 300px; overflow-y: auto; font-size: 0.86rem; }
+  .aip-k .aip-k__t { font-weight: 600; margin-bottom: -4px; }
   .aip-k__q { background: var(--bg); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; }
 
   /* Vodoravni grafovi: jedna boja za sve trake, vrijednost uvijek ispisana */

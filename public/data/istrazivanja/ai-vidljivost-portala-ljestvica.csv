@@ -6,7 +6,7 @@ Kreni zdravo,krenizdravo.dnevnik.hr,dnevnik.hr,Zdravlje i ljepota,,3,3,2,10,,43,
 Dnevnik.hr,dnevnik.hr,dnevnik.hr,Nacionalne vijesti,,4,4,2,10,,40,21,63,40,40,19,5,20,15,tv i zabava,13,46,10,26,10,86,2569571,4,16695,77
 Jutarnji list,jutarnji.hr,jutarnji.hr,Nacionalne vijesti,,5,6,2,9,,39,23,57,39,39,23,4,18,17,aktualno,9,127,30,65,32,166,2022945,5,14086,79
 Telegram,telegram.hr,telegram.hr,Nacionalne vijesti,,6,8,2,11,,36,20,54,36,36,21,0,23,13,povijest i obrazovanje / zdravlje,11,46,0,35,11,82,1010451,9,5097,71
-HRT Vijesti,vijesti.hrt.hr,hrt.hr,Nacionalne vijesti,,7,8,5,18,,25,12,41,25,38,14,15,3,7,aktualno / politika,12,40,26,7,7,65,75083,48,3892,77
+HRT Vijesti,vijesti.hrt.hr,hrt.hr,Nacionalne vijesti,,6,8,5,18,,25,12,41,25,38,14,15,3,7,aktualno / politika,12,40,26,7,7,65,75083,48,3892,77
 Putni kofer,putnikofer.hr,putnikofer.hr,Putovanja i nautika,,8,9,4,18,,25,11,41,25,25,13,0,12,13,recepti,15,26,0,17,9,51,178826,24,2175,47
 Poslovni dnevnik,poslovni.hr,poslovni.hr,Biznis i financije,,10,10,6,21,,21,10,34,21,21,12,4,10,7,financije i mirovine,11,39,7,23,9,60,82795,45,5159,73
 Večernji list,vecernji.hr,vecernji.hr,Nacionalne vijesti,,11,15,7,19,,20,11,31,13,20,17,2,14,4,blagdani,4,101,18,64,19,121,1984301,6,13514,78
@@ -109,7 +109,7 @@ Hercegovina.info,hercegovina.info,hercegovina.info,Regionalni i lokalni,ba,,,,,n
 Recepttura,recepttura.com,recepttura.com,Hrana i piće,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,13,0,8,5,13,48641,66,1044,30
 Dubrovački dnevnik,dubrovackidnevnik.net.hr,net.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,10,2,5,3,10,139886,27,1256,75
 Ljepota i zdravlje,ljepotaizdravlje.hr,ljepotaizdravlje.hr,Zdravlje i ljepota,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,10,0,5,5,10,12506,144,1517,47
-HRT Sport,sport.hrt.hr,hrt.hr,Sport,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,10,7,1,2,10,78487,46,1105,77
+HRT Sport,sport.hrt.hr,hrt.hr,Sport,,,,,,ne može se utvrditi,0,0,0,0,14,0,0,0,0,,,10,7,1,2,10,78487,46,1105,77
 Hello! magazin,hellomagazin.hr,hellomagazin.hr,"Lifestyle, moda i zabava",,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,8,3,3,2,8,22218,95,655,37
 sportnet.hr,sportnet.hr,sportnet.hr,Sport,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,8,0,5,3,8,197567,21,4749,42
 Cover magazin,covermagazin.com,covermagazin.com,"Lifestyle, moda i zabava",,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,7,0,5,2,7,18877,102,1396,33
@@ -119,12 +119,12 @@ Bug,bug.hr,bug.hr,Tehnologija i auto,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,5,1,4
 Kronike Velike Gorice,kronikevg.com,kronikevg.com,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,5,0,2,3,5,13607,130,1153,34
 novagra.hr,novagra.hr,novagra.hr,"Dom, vrt i gradnja",,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,5,0,3,2,5,1986,260,979,25
 DubrovnikNet,dubrovniknet.hr,dubrovniknet.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,4,1,2,1,4,33234,82,1706,52
-Express,express.24sata.hr,24sata.hr,Nacionalne vijesti,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,4,0,2,2,4,39021,76,1814,77
+Express,express.24sata.hr,24sata.hr,Nacionalne vijesti,,,,,,ne može se utvrditi,0,0,0,0,17,0,0,0,0,,,4,0,2,2,4,39021,76,1814,77
 hrsport.hr,hrsport.hr,hrsport.hr,Sport,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,4,1,2,1,4,6915,187,1610,35
 osijeknews.hr,osijeknews.hr,osijeknews.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,4,2,1,1,4,3710,218,1027,32
 057info.hr,057info.hr,057info.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,3,1,2,0,3,17320,110,2091,50
 Antena Zadar,antenazadar.hr,antenazadar.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,3,1,1,1,3,18518,104,1476,46
-Diva (Večernji),diva.vecernji.hr,vecernji.hr,"Lifestyle, moda i zabava",,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,3,0,1,2,3,13450,134,1111,78
+Diva (Večernji),diva.vecernji.hr,vecernji.hr,"Lifestyle, moda i zabava",,,,,,ne može se utvrditi,0,0,0,0,7,0,0,0,0,,,3,0,1,2,3,13450,134,1111,78
 gradonacelnik.hr,gradonacelnik.hr,gradonacelnik.hr,Biznis i financije,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,3,0,1,2,3,3772,216,1456,48
 Grazia,grazia.hr,grazia.hr,"Lifestyle, moda i zabava",,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,3,0,2,1,3,13387,135,1370,56
 istarski.hr,istarski.hr,istarski.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,3,0,2,1,3,45333,70,1609,49
@@ -230,7 +230,7 @@ hrsport.net,hrsport.net,hrsport.net,Sport,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,
 infoarena.hr,infoarena.hr,infoarena.hr,Nacionalne vijesti,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,0,0,0,0,0,409,325,695,26
 instore.hr,instore.hr,instore.hr,Biznis i financije,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,0,0,0,0,0,201,334,828,36
 jaska.hr,jaska.hr,jaska.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,0,0,0,0,0,612,313,714,14
-JoomBoos,joomboos.24sata.hr,24sata.hr,"Lifestyle, moda i zabava",,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,0,0,0,0,0,16956,111,822,77
+JoomBoos,joomboos.24sata.hr,24sata.hr,"Lifestyle, moda i zabava",,,,,,ne može se utvrditi,0,0,0,0,17,0,0,0,0,,,0,0,0,0,0,16956,111,822,77
 juzni.hr,juzni.hr,juzni.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,0,0,0,0,0,4665,205,996,23
 karlovacki.hr,karlovacki.hr,karlovacki.hr,Regionalni i lokalni,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,0,0,0,0,0,2401,250,1753,39
 katalog24.hr,katalog24.hr,katalog24.hr,Nacionalne vijesti,,,,,,nije citiran,0,0,0,0,0,0,0,0,0,,,0,0,0,0,0,15344,121,607,8

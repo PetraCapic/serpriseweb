@@ -342,10 +342,10 @@ const faq = [
       <p class="intro">They can, mostly through the articles themselves. AI assistants quote Croatian media, so an article that names your brand can become a source.</p>
       <div class="grid grid--3 ai">
         <div class="card"><strong class="big">27%</strong><p class="muted">of AI answers in our test cited at least one of 335 Croatian sites: 9% in ChatGPT, 49% in Google AI Overviews and 29% in AI Mode</p></div>
-        <div class="card"><strong class="big">Index.hr</strong><p class="muted">was the most cited single site, in 94 of 1,646 answers from ChatGPT and Google AI. Next was tportal (46). In health, Kreni zdravo leads clearly (39 of 120)</p></div>
+        <div class="card"><strong class="big">Index.hr</strong><p class="muted">was the most cited Croatian news site, in 94 of 1,646 answers from ChatGPT and Google AI combined (subdomains counted separately). Next was tportal (46). In health, Kreni zdravo leads clearly (39 of 120)</p></div>
         <div class="card"><strong class="big">9% vs 43%</strong><p class="muted">AI rarely cited Croatian sites for buying questions (9% of answers) and often for topics that change from day to day (43%)</p></div>
       </div>
-      <p class="muted small">Our test: 300 questions in Croatian on 15 topics, chosen without looking at who ranks for them, asked twice in ChatGPT, Google AI Overviews and AI Mode on 28 and 29 December 2026. Subdomains are counted separately. <a href="/blog/ai-vidljivost-hrvatskih-portala/" hreflang="hr">Full study (in Croatian)</a>. No one can guarantee that AI will cite a specific article.</p>
+      <p class="muted small">Our test: 300 questions in Croatian on 15 topics, chosen without looking at who ranks for them, asked twice in ChatGPT, Google AI Overviews and AI Mode on 28 and 29 December 2026. <a href="/blog/ai-vidljivost-hrvatskih-portala/" hreflang="hr">Full study (in Croatian)</a>. No one can guarantee that AI will cite a specific article.</p>
     </div>
   </section>
 
@@ -432,7 +432,7 @@ const faq = [
       } else if (goal === 'ai') {
         rows = city
           ? [reg('For local questions, a regional news site can be the source that AI quotes.'), topic('Articles that answer one question clearly and name your brand.'), news('Worth it if you have data or research to share.')]
-          : [news('Index.hr was the most cited single site in our test, but size alone does not decide it. You need a story or data to get in for free.'), topic('Articles that answer one question clearly and name your brand.'), reg('Useful when customers ask about a specific city.')];
+          : [news('Index.hr was the most cited Croatian news site in our test, but size alone does not decide it. You need a story or data to get in for free.'), topic('Articles that answer one question clearly and name your brand.'), reg('Useful when customers ask about a specific city.')];
       } else {
         rows = city
           ? [reg('A local opening is real news here. Pitch it with a date, an address and the number of jobs.'), news('Only if you are the first of your kind in the country.'), topic('Follow up with a useful article, not a second announcement.')]

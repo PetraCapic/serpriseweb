@@ -123,9 +123,9 @@ U dva testa, [45 odgovora o agencijama](/blog/chatgpt-citati-hrvatska/) i [12 od
 - **Za kupovna pitanja o agencijama** uglavnom je citirao stranice agencija, direktorije i liste: slade.hr i clutch.co u po 6 od 45 odgovora, assemblio.hr u 4, tako.hr u 2. Portali su bili rijetki: cjenik na index.hr pojavio se kod jednog pitanja, a kad smo test ponovili 1. studenog, i 24sata.hr, slobodnadalmacija.hr i mojnovac.hr.
 - **Za lokalna pitanja** citirao je regionalne portale: novilist.hr i oglasnik Novog lista za Rijeku i Zadar, rijekadanas.com, kaportal.net.hr, sibenik.in, likemetkovic.hr.
 
-Šira slika je slična: na 300 novih pitanja iz 15 tema AI je neki od 335 portala naveo u 9 % odgovora kod pitanja o kupnji, a u 43 % kod tema koje se mijenjaju iz dana u dan. Koliko puta je naveden svaki portal, piše na [ljestvici 335 portala u AI odgovorima](/blog/ai-vidljivost-hrvatskih-portala/).
-
 Za lokalnu uslugu (ordinacija, odvjetnik, restoran, servis) članak na regionalnom portalu vašeg grada zato često vrijedi više od članka na nacionalnom. U katalogu je 103 regionalna portala, od Istre do Slavonije.
+
+Da su portali kod kupovnih pitanja rijetki, pokazuje i veći test na 300 pitanja iz 15 tema. ChatGPT i Googleov AI zajedno naveli su neki od 335 portala u 9 % odgovora kod pitanja o kupnji i u 43 % kod tema koje se mijenjaju iz dana u dan (sam ChatGPT u 3 % i 32 %). Koliko je puta naveden svaki portal, piše na [ljestvici 335 portala u AI odgovorima](/blog/ai-vidljivost-hrvatskih-portala/).
 
 <div data-embed="portali-karta"></div>
 

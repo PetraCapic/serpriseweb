@@ -1,12 +1,13 @@
 import { getCollection } from 'astro:content';
 
-// Objavljeni članci, najnoviji prvi. Članci s draft: true ili datumom u budućnosti se ne prikazuju.
+// Objavljeni članci, najnoviji prvi. Članci s draft: true ili datumom u budućnosti se ne prikazuju,
+// osim kad imaju showBeforeDate: true (vidljivi odmah, s budućim datumom).
 // Zadano samo hrvatski članci (popis /blog/, izbornik, sitemap bloga); 'all' za sve jezike.
 export const getPosts = async (lang: 'hr' | 'en' | 'all' = 'hr') =>
   (
     await getCollection(
       'blog',
-      ({ data }) => !data.draft && data.date <= new Date() && (lang === 'all' || data.lang === lang),
+      ({ data }) => !data.draft && (data.date <= new Date() || data.showBeforeDate) && (lang === 'all' || data.lang === lang),
     )
   ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 

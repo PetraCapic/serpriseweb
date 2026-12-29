@@ -18,6 +18,8 @@ const blog = defineCollection({
     // Jedna rečenica ispod datuma, npr. kad je podatak u članku ispravljen ili zamijenjen.
     note: z.string().max(200).optional(),
     draft: z.boolean().default(false),
+    // Članak s budućim datumom prikazuje se odmah (inače se pojavi tek u prvom buildu nakon datuma).
+    showBeforeDate: z.boolean().default(false),
     // Kategorija bloga (zasad samo case study): popis /blog/case-study/, oznaka u članku i na naslovnici.
     category: z.enum(['case-study']).optional(),
     // Ključne brojke na vrhu članka (case study): 2 – 4 pločice, prva se prikazuje i na kartici na naslovnici.

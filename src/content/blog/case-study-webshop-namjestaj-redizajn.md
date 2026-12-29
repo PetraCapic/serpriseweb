@@ -1,7 +1,7 @@
 ---
 title: "Case study: +13 % klikova na kategorije i +34 % organskog prihoda nakon redizajna weba, uz 2 linka mjesečno"
 description: "Trgovac namještajem zatvorio je poslovnice, prešao na online i napravio novi web. Kako su se promet i prihod iz Googlea vratili uz 2 linka mjesečno."
-date: 2026-12-18
+date: 2026-12-29
 category: case-study
 stats:
   - value: "+34 %"
@@ -118,4 +118,4 @@ Prema Ahrefsovoj procjeni, web se u studenom 2025. pojavljivao u 47 AI odgovora,
 
 Besplatno ćemo prije redizajna pregledati koje stranice danas nose vaš promet i prihod te što treba pripremiti da ih promjena ne sruši. [Javite nam se](/kontakt/).
 
-*Izvori: Google Search Console (rujan 2025. – studeni 2026.), Ahrefs Site Explorer (procjena prometa), Google Analytics 4 (prihod, narudžbe i posjeti), evidencija objava SERPRise.*
+*Izvori: Google Search Console (rujan 2025. – studeni 2026.), Ahrefs Site Explorer (procjena prometa, povučeno 28. 12. 2026.), Google Analytics 4 (prihod, narudžbe i posjeti, povučeno 28. 12. 2026.), evidencija objava SERPRise.*

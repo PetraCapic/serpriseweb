@@ -1,7 +1,8 @@
 ---
 title: "Case study: s 7. na 2. mjesto za „garden sheds“ uz 20 članaka u 4 mjeseca"
 description: "Britanskom trgovcu vrtnim objektima radili smo samo linkove. Tri ciljane kategorije ušle su u prva tri rezultata. Što je radilo, a što se nije zadržalo."
-date: 2026-12-09
+date: 2026-12-30
+showBeforeDate: true
 category: case-study
 stats:
   - value: "7. → 2."
@@ -81,4 +82,4 @@ Log cabine i vrtni uredi počeli su rasti u srpnju 2025., prije naših linkova i
 
 Pregledat ćemo koje su najbliže prvim mjestima i koliko im linkova treba. [Javite nam se](/kontakt/).
 
-*Izvori: Ahrefs Site Explorer (procjena prometa i pozicije u UK-u), evidencija objava SERPRise.*
+*Izvori: Ahrefs Site Explorer (procjena prometa i pozicije, povučeno 2. i 28. 12. 2026.), evidencija objava SERPRise.*

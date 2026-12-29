@@ -165,7 +165,7 @@ const schema = [
 ];
 ---
 
-<Base title={title} description={description} schema={schema} ogType="article" image={image} lang={lang} alternates={alternates}>
+<Base title={post.data.metaTitle ?? title} description={description} schema={schema} ogType="article" image={image} lang={lang} alternates={alternates}>
   <article class="section">
     <div class="container prose article" style={hasStatistics ? 'max-width: 900px' : undefined}>
       <nav class="muted crumbs" aria-label={t.crumbs}><a href={t.blog}>Blog</a>{cat && <> / <a href={cat.url}>{cat.name}</a></>}</nav>

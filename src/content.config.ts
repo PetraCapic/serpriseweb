@@ -6,6 +6,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    // Kraći naslov za <title> i og:title kad je H1 predug (do ~50 znakova, dodaje se " | SERPRise").
+    metaTitle: z.string().max(60).optional(),
     description: z.string().max(170),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
@@ -18,6 +20,8 @@ const blog = defineCollection({
     // Jedna rečenica ispod datuma, npr. kad je podatak u članku ispravljen ili zamijenjen.
     note: z.string().max(200).optional(),
     draft: z.boolean().default(false),
+    // Članak s budućim datumom prikazuje se odmah (inače se pojavi tek u prvom buildu nakon datuma).
+    showBeforeDate: z.boolean().default(false),
     // Kategorija bloga (zasad samo case study): popis /blog/case-study/, oznaka u članku i na naslovnici.
     category: z.enum(['case-study']).optional(),
     // Ključne brojke na vrhu članka (case study): 2 – 4 pločice, prva se prikazuje i na kartici na naslovnici.

@@ -23,6 +23,19 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 # 301 preusmjeravanja sa starog (WordPress) weba
+# Case study članci: kraći URL-ovi (29. 12. 2026.)
+[[redirects]]
+  from = "/blog/case-study-portal-osmrtnice-5x-klikova/"
+  to = "/blog/case-study-osmrtnice/"
+  status = 301
+[[redirects]]
+  from = "/blog/case-study-webshop-namjestaj-redizajn/"
+  to = "/blog/case-study-namjestaj/"
+  status = 301
+[[redirects]]
+  from = "/blog/case-study-link-building-vrtne-kucice-uk/"
+  to = "/blog/case-study-garden-sheds/"
+  status = 301
 [[redirects]]
   from = "/about-us/*"
   to = "/o-nama/"

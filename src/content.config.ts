@@ -18,6 +18,8 @@ const blog = defineCollection({
     // Jedna rečenica ispod datuma, npr. kad je podatak u članku ispravljen ili zamijenjen.
     note: z.string().max(200).optional(),
     draft: z.boolean().default(false),
+    // Vrijeme čitanja u minutama kad je tekst u komponenti, a ne u Markdownu (inače se računa iz teksta).
+    minutes: z.number().int().positive().optional(),
     // Jezik članka. Engleski članci nisu na hrvatskom popisu /blog/, nego na /en/blog/.
     lang: z.enum(['hr', 'en']).default('hr'),
     // Vlastiti URL (npr. stari URL s WordPress weba koji ima promet i linkove), umjesto /blog/<ime-datoteke>/.
@@ -36,6 +38,8 @@ const blog = defineCollection({
         license: z.string().url(),
         files: z.array(z.object({ name: z.string(), url: z.string() })),
         keywords: z.array(z.string()).default([]),
+        // Zemlje koje podaci pokrivaju (schema spatialCoverage); zadano samo Hrvatska.
+        places: z.array(z.string()).min(1).optional(),
       })
       .optional(),
     // Pillar/hub članci: teme (schema "about"), članci clustera (schema "hasPart", slugovi) i FAQ (FAQPage + vidljiv blok na dnu).

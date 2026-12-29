@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getPosts, readingTime, postUrl } from '../../lib/blog';
+import { getPosts, postMinutes, postUrl } from '../../lib/blog';
 import { site } from '../../lib/site';
 
 // Popis objavljenih članaka za interni SEO dashboard na admin.serprise.agency (čita ga pri svakom otvaranju).
@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
     updated: post.data.updated ? post.data.updated.toISOString().slice(0, 10) : null,
     author: post.data.author,
     words: (post.body ?? '').split(/\s+/).filter(Boolean).length,
-    readingMinutes: readingTime(post.body),
+    readingMinutes: postMinutes(post),
   }));
   return new Response(JSON.stringify({ generatedAt: new Date().toISOString(), posts }, null, 2), {
     headers: { 'content-type': 'application/json; charset=utf-8' },

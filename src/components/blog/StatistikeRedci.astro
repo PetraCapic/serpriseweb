@@ -1,0 +1,33 @@
+---
+// Popis brojki za Statistike.astro: veliki broj, rečenica, tko je mjerio, napomena, izvor i gumb za kopiranje.
+interface Row {
+  id: string;
+  num: string;
+  text: string;
+  who: string;
+  note: string;
+  own?: boolean;
+  // Puni izvor za kopiranje kad se razlikuje od onoga što piše u retku (naš test).
+  cite?: string;
+  url?: string;
+  more?: { before: string; label: string; url: string };
+}
+interface Props { rows: Row[] }
+const { rows } = Astro.props;
+---
+
+<ul class="l">
+  {rows.map((r) => (
+    <li id={r.id} data-num={r.own ? 'own' : 'other'} data-w={r.cite}>
+      <strong class="n">{r.num}</strong>
+      <div>
+        <p class="t1">{r.text}</p>
+        <p class="s"><span class="w">{r.who}</span>.{r.note && ` ${r.note}`}{r.more && <> {r.more.before} <a href={r.more.url} rel="noopener">{r.more.label}</a>.</>}</p>
+        <p class="s ac">
+          {r.url ? <a class="o" href={r.url} rel="noopener">Source</a> : <a href="#ai-method">How we measured</a>}
+          <button type="button" class="c jo">Copy with source</button>
+        </p>
+      </div>
+    </li>
+  ))}
+</ul>

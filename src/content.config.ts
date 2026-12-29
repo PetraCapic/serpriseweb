@@ -18,6 +18,10 @@ const blog = defineCollection({
     // Jedna rečenica ispod datuma, npr. kad je podatak u članku ispravljen ili zamijenjen.
     note: z.string().max(200).optional(),
     draft: z.boolean().default(false),
+    // Kategorija bloga (zasad samo case study): popis /blog/case-study/, oznaka u članku i na naslovnici.
+    category: z.enum(['case-study']).optional(),
+    // Ključne brojke na vrhu članka (case study): 2 – 4 pločice, prva se prikazuje i na kartici na naslovnici.
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).max(4).optional(),
     // Vrijeme čitanja u minutama kad je tekst u komponenti, a ne u Markdownu (inače se računa iz teksta).
     minutes: z.number().int().positive().optional(),
     // Jezik članka. Engleski članci nisu na hrvatskom popisu /blog/, nego na /en/blog/.

@@ -1,0 +1,345 @@
+---
+// Interaktivni grafovi za case study članke (kategorija "Case study").
+// Podaci: src/data/case-studies.json (jedan ključ po grafu). U članku: <div data-embed="cs-<ključ>"></div>.
+// Grafovi se crtaju na serveru (HTML + SVG), skripta na dnu ih premješta na mjesto u tekstu i dodaje oblačiće pri prelasku mišem ili dodiru.
+// Vrijednosti s "exact" indeksima su točne; ostale su zaokružene na stotinu i u oblačiću imaju "oko".
+import data from '../../data/case-studies.json';
+
+interface Props { body?: string }
+const { body = '' } = Astro.props;
+
+type Series = { name: string; values: number[]; exact?: number[]; labels?: number[] };
+type Chart = any;
+const charts: [string, Chart][] = Object.entries(data as Record<string, Chart>).filter(([key]) => body.includes(`data-embed="cs-${key}"`));
+
+const MS = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
+const ML = ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'];
+const mShort = (ym: string) => { const [y, m] = ym.split('-').map(Number); return { m: MS[m - 1], y: `${y}.`, first: m === 1 }; };
+const mLong = (ym: string) => { const [y, m] = ym.split('-').map(Number); return `${ML[m - 1]} ${y}.`; };
+const num = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const val = (v: number, exact: boolean) => (exact ? num(v) : `oko ${num(v)}`);
+
+// "Lijepi" maksimum osi i oznake (4 – 5 crta).
+const niceAxis = (max: number) => {
+  const raw = max / 4;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= raw)!;
+  const top = Math.ceil(max / step) * step;
+  return { top, ticks: Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step) };
+};
+const tickLabel = (v: number) => (v >= 1000 ? `${num(v / 1000)} tis.` : num(v));
+
+// Koje mjesece pisati na osi X: najviše ~8 oznaka, uvijek prvi i zadnji.
+const xTicks = (n: number) => {
+  const every = n <= 8 ? 1 : n <= 16 ? 2 : n <= 30 ? 3 : 6;
+  return Array.from({ length: n }, (_, i) => i).filter((i) => i % every === 0 || i === n - 1).filter((i, k, arr) => !(i !== n - 1 && arr[k + 1] === n - 1 && n - 1 - i < every / 1.5));
+};
+const pct = (i: number, n: number) => ((i + 0.5) / n) * 100;
+---
+
+<div class="csc-pool" hidden>
+  {charts.map(([key, c]) => {
+    const id = `cs-${key}`;
+    if (c.type === 'timeline') {
+      return (
+        <figure class="csc csc--tl" data-mount={id} aria-labelledby={`${id}-t`}>
+          <figcaption><strong id={`${id}-t`}>{c.title}</strong><span>{c.sub}</span></figcaption>
+          <ol class="csc-tl">
+            {c.items.map((it: any) => (
+              <li class={`csc-tl__i ${it.kind === 'klijent' ? 'is-client' : ''}`}>
+                <span class="csc-tl__when">{it.when}</span>
+                <span class="csc-tl__dot" aria-hidden="true"></span>
+                <span class="csc-tl__body"><strong>{it.title}</strong><span>{it.text}</span></span>
+              </li>
+            ))}
+          </ol>
+        </figure>
+      );
+    }
+    if (c.type === 'dumbbell') {
+      const pos = (p: number) => ((10 - p) / 9) * 100;
+      return (
+        <figure class="csc" data-mount={id} aria-labelledby={`${id}-t`}>
+          <figcaption><strong id={`${id}-t`}>{c.title}</strong><span>{c.sub}</span></figcaption>
+          <div class="csc-legend"><span><i class="csc-sw csc-sw--from"></i>{c.from}</span><span><i class="csc-sw"></i>{c.to}</span></div>
+          <div class="csc-db" data-tipbox>
+            {c.rows.map(([kw, a, b]: [string, number, number]) => (
+              <div class="csc-db__row" tabindex="0" data-tip={`<b>„${kw}“</b>${c.from}: ${a}. mjesto<br>${c.to}: ${b}. mjesto<br><b>+${a - b} mjesta</b>`}>
+                <span class="csc-db__kw">{kw}</span>
+                <span class="csc-db__track">
+                  <span class="csc-db__bar" style={`left:${pos(a)}%;width:${pos(b) - pos(a)}%`}></span>
+                  <span class="csc-db__dot csc-db__dot--from" style={`left:${pos(a)}%`}>{a}.</span>
+                  <span class="csc-db__dot" style={`left:${pos(b)}%`}>{b}.</span>
+                </span>
+              </div>
+            ))}
+            <div class="csc-db__axis" aria-hidden="true"><span></span><span class="csc-db__track">{[10, 8, 6, 4, 2, 1].map((p) => <i style={`left:${pos(p)}%`}>{p}.</i>)}</span></div>
+            <div class="csc-tip" role="status" hidden></div>
+          </div>
+          <details class="csc-table"><summary>Podaci u tablici</summary>
+            <table><thead><tr><th>Ključna riječ</th><th>{c.from}</th><th>{c.to}</th></tr></thead>
+              <tbody>{c.rows.map(([kw, a, b]: [string, number, number]) => <tr><td>{kw}</td><td>{a}.</td><td>{b}.</td></tr>)}</tbody></table>
+          </details>
+        </figure>
+      );
+    }
+    if (c.type === 'multiples') {
+      const n = c.x.length;
+      const max = Math.max(...c.panels.flatMap((p: any) => p.values));
+      const { top, ticks } = niceAxis(max);
+      const xt = xTicks(n);
+      return (
+        <figure class="csc" data-mount={id} aria-labelledby={`${id}-t`}>
+          <figcaption><strong id={`${id}-t`}>{c.title}</strong><span>{c.sub}</span></figcaption>
+          {c.panels.map((p: any, pi: number) => {
+            const pts = p.values.map((v: number, i: number) => `${(pct(i, n) * 10).toFixed(1)},${(1000 - (v / top) * 1000).toFixed(1)}`).join(' ');
+            return (
+              <div class="csc-panel">
+                <p class="csc-panel__name">{p.name}</p>
+                <div class="csc-plot csc-plot--sm" data-tipbox>
+                  <div class="csc-shade" style={`left:${(c.shadeFrom / n) * 100}%`}>{pi === 0 && <span>{c.shadeLabel}</span>}</div>
+                  {ticks.map((t) => <div class="csc-grid" style={`bottom:${(t / top) * 100}%`}><span>{tickLabel(t)}</span></div>)}
+                  <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} class="csc-line" /></svg>
+                  {(p.labels ?? []).map((i: number) => (
+                    <span class={`csc-pt ${(p.hideMobile ?? []).includes(i) ? 'm-hide' : ''}`} style={`left:${pct(i, n)}%;bottom:${(p.values[i] / top) * 100}%`}><em class={p.values[i] / top > 0.7 ? 'below' : ''}>{num(p.values[i])}</em></span>
+                  ))}
+                  <span class="csc-hover" aria-hidden="true"></span>
+                  {p.values.map((v: number, i: number) => (
+                    <span class="csc-hit" style={`left:${(i / n) * 100}%;width:${100 / n}%`} data-y={(v / top) * 100}
+                      data-tip={`<b>${mLong(c.x[i])}</b>${val(v, (p.exact ?? []).includes(i))} posjeta${p.articles[i] ? `<br>${p.articles[i]} ${p.articles[i] === 1 ? 'članak' : p.articles[i] < 5 ? 'članka' : 'članaka'} s linkom` : ''}`}></span>
+                  ))}
+                  <div class="csc-tip" role="status" hidden></div>
+                </div>
+                <div class="csc-arts" aria-hidden="true">
+                  {p.articles.map((a: number, i: number) => a > 0 && <span style={`left:${pct(i, n)}%`}>{a}</span>)}
+                </div>
+              </div>
+            );
+          })}
+          <div class="csc-x csc-x--panel" aria-hidden="true">
+            {xt.map((i, k) => { const s = mShort(c.x[i]); return <span class={xt.length > 6 && k % 2 === 1 && k !== xt.length - 1 ? 'm-hide' : ''} style={`left:${pct(i, n)}%`}>{s.m}<br />{s.y}</span>; })}
+          </div>
+          <details class="csc-table"><summary>Podaci u tablici</summary>
+            <table><thead><tr><th>Mjesec</th>{c.panels.map((p: any) => <th>{p.name}</th>)}{c.panels.map((p: any) => <th>Članci: {p.name.toLowerCase()}</th>)}</tr></thead>
+              <tbody>{c.x.map((m: string, i: number) => <tr><td>{mLong(m)}</td>{c.panels.map((p: any) => <td>{val(p.values[i], (p.exact ?? []).includes(i))}</td>)}{c.panels.map((p: any) => <td>{p.articles[i] || ''}</td>)}</tr>)}</tbody></table>
+          </details>
+        </figure>
+      );
+    }
+    // line, bar, stack
+    const n = c.x.length;
+    const isStack = c.type === 'stack';
+    const s0: Series = c.series[0];
+    const totals: number[] = isStack ? c.x.map((_: string, i: number) => c.series.reduce((a: number, s: Series) => a + s.values[i], 0)) : s0.values;
+    const shareBase: number[] = c.totals ?? totals;
+    const { top, ticks } = niceAxis(Math.max(...totals));
+    const xt = xTicks(n);
+    const last = (i: number) => (c.partialLast && i === n - 1 ? '*' : '');
+    const pts = c.type === 'line' ? s0.values.map((v, i) => `${(pct(i, n) * 10).toFixed(1)},${(1000 - (v / top) * 1000).toFixed(1)}`).join(' ') : '';
+    const tip = (i: number) => {
+      if (isStack) {
+        const exactTot = c.exactAll || (c.totalExact ?? []).includes(i);
+        return `<b>${mLong(c.x[i])}${last(i)}</b>` + [...c.series].map((s: Series, k: number) => `<i class="csc-sw csc-sw--${k + 1}"></i>${s.name}: ${val(s.values[i], c.exactAll || (s.exact ?? []).includes(i))} (${Math.round((s.values[i] / shareBase[i]) * 100)} %)`).join('<br>') + `<br><b>Ukupno: ${val(shareBase[i], exactTot)}</b>`;
+      }
+      const prev = i > 0 ? s0.values[i - 1] : undefined;
+      const ch = prev ? Math.round(((s0.values[i] - prev) / prev) * 100) : undefined;
+      return `<b>${mLong(c.x[i])}${last(i)}</b>${val(s0.values[i], (s0.exact ?? []).includes(i))} ${c.unit}${ch !== undefined && c.type === 'bar' ? `<br>${ch >= 0 ? '+' : '−'}${Math.abs(ch)} % u odnosu na prethodni mjesec` : ''}${c.sub2 && c.sub2.values[i] ? `<br>${c.sub2.values[i]} novih linkova` : ''}`;
+    };
+    return (
+      <figure class="csc" data-mount={id} aria-labelledby={`${id}-t`}>
+        <figcaption><strong id={`${id}-t`}>{c.title}</strong><span>{c.sub}</span></figcaption>
+        {isStack && <div class="csc-legend">{c.series.map((s: Series, k: number) => <span><i class={`csc-sw csc-sw--${k + 1}`}></i>{s.name}</span>)}</div>}
+        <div class="csc-plot" data-tipbox>
+          {ticks.map((t) => <div class="csc-grid" style={`bottom:${(t / top) * 100}%`}><span>{tickLabel(t)}</span></div>)}
+          {(c.marks ?? []).map((m: any) => <div class={`csc-mark ${(m.at + 0.5) / n > 0.7 ? 'csc-mark--l' : ''}`} style={`left:${((m.at + 0.5) / n) * 100}%`}><span>{m.text}</span></div>)}
+          {c.type === 'line' && <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} class="csc-line" /></svg>}
+          {c.type === 'bar' && s0.values.map((v, i) => (
+            <span class={`csc-bar ${(c.strong ?? []).includes(i) ? 'is-strong' : ''}`} style={`left:${(i / n) * 100}%;width:${100 / n}%;height:${(v / top) * 100}%`}></span>
+          ))}
+          {isStack && c.x.map((_: string, i: number) => (
+            <span class="csc-stack" style={`left:${(i / n) * 100}%;width:${100 / n}%;height:${(totals[i] / top) * 100}%`}>
+              {[...c.series].reverse().map((s: Series, r: number) => <i class={`csc-seg csc-sw--${c.series.length - r}`} style={`height:${(s.values[i] / totals[i]) * 100}%`}></i>)}
+            </span>
+          ))}
+          {(s0.labels ?? []).map((i) => (
+            <span class={`csc-pt ${c.type === 'bar' ? 'csc-pt--bar' : ''} ${(c.hideMobile ?? []).includes(i) ? 'm-hide' : ''}`} style={`left:${pct(i, n)}%;bottom:${(s0.values[i] / top) * 100}%`}><em class={c.type === 'line' && i > 0 && i < n - 1 && s0.values[i] < s0.values[i - 1] && s0.values[i] < s0.values[i + 1] ? 'below' : ''}>{num(s0.values[i])}</em></span>
+          ))}
+          {isStack && n > 0 && (() => { const i = n - 1; return c.series.map((s: Series, k: number) => {
+            const below = c.series.slice(0, k).reduce((a: number, x: Series) => a + x.values[i], 0);
+            const share = Math.round((s.values[i] / shareBase[i]) * 100);
+            return share >= 10 ? <span class="csc-share" style={`left:${pct(i, n)}%;bottom:${((below + s.values[i] / 2) / top) * 100}%`}>{share} %</span> : null;
+          }); })()}
+          <span class="csc-hover" aria-hidden="true"></span>
+          {c.x.map((_: string, i: number) => (
+            <span class="csc-hit" style={`left:${(i / n) * 100}%;width:${100 / n}%`} data-y={c.type === 'line' ? (s0.values[i] / top) * 100 : ''} data-tip={tip(i)}></span>
+          ))}
+          <div class="csc-tip" role="status" hidden></div>
+        </div>
+        <div class="csc-x" aria-hidden="true">
+          {xt.map((i, k) => { const s = mShort(c.x[i]); return <span class={xt.length > 6 && k % 2 === 1 && k !== xt.length - 1 ? 'm-hide' : ''} style={`left:${pct(i, n)}%`}>{s.m}{last(i)}<br />{s.y}</span>; })}
+        </div>
+        {c.marks && (
+          <ul class="csc-marks">
+            {c.marks.map((m: any) => <li>{m.when}: {m.text}</li>)}
+          </ul>
+        )}
+        {c.sub2 && (
+          <>
+            <p class="csc-panel__name">{c.sub2.name}</p>
+            <div class="csc-plot csc-plot--xs">
+              {[...new Set([0, Math.max(...c.sub2.values)])].map((t) => <div class="csc-grid" style={`bottom:${(t / Math.max(...c.sub2.values)) * 100}%`}><span>{t}</span></div>)}
+              {c.sub2.values.map((v: number, i: number) => v > 0 && <span class="csc-bar csc-bar--grey" style={`left:${(i / n) * 100}%;width:${100 / n}%;height:${(v / Math.max(...c.sub2.values)) * 100}%`}></span>)}
+            </div>
+          </>
+        )}
+        {c.note && <p class="csc-note">{c.note}</p>}
+        <details class="csc-table"><summary>Podaci u tablici</summary>
+          <table>
+            <thead><tr><th>Mjesec</th>{c.series.map((s: Series) => <th>{s.name}</th>)}{isStack && <th>Ukupno</th>}{c.sub2 && <th>{c.sub2.name}</th>}</tr></thead>
+            <tbody>{c.x.map((m: string, i: number) => (
+              <tr><td>{mLong(m)}{last(i)}</td>{c.series.map((s: Series) => <td>{val(s.values[i], c.exactAll || (s.exact ?? []).includes(i))}</td>)}{isStack && <td>{val(shareBase[i], c.exactAll || (c.totalExact ?? []).includes(i))}</td>}{c.sub2 && <td>{c.sub2.values[i]}</td>}</tr>
+            ))}</tbody>
+          </table>
+        </details>
+      </figure>
+    );
+  })}
+</div>
+
+<script>
+  // Premjesti svaki graf na njegovo mjesto u tekstu (<div data-embed="cs-...">).
+  document.querySelectorAll<HTMLElement>('.csc-pool [data-mount]').forEach((el) => {
+    const slot = document.querySelector(`[data-embed="${el.dataset.mount}"]`);
+    if (slot) slot.replaceWith(el);
+  });
+  // Oblačić: miš, dodir i tipkovnica.
+  document.querySelectorAll<HTMLElement>('.csc [data-tipbox]').forEach((box) => {
+    const tip = box.querySelector<HTMLElement>('.csc-tip')!;
+    const hover = box.querySelector<HTMLElement>('.csc-hover');
+    const show = (t: HTMLElement) => {
+      tip.innerHTML = t.dataset.tip ?? '';
+      tip.hidden = false;
+      const b = box.getBoundingClientRect();
+      const r = t.getBoundingClientRect();
+      const cx = r.left + r.width / 2 - b.left;
+      if (hover) {
+        hover.style.left = `${cx}px`;
+        hover.style.display = 'block';
+        hover.classList.toggle('has-dot', Boolean(t.dataset.y));
+        if (t.dataset.y) hover.style.setProperty('--y', `${t.dataset.y}%`);
+      }
+      const w = tip.offsetWidth;
+      const left = cx + 14 + w > b.width ? cx - 14 - w : cx + 14;
+      tip.style.left = `${Math.max(0, left)}px`;
+      tip.style.top = t.classList.contains('csc-db__row') ? `${r.bottom - b.top + 4}px` : '8px';
+      box.querySelectorAll('.is-on').forEach((x) => x.classList.remove('is-on'));
+      t.classList.add('is-on');
+    };
+    const hide = () => { tip.hidden = true; if (hover) hover.style.display = 'none'; box.querySelectorAll('.is-on').forEach((x) => x.classList.remove('is-on')); };
+    box.addEventListener('pointerover', (e) => { const t = (e.target as HTMLElement).closest<HTMLElement>('[data-tip]'); if (t) show(t); });
+    box.addEventListener('pointerdown', (e) => { const t = (e.target as HTMLElement).closest<HTMLElement>('[data-tip]'); if (t) show(t); });
+    box.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hide(); });
+    box.addEventListener('focusin', (e) => { const t = (e.target as HTMLElement).closest<HTMLElement>('[data-tip]'); if (t) show(t); });
+    box.addEventListener('focusout', hide);
+  });
+</script>
+
+<style is:global>
+  .csc {
+    --s1: #257de0; --s1-soft: #9dc8f7; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --grey: #b9b9b0;
+    margin: 2em 0; padding: 20px 20px 14px; border: 1px solid var(--border); border-radius: 14px; background: #fff;
+  }
+  .csc figcaption { margin-bottom: 14px; }
+  .csc figcaption strong { display: block; font-size: 1.05rem; line-height: 1.3; color: var(--text); }
+  .csc figcaption span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+  .csc-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--text); margin: -4px 0 12px; }
+  .csc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .csc-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--s1); vertical-align: -1px; margin-right: 4px; }
+  .csc-sw--1 { background: var(--s1); } .csc-sw--2 { background: var(--s2); } .csc-sw--3 { background: var(--s3); } .csc-sw--4 { background: var(--s4); }
+  .csc-sw--from { background: var(--grey); }
+  .csc-plot { position: relative; height: 250px; margin: 18px 0 0 44px; }
+  .csc-plot--sm { height: 110px; margin-top: 4px; }
+  .csc-plot--xs { height: 46px; margin-top: 4px; }
+  .csc-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .csc-line { fill: none; stroke: var(--s1); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .csc-grid { position: absolute; left: 0; right: 0; border-top: 1px solid #eef0f4; }
+  .csc-grid span { position: absolute; right: calc(100% + 6px); top: -0.6em; font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+  .csc-bar { position: absolute; bottom: 0; box-sizing: border-box; border-left: 2px solid transparent; border-right: 2px solid transparent; background-clip: padding-box; background-color: var(--s1-soft); border-radius: 4px 4px 0 0; }
+  .csc-bar.is-strong { background-color: var(--s1); }
+  .csc-bar--grey { background-color: var(--grey); }
+  .csc-stack { position: absolute; bottom: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 0 2px; gap: 2px; }
+  .csc-seg { display: block; width: 100%; min-height: 0; }
+  .csc-seg:first-child { border-radius: 4px 4px 0 0; }
+  .csc-seg.csc-sw--1 { background: var(--s1); } .csc-seg.csc-sw--2 { background: var(--s2); } .csc-seg.csc-sw--3 { background: var(--s3); } .csc-seg.csc-sw--4 { background: var(--s4); }
+  .csc-share { white-space: nowrap; position: absolute; transform: translate(-50%, 50%); font-size: 0.68rem; font-weight: 700; color: #fff; pointer-events: none; text-shadow: 0 0 2px rgba(0, 0, 0, 0.35); }
+  .csc-pt { position: absolute; width: 0; height: 0; pointer-events: none; }
+  .csc-pt::before { content: ''; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--s1); box-shadow: 0 0 0 2px #fff; }
+  .csc-pt--bar::before { display: none; }
+  .csc-pt em { position: absolute; left: 0; bottom: 8px; transform: translateX(-50%); font-style: normal; font-size: 0.72rem; font-weight: 700; color: var(--text); white-space: nowrap; background: rgba(255, 255, 255, 0.85); padding: 0 2px; border-radius: 3px; }
+  .csc-pt em.below { bottom: auto; top: 8px; }
+  .csc-mark { position: absolute; top: -10px; bottom: 0; border-left: 1px dashed #8a96a6; pointer-events: none; }
+  .csc-mark span { position: absolute; left: 6px; top: 0; font-size: 0.7rem; color: var(--muted); width: 120px; line-height: 1.25; }
+  .csc-mark--l span { left: auto; right: 6px; text-align: right; }
+  .csc-shade { position: absolute; top: 0; bottom: 0; right: 0; background: #f1f6fe; pointer-events: none; }
+  .csc-shade span { position: absolute; right: 4px; top: 2px; font-size: 0.68rem; color: var(--s1); }
+  .csc-hit { position: absolute; top: 0; bottom: 0; cursor: crosshair; z-index: 2; }
+  .csc-hover { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid rgba(16, 43, 67, 0.35); display: none; pointer-events: none; z-index: 1; }
+  .csc-hover.has-dot::after { content: ''; position: absolute; left: -6px; bottom: var(--y); margin-bottom: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--s1); box-shadow: 0 0 0 2px #fff; }
+  .csc-tip { position: absolute; z-index: 5; min-width: 150px; max-width: 260px; padding: 8px 10px; border-radius: 8px; background: #102b43; color: #fff; font-size: 0.78rem; line-height: 1.45; pointer-events: none; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35); }
+  .csc-tip b { display: block; font-weight: 700; }
+  .csc-tip br + b { margin-top: 2px; }
+  .csc-tip .csc-sw { width: 8px; height: 8px; margin-right: 5px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); }
+  .csc-x { position: relative; height: 34px; margin-left: 44px; font-size: 0.7rem; color: var(--muted); }
+  .csc-x span { position: absolute; top: 6px; transform: translateX(-50%); text-align: center; line-height: 1.2; white-space: nowrap; }
+  .csc-panel__name { margin: 12px 0 0; font-size: 0.85rem; font-weight: 700; color: var(--text); }
+  .csc-arts { position: relative; height: 18px; margin-left: 44px; }
+  .csc-arts span { position: absolute; top: 3px; transform: translateX(-50%); min-width: 14px; padding: 0 2px; border-radius: 3px; background: var(--grey); color: #fff; font-size: 0.64rem; font-weight: 700; text-align: center; line-height: 14px; }
+  .csc-marks { display: none; }
+  .csc-note { margin: 4px 0 0; font-size: 0.75rem; color: var(--muted); }
+  .csc-table { margin-top: 10px; font-size: 0.82rem; }
+  .csc-table summary { cursor: pointer; color: var(--muted); }
+  .csc-table table { width: 100%; margin-top: 8px; border-collapse: collapse; display: block; overflow-x: auto; }
+  .csc-table th, .csc-table td { padding: 4px 8px; border-bottom: 1px solid #eef0f4; text-align: right; white-space: nowrap; }
+  .csc-table th:first-child, .csc-table td:first-child { text-align: left; }
+  /* Vremenska crta */
+  .csc-tl { list-style: none; margin: 0; padding: 0; }
+  .csc-tl__i { display: grid; grid-template-columns: 150px 20px 1fr; gap: 0 10px; align-items: start; position: relative; padding-bottom: 14px; margin: 0; }
+  .csc-tl__i::before { content: ''; position: absolute; left: 169px; top: 10px; bottom: -4px; border-left: 2px solid #e1e6ef; }
+  .csc-tl__i:last-child::before { display: none; }
+  .csc-tl__when { font-size: 0.78rem; color: var(--muted); text-align: right; padding-top: 2px; }
+  .csc-tl__dot { width: 12px; height: 12px; margin: 4px 0 0 4px; border-radius: 50%; background: var(--s1); box-shadow: 0 0 0 3px #fff; position: relative; z-index: 1; }
+  .csc-tl__i.is-client .csc-tl__dot { background: var(--s2); }
+  .csc-tl__body strong { display: block; font-size: 0.95rem; color: var(--text); }
+  .csc-tl__body span { display: block; font-size: 0.82rem; color: var(--muted); }
+  /* Pozicije (prije – poslije) */
+  .csc-db { position: relative; }
+  .csc-db__row, .csc-db__axis { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; min-height: 40px; outline: none; }
+  .csc-db__row { cursor: default; border-radius: 8px; }
+  .csc-db__row:hover, .csc-db__row.is-on { background: #f5f8fd; }
+  .csc-db__kw { font-size: 0.85rem; text-align: right; color: var(--text); }
+  .csc-db__track { position: relative; height: 24px; margin: 0 14px; }
+  .csc-db__bar { position: absolute; top: 9px; height: 6px; background: var(--s1-soft); border-radius: 3px; }
+  .csc-db__dot { position: absolute; top: 0; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--s1); color: #fff; font-size: 0.68rem; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+  .csc-db__dot--from { background: var(--grey); color: var(--text); }
+  .csc-db__axis { min-height: 20px; }
+  .csc-db__axis i { position: absolute; transform: translateX(-50%); font-style: normal; font-size: 0.7rem; color: var(--muted); }
+  @media (max-width: 620px) {
+    .csc { padding: 16px 12px 10px; margin-left: -8px; margin-right: -8px; }
+    .csc-plot { height: 210px; margin-left: 38px; }
+    .csc-plot--sm { height: 96px; }
+    .csc-plot--xs { height: 40px; }
+    .csc-x, .csc-arts { margin-left: 38px; }
+    .csc-mark span { width: 90px; font-size: 0.64rem; }
+    .csc-share, .m-hide, .csc-mark span { display: none; }
+    .csc-marks { display: block; list-style: none; margin: 2px 0 0; padding: 0; font-size: 0.72rem; color: var(--muted); }
+    .csc-marks li { margin: 0; padding-left: 14px; position: relative; }
+    .csc-marks li::before { content: ''; position: absolute; left: 4px; top: 2px; bottom: 2px; border-left: 1px dashed #8a96a6; }
+    .csc-tl__i { grid-template-columns: 20px 1fr; }
+    .csc-tl__i::before { left: 9px; }
+    .csc-tl__when { grid-column: 2; grid-row: 1; text-align: left; }
+    .csc-tl__dot { grid-column: 1; grid-row: 1 / span 2; }
+    .csc-tl__body { grid-column: 2; }
+    .csc-db__row, .csc-db__axis { grid-template-columns: 86px 1fr; gap: 6px; }
+    .csc-db__kw { font-size: 0.75rem; }
+  }
+</style>

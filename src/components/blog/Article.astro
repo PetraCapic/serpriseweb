@@ -27,6 +27,8 @@ import GscRegex from './GscRegex.astro';
 import PitchNovinara from './PitchNovinara.astro';
 import Statistike from './Statistike.astro';
 import Changes from './Changes.astro';
+import CaseStudyCharts from './CaseStudyCharts.astro';
+import { categories } from '../../lib/blog';
 import { getPosts, formatDate, postMinutes, postUrl } from '../../lib/blog';
 import statistics from '../../data/seo-statistics.json';
 import { site, team } from '../../lib/site';
@@ -53,7 +55,8 @@ if (showToc) {
     else if (h.depth === 3 && withSubs && toc.length) toc[toc.length - 1].subs.push({ slug: h.slug, text: h.text });
   }
 }
-const { title, description, date, updated, author, image, imageAlt, imageMobile, note, dataset, about, hasPart, faq, sources, changes } = post.data;
+const { title, description, date, updated, author, image, imageAlt, imageMobile, note, dataset, about, hasPart, faq, sources, changes, category, stats } = post.data;
+const cat = category ? categories[category] : undefined;
 const tocFaq = Boolean(faq && !post.body?.includes(`## ${t.faq}`));
 const allPosts = hasPart ? await getPosts('all') : [];
 const parts = (hasPart ?? []).map((slug) => allPosts.find((p) => p.id === slug)).filter((p) => p !== undefined);
@@ -108,7 +111,8 @@ const schema = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: t.home, item: `${site.url}${isEn ? '/en/' : '/'}` },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}${t.blog}` },
-      { '@type': 'ListItem', position: 3, name: title, item: url },
+      ...(cat ? [{ '@type': 'ListItem', position: 3, name: cat.name, item: `${site.url}${cat.url}` }] : []),
+      { '@type': 'ListItem', position: cat ? 4 : 3, name: title, item: url },
     ],
   },
   ...(dataset
@@ -164,11 +168,16 @@ const schema = [
 <Base title={title} description={description} schema={schema} ogType="article" image={image} lang={lang} alternates={alternates}>
   <article class="section">
     <div class="container prose article" style={hasStatistics ? 'max-width: 900px' : undefined}>
-      <nav class="muted crumbs" aria-label={t.crumbs}><a href={t.blog}>Blog</a></nav>
+      <nav class="muted crumbs" aria-label={t.crumbs}><a href={t.blog}>Blog</a>{cat && <> / <a href={cat.url}>{cat.name}</a></>}</nav>
       <h1>{title}</h1>
       <p class="muted article__meta">
         {person?.profile ? <a href={person.profile} rel="author">{author}</a> : author} · {t.published} <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>{updated && <> · <strong class="article__upd">{t.updated}: <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></strong></>}{changes && !note && <> (<a href={`#${t.changesId}`}>{t.changes}</a>)</>} · {postMinutes(post)} {t.read}
       </p>
+      {stats && (
+        <div class="article__stats">
+          {stats.map((s) => <div><strong>{s.value}</strong><span>{s.label}</span></div>)}
+        </div>
+      )}
       {note && <p class="article__note">{note}{changes && <> <a href={`#${t.changesId}`}>{t.changes}</a></>}</p>}
       {image && (imageMobile
         ? <picture><source media="(max-width: 620px)" srcset={imageMobile} width={imgSizeMobile?.width} height={imgSizeMobile?.height} /><img src={image} alt={imageAlt ?? ''} class="article__img" width={imgSize?.width} height={imgSize?.height} /></picture>
@@ -216,6 +225,7 @@ const schema = [
       {post.body?.includes('data-embed="rx-') && <GscRegex lang={lang} />}
       {post.body?.includes('data-embed="nv-') && <PitchNovinara lang={lang} />}
       {hasStatistics && <Statistike />}
+      {post.body?.includes('data-embed="cs-') && <CaseStudyCharts body={post.body} />}
       {/* Vidljiv FAQ iz frontmattera, osim ako ga članak već ima u tekstu */}
       {faq && !post.body?.includes(`## ${t.faq}`) && (
         <section class="article__faq" id={isEn ? 'faq' : 'cesta-pitanja'}>
@@ -285,6 +295,10 @@ const schema = [
   .crumbs { font-size: 0.9rem; margin-bottom: 12px; }
   .article__meta { font-size: 0.95rem; }
   .article__upd { font-weight: 600; color: var(--navy); }
+  .article__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 8px; }
+  .article__stats div { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-2); }
+  .article__stats strong { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; color: var(--accent); }
+  .article__stats span { display: block; margin-top: 4px; font-size: 0.82rem; line-height: 1.35; color: var(--muted); }
   .article__note { margin: 10px 0 0; padding: 8px 14px; border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: 0 8px 8px 0; font-size: 0.95rem; }
   .article__faq details { border-bottom: 1px solid var(--border); padding: 14px 0; }
   .article__faq summary { cursor: pointer; font-weight: 600; color: var(--navy); }

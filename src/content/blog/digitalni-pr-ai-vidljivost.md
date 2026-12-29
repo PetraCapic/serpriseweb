@@ -82,7 +82,7 @@ Pazite i na dosljednost. Ime brenda i opis djelatnosti trebaju biti isti u svim 
 
 Četiri kriterija su važnija od same veličine portala:
 
-- **ChatGPT portal već citira** za pitanja iz vaše djelatnosti. To provjerite tako da postavite pitanja koja postavljaju vaši kupci i pogledate izvore.
+- **ChatGPT portal već citira** za pitanja iz vaše djelatnosti. To provjerite tako da postavite pitanja koja postavljaju vaši kupci i pogledate izvore. Za početak pogledajte [koje hrvatske portale AI najčešće navodi](/blog/ai-vidljivost-hrvatskih-portala/).
 - **Indeksiran je u Googleu i Bingu.** Bez Binga gubite dio puta do ChatGPT-a.
 - **Ne blokira AI botove** u datoteci robots.txt.
 - **Tematski je blizak** vašoj djelatnosti ili regiji.

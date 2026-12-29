@@ -13,6 +13,10 @@ const blog = defineCollection({
     // Slika iz public/ (npr. /blog/ime-clanka/naslovna.png), koristi se za og:image i na vrhu članka.
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    // Ista slika s većim slovima za ekrane do 620 px (samo prikaz na vrhu članka, ne og:image).
+    imageMobile: z.string().optional(),
+    // Jedna rečenica ispod datuma, npr. kad je podatak u članku ispravljen ili zamijenjen.
+    note: z.string().max(200).optional(),
     draft: z.boolean().default(false),
     // Jezik članka. Engleski članci nisu na hrvatskom popisu /blog/, nego na /en/blog/.
     lang: z.enum(['hr', 'en']).default('hr'),
@@ -26,6 +30,8 @@ const blog = defineCollection({
         name: z.string(),
         description: z.string(),
         measured: z.coerce.date(),
+        // Prvi dan mjerenja, kad je trajalo dulje (schema temporalCoverage kao raspon).
+        measuredFrom: z.coerce.date().optional(),
         method: z.string(),
         license: z.string().url(),
         files: z.array(z.object({ name: z.string(), url: z.string() })),

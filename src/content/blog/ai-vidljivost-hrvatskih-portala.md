@@ -1,56 +1,88 @@
 ---
-title: "Koje hrvatske portale citiraju ChatGPT i Google AI: istraživanje na 1.779 odgovora"
-description: "Postavili smo 302 pitanja ChatGPT-u i Googleovom AI-ju, dvaput. Index.hr je prvi, Net.hr zadnji. Promet i linkovi s drugih webova podjednako prate AI vidljivost."
+title: "Koje hrvatske portale citiraju ChatGPT i Google AI: ljestvica 335 portala"
+description: "Kad se zbroje ChatGPT i Googleov AI, najčešće naveden pojedinačni hrvatski portal je Index.hr, a u zdravlju vodi Kreni zdravo. Pronađite svoj na ljestvici od 335."
 date: 2026-12-11
-updated: 2026-12-28
+updated: 2026-12-29
 image: /blog/ai-vidljivost-hrvatskih-portala/naslovna.png
-imageAlt: "Ljestvica 20 hrvatskih portala po broju AI odgovora u kojima su citirani"
+imageAlt: "Sedam portala koje AI najčešće navodi: Index.hr 94, tportal 46, Kreni zdravo 43, 24sata 40, Dnevnik.hr 40, Jutarnji list 39 i Telegram 36 od 1.646 odgovora"
+imageMobile: /blog/ai-vidljivost-hrvatskih-portala/naslovna-mobitel.png
+note: "Ovo je nova ljestvica na novim pitanjima. Kod pet portala ispravili smo i prosinačke brojke."
 about:
   - name: "AI vidljivost"
   - name: "ChatGPT"
     sameAs: "https://en.wikipedia.org/wiki/ChatGPT"
   - name: "Google AI Overviews"
 dataset:
-  name: "AI vidljivost 20 najvećih hrvatskih portala (prosinac 2026.)"
-  description: "Za 302 pitanja na hrvatskom zabilježili smo koje izvore citiraju ChatGPT, Google AI pregled i Google AI Mode (dva kruga, 1.779 AI odgovora), te za 20 portala promet, Domain Rating, broj domena koje linkaju i pravila u robots.txt."
-  measured: 2026-12-11
-  method: "302 pitanja (159 iz Ahrefsa, upiti za koje je barem jedan od 20 portala u Google top 10 i Google prikazuje AI pregled; 143 sastavljena ručno po temama) postavljena 10. i 11. prosinca 2026. preko DataForSEO-a: ChatGPT (chatgpt.com), Google AI pregled i Google AI Mode, lokacija Hrvatska, jezik hrvatski. Brojimo u koliko je odgovora portal citiran. Promet i Domain Rating iz Ahrefsa, domene koje linkaju iz DataForSEO-a."
+  name: "AI vidljivost 335 hrvatskih portala (prosinac 2026.)"
+  description: "Koje izvore navode ChatGPT, Google AI pregled i Google AI Mode na 602 pitanja na hrvatskom (3.374 odgovora s tekstom). Ljestvica 335 portala računa se na 300 neutralno odabranih pitanja: broj odgovora s rasponom, mjesto s rasponom, broj po alatu, najjača tema, promet i mjesto po prometu."
+  measuredFrom: 2026-12-10
+  measured: 2026-12-29
+  method: "300 novih pitanja, po 20 u 15 tema, odabranih prema broju pretraga i bez podatka o tome tko se rangira, postavljeno je u dva kruga: 28. prosinca 2026. od 16.39 do 17.24 i 29. prosinca od 00.20 do 00.58. Uz njih su 302 stara pitanja (10. i 11. prosinca) i kontrola na 60 istih pitanja. Alati: ChatGPT s web pretragom, Google AI pregled i Google AI Mode preko DataForSEO-a, lokacija Hrvatska, jezik hrvatski. Broji se u koliko je odgovora portal naveden kao izvor, poddomene zasebno. Rasponi od 95 % dobiveni su ponovnim uzorkovanjem pitanja. Organski promet iz Googlea i domene koje linkaju: Ahrefs, listopad 2026."
   license: "https://creativecommons.org/licenses/by/4.0/"
   keywords: ["AI vidljivost", "ChatGPT", "Google AI pregled", "AI Mode", "hrvatski portali", "mediji", "citati"]
   files:
-    - name: "Ljestvica portala (CSV)"
+    - name: "Ljestvica 335 portala (CSV)"
       url: /data/istrazivanja/ai-vidljivost-portala-ljestvica.csv
-    - name: "Svi AI odgovori s citiranim izvorima (CSV)"
+    - name: "Svi AI odgovori s navedenim izvorima (CSV)"
       url: /data/istrazivanja/ai-vidljivost-portala-odgovori.csv
 faq:
   - q: "Koji hrvatski portal AI alati najčešće citiraju?"
-    a: "Index.hr. U našem testu bio je citiran u 198 od 1.779 AI odgovora (ChatGPT, Google AI pregled i AI Mode zajedno), ispred Jutarnjeg lista (127) i tportala (126). Mjereno 10. i 11. prosinca 2026. na 302 pitanja."
-  - q: "Je li najčitaniji portal i najcitiraniji u AI odgovorima?"
-    a: "Ne nužno. 24sata je prvi po prometu, a četvrti po AI citatima. Net.hr je treći po prometu, a zadnji od 20 portala sa 6 citata. Story je 13. po prometu, a 6. po citatima."
-  - q: "Što najbolje prati AI vidljivost portala?"
-    a: "Nijedna mjera nije jasno bolja od druge. Na svih 335 portala iz naše baze AI citate podjednako prate promet (Spearman 0,51), Domain Rating (0,48) i broj domena koje linkaju na portal (0,46). To je povezanost, ne dokaz uzroka."
+    a: "Index.hr, kad se zbroje svi alati, a poddomene broje zasebno. Naveden je kao izvor u 94 od 1.646 odgovora ChatGPT-a, Google AI pregleda i AI Modea (95 % raspon 66 do 125). Kad se zbroje sve poddomene iste domene, dnevnik.hr ima 115 odgovora, ali razlika prema Indexu nije sigurna. Mjereno 28. i 29. prosinca 2026."
+  - q: "Citiraju li ChatGPT i Google iste portale?"
+    a: "Ne. U ChatGPT-u je na novim pitanjima najčešći HRT sa svim poddomenama (21 od 600 odgovora), iako prednost nije sigurna. Kreni zdravo, Telegram, Dnevno, MojTV i Direktno ChatGPT nije naveo ni u jednom od 1.264 odgovora, a Googleovi alati jesu."
+  - q: "Što znači „premalo podataka”?"
+    a: "Portal ima manje od 10 odgovora ili su svi iz manje od 5 pitanja. Znamo da ga je AI naveo, ali jedan ili dva odgovora više mogu biti slučajnost, pa mu ne dajemo mjesto. Takvih je portala 85."
+  - q: "Zašto mog portala nema?"
+    a: "Možda nije na našem popisu od 335 portala. Ako jest, a piše „nije naveden”, nema ga u izvorima na ovih 300 pitanja. Na drugima može biti drukčije: od 227 takvih portala njih 65 bilo je navedeno na starim pitanjima. Provjerite i blokira li vaš robots.txt OAI-SearchBot ili Googlebot."
   - q: "Izbacuje li blokiranje GPTBota portal iz ChatGPT-a?"
-    a: "Ne. HRT u robots.txt blokira GPTBot i ChatGPT-User, a u ChatGPT-u je citiran u 45 odgovora, drugi od 20 portala. OpenAI piše da su postavke za GPTBot i OAI-SearchBot neovisne; za ChatGPT pretragu važan je OAI-SearchBot."
-  - q: "Kako ste mjerili AI odgovore?"
-    a: "Preko DataForSEO-a smo 302 pitanja postavili ChatGPT-u, Google AI pregledu i Google AI Modeu, s lokacijom Hrvatska i hrvatskim jezikom, dva dana zaredom. Za svaki odgovor zabilježili smo sve citirane izvore. Svi odgovori su u CSV-u ispod članka."
+    a: "Ne. HRT u robots.txt blokira GPTBot i ChatGPT-User, a među najčešćim je portalima u ChatGPT-u. OpenAI piše da su postavke za GPTBot i OAI-SearchBot neovisne; za ChatGPT pretragu važan je OAI-SearchBot."
 sources:
   - name: "OpenAI: Overview of OpenAI Crawlers"
     url: "https://developers.openai.com/api/docs/bots"
-  - name: "Google: Google-Extended"
-    url: "https://developers.google.com/crawling/docs/google-extended"
-  - name: "Google: kontrole za generativni AI u pretrazi"
-    url: "https://developers.google.com/search/docs/fundamentals/gen-ai-controls"
-  - name: "Muck Rack: Generative AI relies heavily on earned media and journalism (srpanj 2025.)"
-    url: "https://markets.financialcontent.com/thepilotnews/article/gnwcq-2025-7-23-muck-rack-study-generative-ai-relies-heavily-on-earned-media-and-journalism"
-  - name: "BuzzStream i Citation Labs: News publications and AI citations"
-    url: "https://www.buzzstream.com/blog/news-publications-ai-citations/"
-  - name: "Ahrefs: AI brand visibility correlations"
-    url: "https://ahrefs.com/blog/ai-brand-visibility-correlations/"
-  - name: "Cloudflare: Content Independence Day, AI options (srpanj 2026.)"
-    url: "https://blog.cloudflare.com/content-independence-day-ai-options/"
-  - name: "SparkToro: AIs are highly inconsistent when recommending brands"
-    url: "https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/"
+  - name: "Ahrefs: How to Get Cited by ChatGPT (prosinac 2026.)"
+    url: "https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/"
+  - name: "Google: Creating helpful, reliable, people-first content"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  - name: "DataForSEO: We asked ChatGPT and Google about our company (prosinac 2026.)"
+    url: "https://dataforseo.com/blog/we-asked-chatgpt-and-google-about-our-company"
+  - name: "Fractl: Answer engine optimization (studeni 2026.)"
+    url: "https://www.frac.tl/answer-engine-optimization/"
+  - name: "BuzzStream: razgovor s Jeremyjem Moserom (prosinac 2026.)"
+    url: "https://www.buzzstream.com/blog/jeremy-moser-podcast/"
+  - name: "Ahrefs: How stable are AI citations"
+    url: "https://ahrefs.com/blog/how-stable-are-ai-citations/"
+  - name: "JBH: ChatGPT is the new front page (listopad 2026.)"
+    url: "https://jbh.co.uk/blog/ai/chatgpt-is-the-new-front-page/"
+  - name: "Ahrefs: Schema and AI citations"
+    url: "https://ahrefs.com/blog/schema-ai-citations/"
+  - name: "Google: AI optimization guide"
+    url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+  - name: "Ahrefs: BLUF, odgovor na početku teksta"
+    url: "https://ahrefs.com/blog/bluf/"
 changes:
+  - date: 2026-12-29
+    kind: correction
+    text: "U prvom brojanju, od 11. prosinca, pogriješili smo kod pet portala, u broju odgovora i u dvije tvrdnje o temama. Google dio stranica označava samo nazivom izvora, pa smo neke pripisali krivom portalu ili ih izostavili. Brojke u tablici odnose se na ista 302 stara pitanja. Ostalih 15 portala bilo je točno. Povezanost je izračunata ponovno, s razriješenim svim nazivima izvora."
+    rows:
+      - { label: "Večernji list (s Ordinacijom.hr)", before: 108, after: 116 }
+      - { label: "HRT", before: 78, after: 80 }
+      - { label: "Novi list (sa Zadarskim listom)", before: 20, after: 24 }
+      - { label: "Slobodna Dalmacija", before: 72, after: 73 }
+      - { label: "Hercegovina​.info", before: 16, after: 13 }
+      - { label: "Odgovori s tekstom (51 je bio prazan)", before: 1779, after: 1728 }
+      - { label: "Pretrage s AI pregledom", before: "571 od 604", after: "571 od 602 (dvije su završile greškom)" }
+      - { label: "Teme", before: "Svaka tema ima svog vlasnika", after: "Jasno vodi samo Kreni zdravo u zdravlju" }
+      - { label: "Kreni zdravo u zdravlju", before: "Više citata od svih ostalih portala zajedno", after: "Podjednako: Kreni zdravo 55 odgovora, svi ostali zajedno 54" }
+      - { label: "Povezanost s prometom (335 portala)", before: "0,51", after: "0,61" }
+      - { label: "Povezanost s Domain Ratingom (335 portala)", before: "0,48", after: "0,53" }
+      - { label: "Povezanost s domenama koje linkaju (335 portala)", before: "0,46", after: "0,52" }
+  - date: 2026-12-29
+    kind: refresh
+    text: "Dodali smo 300 novih pitanja odabranih bez podatka o tome tko se rangira i postavili ih u dva kruga. Ljestvica sada obuhvaća svih 335 portala i računa se samo na tim pitanjima. Stara pitanja, od 10. i 11. prosinca, išla su u prilog najvećim portalima, pa se stari i novi brojevi ne mogu izravno uspoređivati. Devet od 20 portala s prve ljestvice sada nema dovoljno podataka za mjesto: Story, RTL, Dnevno, MojTV, Novi list, Direktno, Hercegovina.info, Gol.hr i Net.hr. Story je, na primjer, zajedno sa Sensom bio naveden u 83 odgovora, a sada je u 8. Pitanja su druga, pa to ne znači da ga AI sada rjeđe navodi. Mogući je razlog što je među starim pitanjima bilo puno više upita o poznatim osobama."
+    rows:
+      - { label: "Portala na ljestvici", before: "20", after: "335" }
+      - { label: "Pitanja za ljestvicu", before: "302", after: "300 novih" }
+      - { label: "Portala s mjestom na ljestvici", before: "20", after: "19" }
   - date: 2026-12-28
     kind: correction
     text: "Napisali smo da linkovi s drugih webova prate AI vidljivost bolje od prometa. To smo zaključili iz samo 20 portala i nije točno. Na svih 335 portala iz naše baze promet i linkovi podjednako su povezani s brojem AI citata. Ispravili smo i podatak o vlasništvu: Net.hr i Dnevnik.hr ne pripadaju istoj medijskoj kući. Ljestvica portala nije se promijenila."
@@ -66,166 +98,188 @@ changes:
       - { label: "AI Mode", before: "24 %", after: "24 % (39 od 161 pitanja)" }
 ---
 
-U 1.779 odgovora ChatGPT-a i Googleovog AI-ja na 302 pitanja o hrvatskim temama najčešće citirani portal je **Index.hr** (198 odgovora). Najčitaniji portal, 24sata, tek je četvrti, a treći najčitaniji, Net.hr, zadnji je od 20 portala sa 6 citata. Veličina portala, dakle, nije dovoljna. Portali s više prometa i portali na koje linka više webova češće su citirani, ali nijedna od te dvije mjere nije jasno bolja.
+**Najčešće naveden pojedinačni hrvatski portal je Index.hr.** ChatGPT i Googleov AI naveli su ga kao izvor u 94 od 1.646 odgovora na 300 pitanja (zbroj svih alata, poddomene zasebno).
 
-Pitanje je važno i izvan medija. Kad AI odgovara, većinom se oslanja na tuđe tekstove: prema Muck Racku više od 95 % citata u AI odgovorima dolazi iz neplaćenih izvora, a otprilike četvrtina iz novinarskih tekstova (srpanj 2025.) [4]. BuzzStream i Citation Labs izmjerili su da članci s news portala čine 14 % od oko 4 milijuna citata koje su skupili za 3.600 upita (siječanj 2026.) [5]. Za hrvatsko tržište takvih podataka nije bilo, pa smo ih skupili.
+- **AI je sigurno naveo 104 od 335 portala, a ChatGPT samo 28.** Dovoljno podataka za mjesto na ljestvici ima ih 19. Za četiri se ne može utvrditi jesu li navedeni.
+- **U zdravlju jasno vodi Kreni zdravo**, naveden u 39 od 120 odgovora. Nijedna druga tema nema jasan vodeći portal i na novim i na starim pitanjima.
+- **Kod pitanja o kupnji AI rijetko navodi hrvatske portale:** u 9 % odgovora. Kod tema koje se mijenjaju iz dana u dan navodi ih u 43 %.
 
-## Ukratko
+## Ljestvica svih 335 portala
 
-- **Ljestvica:** Index.hr (198), Jutarnji list (127), tportal (126), 24sata (116) i Večernji list (108) čine vrh. Net.hr (6), Gol.hr (15) i Hercegovina.info (16) su na dnu.
-- **Teza nije potvrđena:** očekivali smo da linkovi s drugih webova prate AI vidljivost bolje od prometa. Na 20 najvećih portala tako je izgledalo (0,69 prema 0,58), ali na svih 335 iz naše baze podjednako su povezani: promet 0,51, linkovi 0,46.
-- **ChatGPT i Google ne biraju iste portale:** HRT je drugi u ChatGPT-u, a 13. u AI pregledu. Kreni zdravo, Telegram, Dnevno, MojTV i Direktno u 604 ChatGPT odgovora nisu citirani nijednom, a u Googleovim jesu.
-- **Portali nisu glavni izvor:** ChatGPT je nekog od 20 portala citirao u 27 % odgovora, institucije u 37 %, a u 29 % odgovora nije naveo nijedan izvor.
-- **Blokiranje GPTBota ne izbacuje iz ChatGPT-a:** HRT ga blokira, a u ChatGPT-u ima 45 citata.
+<div data-embed="aip-ljestvica"><p><a href="#aip-ljestvica">Otvorite tablicu svih 335 portala</a></p></div>
 
-## Kako smo mjerili
+- **Mjesto ima raspon.** Raspon pokazuje gdje bi portal vjerojatno bio s drugim, sličnim pitanjima. Index.hr je prvi s prednošću od 48 odgovora (raspon 17–⁠79). Bez pitanja o receptima i dalje je prvi, ali prednost više nije sigurna. Od 2. do 8. mjesta redoslijed nije siguran.
+- **„Premalo podataka”** piše uz portale s manje od 10 odgovora ili manje od 5 pitanja. Za njih znamo samo da su navedeni.
+- **„Ne može se utvrditi”** piše uz HRT Sport, Express, JoomBoos i Divu. Google poddomene tih kuća označava zajedničkim nazivom, pa ne znamo pripada li koji navod njima.
+- **Poddomene se broje zasebno.** Kreni zdravo je zato odvojen od Dnevnika.hr.
 
-- **Portali:** 20 najvećih po organskom prometu s našeg popisa od [335 hrvatskih portala](/portali/) (Ahrefs, listopad 2026.). Dnevnik.hr mjerimo bez poddomena Kreni zdravo i Gol.hr, koji su na popisu posebno.
-- **Pitanja:** 302 pitanja na hrvatskom u 15 tema, od recepata i mirovina do sporta i TV programa.
-  - 159 je iz Ahrefsa: stvarni upiti za koje je barem jedan od 20 portala u Google top 10 i za koje Google prikazuje AI pregled.
-  - 143 smo sastavili ručno, da teme budu ravnomjernije zastupljene. Pitanja o osmrtnicama smo izostavili.
-- **Alati:** ChatGPT (chatgpt.com s web pretragom), Google AI pregled i Google AI Mode, lokacija Hrvatska, jezik hrvatski, preko DataForSEO-a.
-- **Dva kruga:** sva pitanja postavili smo 10. i 11. prosinca 2026. Google je AI pregled prikazao za 571 od 604 pretrage, pa je ukupno 1.779 AI odgovora.
-- **Što brojimo:** u koliko je odgovora portal naveden kao izvor. Pozicija unutar odgovora se stalno mijenja, a prisutnost u odgovoru je stabilnija mjera [8].
-- **Druga provjera:** naš broj citata usporedili smo s Ahrefsovim brojem AI citata za Hrvatsku. Poredak se poklapa (korelacija 0,87), pa rezultat nije slučajnost naših pitanja.
+Kad se zbroje sve poddomene iste domene, vrh izgleda drukčije. Razlika između prve dvije domene nije sigurna.
 
-## Nalaz 1: Index.hr je prvi, a treći najčitaniji portal gotovo ne postoji
-
-<div data-embed="aip-ljestvica"></div>
-
-| Portal | Mjesto po prometu | ChatGPT | AI pregled | AI Mode | Ukupno | Na 100.000 posjeta |
-| --- | --- | --- | --- | --- | --- | --- |
-| Index.hr | 2 | 48 | 88 | 62 | 198 | 3,4 |
-| Jutarnji list | 5 | 30 | 65 | 32 | 127 | 6,3 |
-| tportal | 7 | 32 | 57 | 37 | 126 | 10,9 |
-| 24sata | 1 | 23 | 55 | 38 | 116 | 1,9 |
-| Večernji list | 6 | 18 | 67 | 23 | 108 | 5,4 |
-| Story | 13 | 20 | 32 | 31 | 83 | 15,7 |
-| HRT | 10 | 45 | 18 | 15 | 78 | 9,0 |
-| Slobodna Dalmacija | 8 | 15 | 35 | 22 | 72 | 6,6 |
-| Kreni zdravo | 11 | 0 | 43 | 28 | 71 | 9,1 |
-| Telegram | 9 | 0 | 35 | 11 | 46 | 4,6 |
-| N1 | 17 | 9 | 23 | 13 | 45 | 13,4 |
-| RTL | 15 | 20 | 12 | 12 | 44 | 11,1 |
-| Dnevnik.hr | 4 | 8 | 21 | 7 | 36 | 1,4 |
-| Dnevno | 16 | 0 | 24 | 11 | 35 | 9,2 |
-| MojTV | 12 | 0 | 12 | 8 | 20 | 3,5 |
-| Novi list | 14 | 7 | 7 | 6 | 20 | 4,8 |
-| Direktno | 20 | 0 | 12 | 8 | 20 | 9,1 |
-| Hercegovina.info | 18 | 2 | 10 | 4 | 16 | 5,3 |
-| Gol.hr | 19 | 2 | 12 | 1 | 15 | 5,1 |
-| Net.hr | 3 | 4 | 2 | 0 | 6 | 0,2 |
-
-Tri stvari se ističu:
-
-- **Net.hr je iznimka.** Po prometu je treći, a u 1.779 odgovora citiran je 6 puta. Dnevnik.hr, četvrti po prometu, 13. je po citatima, ali dio citata odlazi na njegovu poddomenu: Kreni zdravo ima 71 citat, dvostruko više od samog Dnevnika (36).
-- **Manji portali koji vrijede više nego što su veliki.** Na 100.000 posjeta najviše citata ima Story (15,7), zatim N1 (13,4) i tportal (10,9). 24sata ima 1,9, a Net.hr 0,2.
-- **Poredak je stabilan, pojedinačni odgovori nisu.** Ljestvica iz prvog i drugog kruga gotovo je ista (korelacija 0,99). Ali kad isto pitanje postavite drugi dan, isti skup portala ponovi se rijetko: u ChatGPT-u kod 29 % pitanja (27 od 94), u AI pregledu kod 44 % (89 od 201), a u AI Modeu kod 24 % (39 od 161). Brojimo samo pitanja kod kojih je barem jednom citiran neki od 20 portala. Jedno pitanje ne govori ništa; ljestvica od stotina pitanja govori.
-
-## Nalaz 2: promet i linkovi podjednako prate AI vidljivost
-
-Naša teza bila je da AI citira portale kojima „vjeruje” ostatak weba, a ne samo najveće. Podaci je nisu potvrdili. Za svih 20 portala izmjerili smo promet, broj ključnih riječi, Domain Rating i broj domena koje linkaju (bez spama), a posebno i domene koje linkaju i same imaju barem 1.000 posjeta mjesečno.
-
-<div data-embed="aip-scatter"></div>
-
-| Mjera | Korelacija s AI citatima | Kad se izuzme utjecaj prometa |
+| Domena | Odgovora | 95 % raspon |
 | --- | --- | --- |
-| Domene koje linkaju (DataForSEO, bez spama) | 0,69 | 0,47 |
-| Domene koje linkaju i imaju 1.000+ posjeta | 0,63 | 0,40 |
-| Promet (Ahrefs) | 0,58 | |
-| Broj ključnih riječi | 0,56 | 0,05 |
-| Domene koje linkaju (Ahrefs) | 0,55 | 0,19 |
-| Domain Rating | 0,47 | 0,19 |
+| **dnevnik.hr** (Kreni zdravo, Punkufer, Zadovoljna) | 115 | 84–⁠148 |
+| **index.hr** (Index Recepti) | 94 | 66–⁠125 |
+| **24sata.hr** (Gastro, Miss7) | 56 | 37–⁠78 |
+| **tportal.hr** | 46 | 27–⁠67 |
+| **hrt.hr** (HRT Vijesti, Hrvatski radio) | 46 | 26–⁠69 |
+| **jutarnji.hr** | 39 | 23–⁠57 |
+| **telegram.hr** | 36 | 20–⁠54 |
+| **vecernji.hr** (Ordinacija.hr) | 33 | 20–⁠48 |
 
-Što to znači:
+## Što smo našli
 
-- **Veliki portal ima više citata jer je velik, ali ne samo zato.** Net.hr je treći po prometu, a zadnji po citatima. Kad se kod ovih 20 portala izuzme utjecaj prometa, broj ključnih riječi više ne govori ništa (0,05).
-- **Domain Rating ne govori više od prometa.** Ahrefs je na 75.000 brendova izmjerio još slabiju vezu DR-a i AI vidljivosti (0,27 do 0,33). Najjača je ondje bila veza sa spominjanjima brenda na drugim webovima (0,66 do 0,71) [6].
-- **„Kvalitetni” linkovi nisu jači od svih linkova.** Očekivali smo da će domene s 1.000+ posjeta biti bolji pokazatelj. Nisu (0,63 prema 0,69). Na 20 portala razlika je premala da bi išta značila.
+### 1. Više mjesto na Googleu prati češći citat, ali ga ne jamči
 
-Na samo 20 portala razlika između 0,69 i 0,58 nije pouzdana: s nešto drukčijim izborom portala lako bi ispala obrnuta. Ovisi i o alatu, jer su s Ahrefsovim brojem domena linkovi (0,55) iza prometa (0,58).
+<div data-embed="aip-google"></div>
 
-Zato smo isto izračunali za svih 335 portala iz [naše baze](/portali/), odnosno 311 domena kad se poddomene spoje:
+Otprilike dvije od tri stranice koje AI pregled navodi nisu na prvoj stranici Googlea za isto pitanje (64 do 70 %, na starim pitanjima 76 do 80 %). Mjesto na Googleu ipak nije nevažno: stranice s prva tri mjesta navodi 7 do 8 postotnih bodova češće od ostalih (raspon 4–⁠11).
 
-| Mjera (Ahrefs) | Korelacija s AI citatima, svi portali |
-| --- | --- |
-| Promet | 0,51 |
-| Domain Rating | 0,48 |
-| Domene koje linkaju | 0,46 |
+**Net.hr odskače.** Na novim pitanjima bio je na prvoj stranici u 31 pretrazi s AI pregledom, a naveden je u 2. Da ga je AI birao kao ostale portale na istim mjestima, bilo bi ih oko 11. Na starim pitanjima bilo je slično: 83 pretrage i 1 citat. Uzrok se iz ovih podataka ne vidi.
 
-Razlike su premale da bi se išta proglasilo boljim (raspon razlike između prometa i linkova: od −0,03 do 0,13, uz 95 % pouzdanosti). Sve tri mjere uglavnom govore isto: veći i poznatiji portali češće su citirani. Što je uzrok, iz ovih podataka ne znamo.
+### 2. Najviše prostora portali imaju u svježim temama
 
-## Nalaz 3: ChatGPT i Google ne citiraju iste portale
+<div data-embed="aip-vrste"></div>
 
-| Portal | ChatGPT | AI pregled | AI Mode |
-| --- | --- | --- | --- |
-| HRT | 45 | 18 | 15 |
-| RTL | 20 | 12 | 12 |
-| Kreni zdravo | 0 | 43 | 28 |
-| Telegram | 0 | 35 | 11 |
-| Dnevno | 0 | 24 | 11 |
-| MojTV | 0 | 12 | 8 |
-| Direktno | 0 | 12 | 8 |
+Razlika između kupnje i stalnih pitanja ostaje i unutar istih tema (14,5 bodova, raspon 9–⁠20). U samom ChatGPT-u nije potvrđena.
 
-- **HRT** je u ChatGPT-u drugi, odmah iza Index.hr (45 prema 48), a u Googleovom AI pregledu tek 13.
-- **Pet portala ChatGPT nije citirao nijednom** u 604 odgovora: Kreni zdravo, Telegram, Dnevno, MojTV i Direktno. U Googleovim AI odgovorima zajedno imaju 192 citata.
-- Zajednički tehnički razlog nismo našli. Telegram, Dnevno i Direktno u robots.txt puštaju sve crawlere, a Kreni zdravo blokira GPTBot, ali ne i OAI-SearchBot, koji je za ChatGPT pretragu važan. Što ChatGPT odvaja od ovih pet portala, iz naših podataka ne možemo reći.
-
-Za portal to znači da „AI vidljivost” nije jedna brojka. Treba je mjeriti posebno za ChatGPT i posebno za Google.
-
-## Nalaz 4: portali su manjina izvora, institucije i Facebook nisu
+Prostora ima i za manje: u 150 od 449 odgovora koji navode neki portal nije naveden nijedan od 20 portala s najviše prometa iz Googlea (33 %, raspon 27–⁠40 %).
 
 <div data-embed="aip-izvori"></div>
 
-- **ChatGPT** u 29 % odgovora nije naveo nijedan izvor. Kad jest, češće su to institucije (vlada.gov.hr, HZMO, HZZO, Narodne novine i slično, u 37 % odgovora) nego portali (27 %).
-- **Google AI pregled** najviše se oslanja na portale: nekog od 20 portala citira u 60 % odgovora. Ali u 27 % odgovora citira i društvene mreže, najčešće Facebook (u 97 odgovora).
-- **AI Mode** je između: portali u 42 % odgovora, institucije u 31 %.
+Najčešći pojedinačni izvor je Wikipedija, u 194 od 1.646 odgovora.
 
-## Nalaz 5: svaka tema ima svog vlasnika
+### 3. ChatGPT i Google ne biraju iste portale
 
-<div data-embed="aip-teme"></div>
+- **HRT sa svim poddomenama** najčešći je portal u ChatGPT-u: 21 od 600 odgovora. Slijede tportal (9) i Index.hr (8). Prednost HRT-a nije sigurna (razlika 12, raspon od −2 do 27).
+- **U AI pregledu i AI Modeu** prvi je Index.hr (47 i 39 odgovora) kad se poddomene broje zasebno. Kad se zbroje, ispred njega je dnevnik.hr (60 i 50), ali razlika nije sigurna.
+- **Kreni zdravo, Telegram, Dnevno, MojTV i Direktno** ChatGPT nije naveo ni u jednom od 1.264 odgovora, starih i novih. Među stranicama koje je dohvatio pojavljuju se ukupno 7 puta, a Index.hr 118 puta. Zapinje prije citiranja, a razlog ne znamo.
 
-- **Zdravlje:** Kreni zdravo je citiran u 55 od 173 odgovora, više od svih ostalih portala zajedno.
-- **TV i zabava:** RTL (30) i MojTV (19) vode, jer imaju program i stranice emisija.
-- **Lifestyle i poznati:** tportal (57) i Story (53).
-- **Recepti i sport:** Index.hr (42 i 30).
-- **Financije i mirovine:** portali gube. Institucije su citirane u 69 % odgovora, a 20 portala u 22 %.
+### 4. ChatGPT češće navodi stranice s početka popisa
 
-Specijalizirana rubrika ili poddomena dobiva citate za svoju temu, čak i kad je matični portal u AI odgovorima slab.
+ChatGPT za pitanje dohvati popis stranica, pa navede samo neke. Prvu stranicu u popisu koji smo dobili naveo je u 71 % slučajeva (541 od 759, raspon 68–⁠75 %), a 11. i niže u 5 do 6 % (oko 2.400 stranica). Tako je u svih 15 tema i u oba kruga. Taj redoslijed nije dokumentiran, a možda na njega utječe i samo citiranje.
 
-<div data-embed="aip-pitanja"></div>
+Od svih dohvaćenih stranica hrvatskih portala naveo je oko trećinu (538 od 1.642, raspon 30–⁠36 %), a na novim pitanjima oko četvrtinu (104 od 398).
 
-## Dodatno: što smo otkrili usput
+### 5. Naznaka: svježiji članak istog portala prolazi češće
 
-**Blokiranje GPTBota ne izbacuje portal iz ChatGPT-a.** HRT u robots.txt blokira GPTBot i ChatGPT-User, a u ChatGPT-u je drugi od 20 portala. To se slaže s OpenAI-jevom dokumentacijom: GPTBot skuplja sadržaj za treniranje modela, OAI-SearchBot stranice za ChatGPT pretragu, a postavke su neovisne [1]. Dnevnik.hr, Kreni zdravo i Gol.hr blokiraju GPTBot, Google-Extended, ClaudeBot i CCBot.
+Za 17 pitanja ChatGPT je s istog portala dohvatio i članak mlađi od 30 dana i stariji. Svježi je naveo u 21 od 28 slučajeva, a stariji u 7 od 42. Uzorak je malen, neki se članci ponavljaju, a pitanja su uglavnom o temama koje se mijenjaju, npr. o prosječnoj mirovini.
 
-**Google-Extended ne odlučuje o AI pregledu.** Google piše da Google-Extended ne utječe na prikazivanje u Google pretrazi [2]. Za AI pregled i AI Mode stranica mora biti dostupna Googlebotu, a izlazak iz njih uređuje se u Search Consoleu ili oznakama nosnippet i max-snippet [3].
+### 6. Izvori se mijenjaju, ljestvica puno manje
 
-**Vatrozid može blokirati i kad robots.txt pušta.** Kad smo s poslužitelja u podatkovnom centru otvorili naslovnice, Dnevnik.hr, Slobodna Dalmacija, Kreni zdravo i Gol.hr vratili su Cloudflareovu provjeru „Just a moment”, a MojTV grešku 403. Slobodna Dalmacija ipak ima 72 citata, pa iz toga ne zaključujemo ništa o AI crawlerima. Ali Cloudflare od 15. rujna 2026. novim domenama na stranicama s oglasima zadano blokira crawlere za treniranje i AI agente, dok crawlere za pretragu pušta [7]. Svaki portal na Cloudflareu trebao bi provjeriti što mu je uključeno.
+Nakon oko 8 sati ChatGPT je na ista pitanja ponovno naveo 36 % istih stranica (208 od 571, raspon 32–⁠41 %) i oko polovicu istih webova. Na ljestvici je u drugom krugu ostalo 9 od prvih 10 portala. Jedno pitanje postavljeno jednom zato govori malo.
+
+### 7. Što se nije potvrdilo
+
+- **Linkovi kao bolji pokazatelj od prometa:** na 301 domeni broj AI citata podjednako je povezan s prometom (0,51, raspon 0,42–⁠0,59) i s brojem domena koje linkaju (0,45, raspon 0,34–⁠0,55). Razlika nije sigurna.
+- **Schema:** strukturirane podatke ima 96,4 % navedenih i 96,9 % preskočenih članaka. FAQ oznake nije imao nijedan, pa o njima ne možemo suditi. Ni [Ahrefs](https://ahrefs.com/blog/schema-ai-citations/) nije vidio siguran porast nakon dodavanja sheme na 1.885 stranica, a [Google](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) piše da za AI pretragu nije potrebna.
+- **Potpisan autor:** 35,2 % navedenih i 34,6 % preskočenih članaka.
+- **Duljina, broj brojki i naknadna izmjena:** razliku nismo našli.
+- **Odgovor na početku teksta:** za ChatGPT nije potvrđen. Kod Googleova AI pregleda [Ahrefs](https://ahrefs.com/blog/bluf/) vidi razliku, 42 % navedenih prema 34 % preskočenih stranica o temi.
+
+Schema, autor, duljina i brojke dolaze iz usporedbe 364 navođenja i 575 preskakanja u ChatGPT-u. Isti se članci ponavljaju: različitih je oko 280 i 450. Odgovor na početku teksta, u prvih 60 riječi, ocijenio je AI na 182 navođenja i 232 preskakanja. Čitatelju i Googleu te stvari i dalje mogu koristiti.
+
+## Tri savjeta za urednika portala
+
+### Provjerite može li ChatGPT doći do vas
+
+Savjet daje Louise Linehan iz [Ahrefsa](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/), a potvrđuje ga [OpenAI](https://developers.openai.com/api/docs/bots): stranice koje isključe OAI-SearchBot ne prikazuju se u odgovorima ChatGPT pretrage.
+
+1. U robots.txt provjerite da ništa ne zabranjuje `OAI-SearchBot`. `GPTBot` služi za treniranje i možete ga blokirati odvojeno. HRT ga blokira, a u ChatGPT-u je među najčešćima.
+2. Provjerite vatrozid. Na Cloudflareu u postavkama AI crawlera „Search” mora biti na Allow.
+3. U zapisima poslužitelja potražite posjete `OAI-SearchBota` važnim člancima.
+4. Nakon izmjene robots.txt pričekajte oko 24 sata.
+
+Uredan robots.txt nije dovoljan: Kreni zdravo, Direktno, Telegram i Dnevno ne zabranjuju OAI-SearchBot, a ChatGPT ih ne navodi.
 
 <div data-embed="aip-robots"></div>
 
-## Zaključci: što portal može napraviti
+### Osvježite podatak, pa tek onda datum
 
-1. **Provjeriti robots.txt i vatrozid.** OAI-SearchBot i Googlebot moraju moći čitati stranice; GPTBot i Google-Extended može blokirati tko ne želi da mu se sadržaj koristi za treniranje, bez gubitka u pretrazi [1][2].
-2. **Mjeriti posebno ChatGPT i posebno Google.** Rezultati se razlikuju toliko da jedan alat ne govori ništa o drugom.
-3. **Ulagati u teme koje portal može „posjedovati”.** Kreni zdravo u zdravlju, RTL i MojTV u TV programu, Story u lifestyleu: specijalizirani sadržaj dobiva citate i kad matični portal ne dobiva.
-4. **Biti izvor za druge webove.** Portali na koje linka više domena češće su u AI odgovorima. Vlastita istraživanja, podaci i servisne stranice (cijene, rokovi, upute) stvari su na koje drugi linkaju.
-5. **Mjeriti na stotinama pitanja, ne na jednom.** Isti odgovor sutra izgleda drukčije; tek ljestvica preko mnogo pitanja pokazuje stvarno stanje.
+Louise Linehan iz [Ahrefsa](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/) savjetuje da prvo osvježite činjenice, a tek onda datum. Među stranicama s vidljivim datumom zadnjih je 12 mjeseci objavljeno ili osvježeno 64 % onih koje je ChatGPT naveo i 50 % onih koje je preskočio. I sama upozorava da novije stranice možda samo bolje pokrivaju temu. [Google](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) promjenu datuma bez bitne promjene sadržaja navodi kao znak upozorenja.
 
-Ako uređujete jedan od ovih portala, javite nam se i poslat ćemo vam popis pitanja za koja je vaš portal citiran i za koja nije. Za tvrtke koje žele isti test za svoja pitanja, pogledajte [AI vidljivost](/ai-vidljivost/).
+1. Popišite članke čiji se odgovor mijenja: mirovine, cijene, rokovi, rasporedi.
+2. Kad izađe novi podatak, objavite tekst s njim i u naslovu napišite razdoblje.
+3. Iz starog teksta stavite poveznicu na novi.
+4. Datum mijenjajte samo kad se promijenio sadržaj.
 
-## Ograničenja
+U našem mjerenju ChatGPT je svježi članak istog portala naveo u 21 od 28 slučajeva, a stariji u 7 od 42. To je naznaka na samo 17 pitanja.
 
-- Ljestvica obuhvaća 20 najvećih portala. Korelacije smo provjerili na svih 335, ali one pokazuju povezanost, ne uzrok.
-- Kod dijela odgovora Google prikazuje samo naziv izvora, bez adrese. Te izvore u računu za 335 portala nismo mogli pripisati portalu.
-- Mjerili smo dva dana u prosincu, s jedne lokacije, bez prijavljenog korisnika. Stvarni korisnici mogu dobiti drukčije odgovore.
-- Pitanja iz Ahrefsa biraju upite za koje portali već rangiraju, što ide u korist velikim portalima. Zato smo dodali 143 ručna pitanja.
-- Domene s 1.000+ posjeta računali smo na 3.000 najjačih domena koje linkaju na svaki portal, jer bi sve domene za velike portale bile preskupe. Za velike portale taj broj je zato nešto niži od stvarnog.
-- Razvrstavanje izvora (institucije, mediji, društvene mreže) je strojno i približno.
+### Razdvojite „nije nas našao” od „našao nas je i preskočio”
+
+Podjelu preporučuje Rahul Shrestha na blogu [DataForSEO-a](https://dataforseo.com/blog/we-asked-chatgpt-and-google-about-our-company). Njegovu je stranicu ChatGPT u 13 od 15 slučajeva samo dohvatio, a u 2 naveo.
+
+1. Odaberite 20 pitanja na koja imate dobar članak.
+2. Spremite odgovore alatom koji vraća dohvaćene (`search_results`) i navedene stranice (`sources`).
+3. Ako vas nema, krenite od prvog savjeta i provjerite imate li članak točno o tome.
+4. Ako ste preskočeni, otvorite navedeni članak i usporedite koji potpunije odgovara i ima noviji podatak.
+
+Za usporedbu: hrvatski portali prosječno su navedeni kod trećine dohvaćenih stranica.
+
+## Tri savjeta za tvrtku koja želi biti spomenuta
+
+Mjerili smo koje portale AI navodi. Koliko pritom spominje tvrtke, nismo mjerili.
+
+### Birajte medij i temu, pa tek onda članak
+
+Agencija [Fractl](https://www.frac.tl/answer-engine-optimization/) savjetuje da nađete publikacije koje AI navodi u vašoj kategoriji i ondje zaradite objavu. Jeremy Moser ([BuzzStream](https://www.buzzstream.com/blog/jeremy-moser-podcast/)) upozorava da popis navedenih članaka brzo zastari.
+
+1. [Odaberite svoju temu u ljestvici](#aip-ljestvica). U kartici svakog portala su pitanja u kojima je naveden.
+2. [Pretražite 602 pitanja](#aip-pitanja) po riječi iz svoje djelatnosti i pogledajte koga AI navodi kad ne navodi portale.
+3. Dodajte pitanja koja kupac postavlja prije nego što zna za vas i zabilježite koje medije navode ChatGPT i Google.
+4. Zadržite medije koji se ponavljaju na više pitanja i u više mjerenja.
+5. Ponudite im vlastiti podatak, stručnjaka za izjavu ili lokalni primjer.
+
+**Kad kupac pita što kupiti ili koliko nešto košta, AI rijetko navodi portale:** u 25 od 283 odgovora (9 %, raspon 5–⁠13 %). Objavu na portalu zato radije planirajte za teme koje se mijenjaju i za objašnjenja nego za samu kupnju.
+
+Kod nas je nakon 17 do 18 dana ChatGPT ponovno naveo 21 do 27 % istih stranica i 52 do 57 % istih webova (43 pitanja).
+
+### Mjerite isti popis pitanja više puta
+
+[Ahrefs](https://ahrefs.com/blog/how-stable-are-ai-citations/) je kroz 20 dana pratio 37.500 citata: u ChatGPT-u je 59 % navedenih webova nestalo već sljedeći dan, a oko 75 % nestalih u svim alatima vratilo se unutar 20 dana.
+
+1. Zaključajte 20 do 30 pitanja i ne mijenjajte riječi.
+2. Postavite ih barem triput, u različitim danima.
+3. Bilježite u koliko ste mjerenja navedeni, npr. „4 od 7”.
+4. Odvojeno vodite stranicu, web i spomen imena tvrtke.
+
+### Budite u medijima redovito
+
+Andy Blason ([JBH](https://jbh.co.uk/blog/ai/chatgpt-is-the-new-front-page/)) savjetuje stalnu prisutnost umjesto jedne velike kampanje godišnje. JBH prodaje PR usluge, kao i mi.
+
+1. Isplanirajte jednu temu mjesečno.
+2. Imajte stručnjaka koji isti dan može komentirati vijest iz struke.
+3. Jednom godišnje objavite vlastiti podatak koji se može ponoviti, s istom metodom.
+
+Od 307 različitih članaka hrvatskih portala koje je ChatGPT naveo, 71 % nije starije od godinu dana (raspon 63–⁠80 %), a 33 % od 30 dana (raspon 25–⁠42 %). Dobar stari tekst i dalje prolazi.
+
+## Provjerite pitanja i izvore
+
+<div data-embed="aip-pitanja"><p>Pretraživač radi samo uz uključen JavaScript. Sva pitanja, odgovori i izvori su i u <a href="/data/istrazivanja/ai-vidljivost-portala-odgovori.csv">CSV datoteci</a>.</p></div>
+
+## Kako smo mjerili
+
+| Pitanja | Kad (hrvatsko vrijeme) | Odgovora |
+| --- | --- | --- |
+| 300 novih, za ljestvicu | 28. 12. od 16.39 do 17.24 i 29. 12. od 00.20 do 00.58 | 1.646 |
+| 302 stara | 10. 12. od 20.09 do 20.43 i 11. 12. od 09.07 do 09.57 | 1.728 |
+| 60 starih, kontrola | 28. 12. poslijepodne i 29. 12. iza ponoći | 179 |
+
+- **Nova pitanja** birali smo prema broju pretraga, bez podatka o tome tko se rangira, po 20 u svakoj od 15 tema. Popis je zaključan prije mjerenja.
+- **Stara pitanja** išla su u prilog najvećima: 159 od 302 birano je tako da je barem jedan od 20 portala s najviše prometa iz Googlea (procjena Ahrefsa) već u Googleovih prvih 10. Na tih 159 pitanja portal je naveden u 59 % odgovora, na 143 ručno sastavljena u 46 %, zajedno u 53 %. Na novima je 27 %.
+- **Kontrola** pokazuje da je većina razlike između starih i novih pitanja zbog drugih pitanja, a u AI Modeu dijelom i zbog vremena: na istih 60 pitanja AI Mode je portale navodio u 45 %, pa u 30 % odgovora s tekstom (108 i 60 odgovora, razlika 15 bodova, raspon 4–⁠26). Kod ChatGPT-a i AI pregleda pad nije potvrđen.
+- **Alati:** ChatGPT s web pretragom, Google AI pregled i AI Mode preko DataForSEO-a, lokacija Hrvatska, neprijavljen korisnik.
+- **Brojanje:** jedinica je jedan odgovor. Portal se u njemu broji jednom, koliko god njegovih stranica bilo navedeno. Poddomena s našeg [popisa 335 portala](/portali/) broji se zasebno, a ostale idu matičnom portalu. Prva verzija ljestvice većinu je poddomena zbrajala s matičnim portalom, pa se brojevi u bilješci o ispravku razlikuju od onih u karticama.
+- **Nazivi bez adrese:** Google dio stranica označava samo nazivom izvora, npr. „HRT”. Tada ne vidimo poddomenu, pa uz te portale piše najmanji i najveći broj.
+- **Rasponi** su 95 %, iz ponovnog uzorkovanja pitanja.
+
+**Ograničenja:**
+
+- Dva kruga novih pitanja imaju ista pitanja i razmak od oko 8 sati, u blagdanskom tjednu. To nisu dva neovisna uzorka.
+- Sve su to povezanosti. Uzrok iz njih ne možemo pročitati.
+- Nalazi 4 i 5 i usporedba članaka u nalazu 7 vrijede samo za ChatGPT, jer Google ne pokazuje što je dohvatio i preskočio.
 
 ## Podaci za preuzimanje
 
-Podaci su slobodni za korištenje uz navođenje izvora (CC BY 4.0): [ljestvica portala (CSV)](/data/istrazivanja/ai-vidljivost-portala-ljestvica.csv) i [svih 1.779 odgovora s citiranim izvorima (CSV)](/data/istrazivanja/ai-vidljivost-portala-odgovori.csv).
+Slobodni su za korištenje uz navođenje izvora (CC BY 4.0): [ljestvica 335 portala (CSV)](/data/istrazivanja/ai-vidljivost-portala-ljestvica.csv) i [svi odgovori s navedenim izvorima (CSV)](/data/istrazivanja/ai-vidljivost-portala-odgovori.csv).
 
-Vezani članci: [Koje stranice ChatGPT citira kad netko traži agenciju u Hrvatskoj](/blog/chatgpt-citati-hrvatska/), [Digitalni PR i AI vidljivost](/blog/digitalni-pr-ai-vidljivost/) i [LLM vidljivost: vodič za hrvatske tvrtke](/blog/llm-vidljivost/).
+Vezani članci: [Koje stranice ChatGPT citira kad netko traži agenciju u Hrvatskoj](/blog/chatgpt-citati-hrvatska/), [Digitalni PR i AI vidljivost](/blog/digitalni-pr-ai-vidljivost/) i [LLM vidljivost: vodič za hrvatske tvrtke](/blog/llm-vidljivost/). Isti test za pitanja vaših kupaca radimo u sklopu usluge [AI vidljivost](/ai-vidljivost/).

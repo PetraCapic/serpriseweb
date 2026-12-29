@@ -5,19 +5,35 @@
 // Vrijednosti s "exact" indeksima su točne; ostale su zaokružene na stotinu i u oblačiću imaju "oko".
 import data from '../../data/case-studies.json';
 
-interface Props { body?: string }
-const { body = '' } = Astro.props;
+interface Props { body?: string; lang?: 'hr' | 'en' }
+const { body = '', lang = 'hr' } = Astro.props;
+const en = lang === 'en';
+// Engleski tekstovi grafa su u polju "en" istog ključa i prepisuju hrvatske (naslov, podnaslov, nazivi serija ...).
+const localize = (c: any) => {
+  if (!en || !c.en) return c;
+  const o = { ...c, ...c.en };
+  if (c.en.series) o.series = c.series.map((s: any, i: number) => ({ ...s, ...(c.en.series[i] ?? {}) }));
+  if (c.en.panels) o.panels = c.panels.map((p: any, i: number) => ({ ...p, ...(c.en.panels[i] ?? {}) }));
+  if (c.en.marks) o.marks = c.marks.map((m: any, i: number) => ({ ...m, ...(c.en.marks[i] ?? {}) }));
+  if (c.en.items) o.items = c.items.map((it: any, i: number) => ({ ...it, ...(c.en.items[i] ?? {}) }));
+  if (c.en.sub2) o.sub2 = { ...c.sub2, ...c.en.sub2 };
+  if (c.en.rows) o.rows = c.rows.map((row: any, i: number) => [c.en.rows[i] ?? row[0], row[1], row[2]]);
+  return o;
+};
+const T = en
+  ? { about: 'about', table: 'Data table', month: 'Month', total: 'Total', kw: 'Keyword', arts: 'Articles', visits: 'visits', vsPrev: 'vs previous month', newLinks: (n: number) => `${n} new link${n === 1 ? '' : 's'}`, withLink: (n: number) => `${n} article${n === 1 ? '' : 's'} with a link`, place: (n: number) => `position ${n}`, gained: (n: number) => `up ${n} places`, k: 'k' }
+  : { about: 'oko', table: 'Podaci u tablici', month: 'Mjesec', total: 'Ukupno', kw: 'Ključna riječ', arts: 'Članci', visits: 'posjeta', vsPrev: 'u odnosu na prethodni mjesec', newLinks: (n: number) => `${n} novih linkova`, withLink: (n: number) => `${n} ${n === 1 ? 'članak' : n < 5 ? 'članka' : 'članaka'} s linkom`, place: (n: number) => `${n}. mjesto`, gained: (n: number) => `+${n} mjesta`, k: ' tis.' };
 
 type Series = { name: string; values: number[]; exact?: number[]; labels?: number[] };
 type Chart = any;
-const charts: [string, Chart][] = Object.entries(data as Record<string, Chart>).filter(([key]) => body.includes(`data-embed="cs-${key}"`));
+const charts: [string, Chart][] = Object.entries(data as Record<string, Chart>).filter(([key]) => body.includes(`data-embed="cs-${key}"`)).map(([k, c]) => [k, localize(c)]);
 
-const MS = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
-const ML = ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'];
-const mShort = (ym: string) => { const [y, m] = ym.split('-').map(Number); return { m: MS[m - 1], y: `${y}.`, first: m === 1 }; };
-const mLong = (ym: string) => { const [y, m] = ym.split('-').map(Number); return `${ML[m - 1]} ${y}.`; };
-const num = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-const val = (v: number, exact: boolean) => (exact ? num(v) : `oko ${num(v)}`);
+const MS = en ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
+const ML = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'];
+const mShort = (ym: string) => { const [y, m] = ym.split('-').map(Number); return { m: MS[m - 1], y: en ? `${y}` : `${y}.`, first: m === 1 }; };
+const mLong = (ym: string) => { const [y, m] = ym.split('-').map(Number); return en ? `${ML[m - 1]} ${y}` : `${ML[m - 1]} ${y}.`; };
+const num = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : '.');
+const val = (v: number, exact: boolean) => (exact ? num(v) : `${T.about} ${num(v)}`);
 
 // "Lijepi" maksimum osi i oznake (4 – 5 crta).
 const niceAxis = (max: number) => {
@@ -27,7 +43,7 @@ const niceAxis = (max: number) => {
   const top = Math.ceil(max / step) * step;
   return { top, ticks: Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step) };
 };
-const tickLabel = (v: number) => (v >= 1000 ? `${num(v / 1000)} tis.` : num(v));
+const tickLabel = (v: number) => (v >= 1000 ? `${num(v / 1000)}${T.k}` : num(v));
 
 // Koje mjesece pisati na osi X: najviše ~8 oznaka, uvijek prvi i zadnji.
 const xTicks = (n: number) => {
@@ -64,21 +80,21 @@ const pct = (i: number, n: number) => ((i + 0.5) / n) * 100;
           <div class="csc-legend"><span><i class="csc-sw csc-sw--from"></i>{c.from}</span><span><i class="csc-sw"></i>{c.to}</span></div>
           <div class="csc-db" data-tipbox>
             {c.rows.map(([kw, a, b]: [string, number, number]) => (
-              <div class="csc-db__row" tabindex="0" data-tip={`<b>„${kw}“</b>${c.from}: ${a}. mjesto<br>${c.to}: ${b}. mjesto<br><b>+${a - b} mjesta</b>`}>
+              <div class="csc-db__row" tabindex="0" data-tip={`<b>${en ? `“${kw}”` : `„${kw}“`}</b>${c.from}: ${T.place(a)}<br>${c.to}: ${T.place(b)}<br><b>${T.gained(a - b)}</b>`}>
                 <span class="csc-db__kw">{kw}</span>
                 <span class="csc-db__track">
                   <span class="csc-db__bar" style={`left:${pos(a)}%;width:${pos(b) - pos(a)}%`}></span>
-                  <span class="csc-db__dot csc-db__dot--from" style={`left:${pos(a)}%`}>{a}.</span>
-                  <span class="csc-db__dot" style={`left:${pos(b)}%`}>{b}.</span>
+                  <span class="csc-db__dot csc-db__dot--from" style={`left:${pos(a)}%`}>{en ? a : `${a}.`}</span>
+                  <span class="csc-db__dot" style={`left:${pos(b)}%`}>{en ? b : `${b}.`}</span>
                 </span>
               </div>
             ))}
-            <div class="csc-db__axis" aria-hidden="true"><span></span><span class="csc-db__track">{[10, 8, 6, 4, 2, 1].map((p) => <i style={`left:${pos(p)}%`}>{p}.</i>)}</span></div>
+            <div class="csc-db__axis" aria-hidden="true"><span></span><span class="csc-db__track">{[10, 8, 6, 4, 2, 1].map((p) => <i style={`left:${pos(p)}%`}>{en ? p : `${p}.`}</i>)}</span></div>
             <div class="csc-tip" role="status" hidden></div>
           </div>
-          <details class="csc-table"><summary>Podaci u tablici</summary>
-            <table><thead><tr><th>Ključna riječ</th><th>{c.from}</th><th>{c.to}</th></tr></thead>
-              <tbody>{c.rows.map(([kw, a, b]: [string, number, number]) => <tr><td>{kw}</td><td>{a}.</td><td>{b}.</td></tr>)}</tbody></table>
+          <details class="csc-table"><summary>{T.table}</summary>
+            <table><thead><tr><th>{T.kw}</th><th>{c.from}</th><th>{c.to}</th></tr></thead>
+              <tbody>{c.rows.map(([kw, a, b]: [string, number, number]) => <tr><td>{kw}</td><td>{en ? a : `${a}.`}</td><td>{en ? b : `${b}.`}</td></tr>)}</tbody></table>
           </details>
         </figure>
       );
@@ -106,7 +122,7 @@ const pct = (i: number, n: number) => ((i + 0.5) / n) * 100;
                   <span class="csc-hover" aria-hidden="true"></span>
                   {p.values.map((v: number, i: number) => (
                     <span class="csc-hit" style={`left:${(i / n) * 100}%;width:${100 / n}%`} data-y={(v / top) * 100}
-                      data-tip={`<b>${mLong(c.x[i])}</b>${val(v, (p.exact ?? []).includes(i))} posjeta${p.articles[i] ? `<br>${p.articles[i]} ${p.articles[i] === 1 ? 'članak' : p.articles[i] < 5 ? 'članka' : 'članaka'} s linkom` : ''}`}></span>
+                      data-tip={`<b>${mLong(c.x[i])}</b>${val(v, (p.exact ?? []).includes(i))} ${T.visits}${p.articles[i] ? `<br>${T.withLink(p.articles[i])}` : ''}`}></span>
                   ))}
                   <div class="csc-tip" role="status" hidden></div>
                 </div>
@@ -119,8 +135,8 @@ const pct = (i: number, n: number) => ((i + 0.5) / n) * 100;
           <div class="csc-x csc-x--panel" aria-hidden="true">
             {xt.map((i, k) => { const s = mShort(c.x[i]); return <span class={xt.length > 6 && k % 2 === 1 && k !== xt.length - 1 ? 'm-hide' : ''} style={`left:${pct(i, n)}%`}>{s.m}<br />{s.y}</span>; })}
           </div>
-          <details class="csc-table"><summary>Podaci u tablici</summary>
-            <table><thead><tr><th>Mjesec</th>{c.panels.map((p: any) => <th>{p.name}</th>)}{c.panels.map((p: any) => <th>Članci: {p.name.toLowerCase()}</th>)}</tr></thead>
+          <details class="csc-table"><summary>{T.table}</summary>
+            <table><thead><tr><th>{T.month}</th>{c.panels.map((p: any) => <th>{p.name}</th>)}{c.panels.map((p: any) => <th>{T.arts}: {p.name.toLowerCase()}</th>)}</tr></thead>
               <tbody>{c.x.map((m: string, i: number) => <tr><td>{mLong(m)}</td>{c.panels.map((p: any) => <td>{val(p.values[i], (p.exact ?? []).includes(i))}</td>)}{c.panels.map((p: any) => <td>{p.articles[i] || ''}</td>)}</tr>)}</tbody></table>
           </details>
         </figure>
@@ -139,11 +155,11 @@ const pct = (i: number, n: number) => ((i + 0.5) / n) * 100;
     const tip = (i: number) => {
       if (isStack) {
         const exactTot = c.exactAll || (c.totalExact ?? []).includes(i);
-        return `<b>${mLong(c.x[i])}${last(i)}</b>` + [...c.series].map((s: Series, k: number) => `<i class="csc-sw csc-sw--${k + 1}"></i>${s.name}: ${val(s.values[i], c.exactAll || (s.exact ?? []).includes(i))} (${Math.round((s.values[i] / shareBase[i]) * 100)} %)`).join('<br>') + `<br><b>Ukupno: ${val(shareBase[i], exactTot)}</b>`;
+        return `<b>${mLong(c.x[i])}${last(i)}</b>` + [...c.series].map((s: Series, k: number) => `<i class="csc-sw csc-sw--${k + 1}"></i>${s.name}: ${val(s.values[i], c.exactAll || (s.exact ?? []).includes(i))} (${Math.round((s.values[i] / shareBase[i]) * 100)} %)`).join('<br>') + `<br><b>${T.total}: ${val(shareBase[i], exactTot)}</b>`;
       }
       const prev = i > 0 ? s0.values[i - 1] : undefined;
       const ch = prev ? Math.round(((s0.values[i] - prev) / prev) * 100) : undefined;
-      return `<b>${mLong(c.x[i])}${last(i)}</b>${val(s0.values[i], (s0.exact ?? []).includes(i))} ${c.unit}${ch !== undefined && c.type === 'bar' ? `<br>${ch >= 0 ? '+' : '−'}${Math.abs(ch)} % u odnosu na prethodni mjesec` : ''}${c.sub2 && c.sub2.values[i] ? `<br>${c.sub2.values[i]} novih linkova` : ''}`;
+      return `<b>${mLong(c.x[i])}${last(i)}</b>${val(s0.values[i], (s0.exact ?? []).includes(i))} ${c.unit}${ch !== undefined && c.type === 'bar' ? `<br>${ch >= 0 ? '+' : '−'}${Math.abs(ch)} % ${T.vsPrev}` : ''}${c.sub2 && c.sub2.values[i] ? `<br>${T.newLinks(c.sub2.values[i])}` : ''}`;
     };
     return (
       <figure class="csc" data-mount={id} aria-labelledby={`${id}-t`}>
@@ -193,9 +209,9 @@ const pct = (i: number, n: number) => ((i + 0.5) / n) * 100;
           </>
         )}
         {c.note && <p class="csc-note">{c.note}</p>}
-        <details class="csc-table"><summary>Podaci u tablici</summary>
+        <details class="csc-table"><summary>{T.table}</summary>
           <table>
-            <thead><tr><th>Mjesec</th>{c.series.map((s: Series) => <th>{s.name}</th>)}{isStack && <th>Ukupno</th>}{c.sub2 && <th>{c.sub2.name}</th>}</tr></thead>
+            <thead><tr><th>{T.month}</th>{c.series.map((s: Series) => <th>{s.name}</th>)}{isStack && <th>{T.total}</th>}{c.sub2 && <th>{c.sub2.name}</th>}</tr></thead>
             <tbody>{c.x.map((m: string, i: number) => (
               <tr><td>{mLong(m)}{last(i)}</td>{c.series.map((s: Series) => <td>{val(s.values[i], c.exactAll || (s.exact ?? []).includes(i))}</td>)}{isStack && <td>{val(shareBase[i], c.exactAll || (c.totalExact ?? []).includes(i))}</td>}{c.sub2 && <td>{c.sub2.values[i]}</td>}</tr>
             ))}</tbody>

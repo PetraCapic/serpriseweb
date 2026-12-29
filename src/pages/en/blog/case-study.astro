@@ -1,0 +1,75 @@
+---
+// Engleska kategorija "Case studies": engleski članci s category: case-study, najnoviji prvi.
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Cta from '../../../components/Cta.astro';
+import PostGrid from '../../../components/blog/PostGrid.astro';
+import { getPosts, postUrl, categories, categoryList } from '../../../lib/blog';
+import { site } from '../../../lib/site';
+
+const cat = categories['case-study'].en;
+const posts = (await getPosts('en')).filter((p) => p.data.category === 'case-study');
+---
+
+<Base
+  title={cat.title}
+  description={cat.description}
+  lang="en"
+  noindex={posts.length === 0}
+  alternates={{ hr: '/blog/case-study/', en: '/en/blog/case-study/' }}
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${site.url}${cat.url}#page`,
+      name: cat.title,
+      description: cat.description,
+      url: `${site.url}${cat.url}`,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${site.url}/en/blog/#blog` },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}${postUrl(p)}`, name: p.data.title })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/en/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/en/blog/` },
+        { '@type': 'ListItem', position: 3, name: cat.name, item: `${site.url}${cat.url}` },
+      ],
+    },
+  ]}
+>
+  <PageHero
+    eyebrow="Case studies"
+    title="Real projects, <span class='grad-text'>real numbers</span>"
+    lead="What we did, how long it took and what happened to traffic. Including what did not go to plan."
+    cta={false}
+  />
+
+  <section class="section">
+    <div class="container">
+      <nav class="cats" aria-label="Categories">
+        <a href="/en/blog/" class="cats__a">All articles</a>
+        {categoryList('en').map((c) => <a href={c.url} class={`cats__a ${c.url === cat.url ? 'is-on' : ''}`} aria-current={c.url === cat.url ? 'page' : undefined}>{c.name}</a>)}
+      </nav>
+      {posts.length === 0 ? <p class="muted">The first case study is coming soon.</p> : <PostGrid posts={posts} lang="en" />}
+    </div>
+  </section>
+
+  <Cta
+    title="Need links that move rankings?"
+    text="We build links and digital PR for agencies and in-house teams across the UK, US and EU. Tell us your site and we will send a free link gap audit."
+    button="Get a free link gap audit"
+    href="/en/contact/"
+  />
+</Base>
+
+<style>
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .cats__a { padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 0.9rem; }
+  .cats__a.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
+</style>

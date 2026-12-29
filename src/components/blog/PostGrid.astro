@@ -1,7 +1,8 @@
 ---
 // Kartice članaka (popis bloga, kategorija, naslovnica). Case study bez naslovne slike pokazuje prvu ključnu brojku.
 import { formatDate, postMinutes, postUrl, categories } from '../../lib/blog';
-const { posts, headingLevel = 2 } = Astro.props;
+const { posts, headingLevel = 2, lang = 'hr' } = Astro.props;
+const en = lang === 'en';
 const H = headingLevel === 3 ? 'h3' : 'h2';
 ---
 
@@ -14,8 +15,8 @@ const H = headingLevel === 3 ? 'h3' : 'h2';
         <div class="post__stat"><strong>{p.data.stats[0].value}</strong><span>{p.data.stats[0].label}</span></div>
       ) : null}
       <p class="muted post__meta">
-        {p.data.category && <span class="post__cat">{categories[p.data.category as keyof typeof categories].name}</span>}
-        <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time> · {postMinutes(p)} min čitanja
+        {p.data.category && <span class="post__cat">{categories[p.data.category as keyof typeof categories][en ? 'en' : 'hr'].name}</span>}
+        <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time> · {postMinutes(p)} {en ? 'min read' : 'min čitanja'}
       </p>
       <H class="post__title">{p.data.title}</H>
       <p>{p.data.description}</p>

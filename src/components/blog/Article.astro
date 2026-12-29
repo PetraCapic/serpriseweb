@@ -56,7 +56,7 @@ if (showToc) {
   }
 }
 const { title, description, date, updated, author, image, imageAlt, imageMobile, note, dataset, about, hasPart, faq, sources, changes, category, stats } = post.data;
-const cat = category ? categories[category] : undefined;
+const cat = category ? categories[category][lang] : undefined;
 const tocFaq = Boolean(faq && !post.body?.includes(`## ${t.faq}`));
 const allPosts = hasPart ? await getPosts('all') : [];
 const parts = (hasPart ?? []).map((slug) => allPosts.find((p) => p.id === slug)).filter((p) => p !== undefined);
@@ -225,7 +225,7 @@ const schema = [
       {post.body?.includes('data-embed="rx-') && <GscRegex lang={lang} />}
       {post.body?.includes('data-embed="nv-') && <PitchNovinara lang={lang} />}
       {hasStatistics && <Statistike />}
-      {post.body?.includes('data-embed="cs-') && <CaseStudyCharts body={post.body} />}
+      {post.body?.includes('data-embed="cs-') && <CaseStudyCharts body={post.body} lang={lang} />}
       {/* Vidljiv FAQ iz frontmattera, osim ako ga članak već ima u tekstu */}
       {faq && !post.body?.includes(`## ${t.faq}`) && (
         <section class="article__faq" id={isEn ? 'faq' : 'cesta-pitanja'}>

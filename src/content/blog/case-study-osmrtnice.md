@@ -4,6 +4,7 @@ metaTitle: "Case study: portal za osmrtnice, 5× više klikova"
 description: "Portal za osmrtnice izgubio je 70 % prometa. Uz redovit sadržaj i linkove klikovi iz Googlea narasli su sa 16.384 na 82.604 mjesečno. Što je radilo, a što nije."
 date: 2026-12-29
 category: case-study
+translation: case-study-obituaries-en
 stats:
   - value: "82.604"
     label: "klika iz Googlea u prosincu 2026. (do 27. 12.)"

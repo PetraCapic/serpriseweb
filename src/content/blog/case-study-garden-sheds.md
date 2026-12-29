@@ -5,6 +5,7 @@ description: "Britanskom trgovcu vrtnim objektima radili smo samo linkove. Tri c
 date: 2026-12-30
 showBeforeDate: true
 category: case-study
+translation: case-study-garden-sheds-en
 stats:
   - value: "7. → 2."
     label: "mjesto za „garden sheds“, od travnja do rujna 2025."

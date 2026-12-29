@@ -79,6 +79,7 @@ image: /blog/ga4-ai-kanal/naslovna.png   # datoteka u public/, idealno 1200x630
 imageAlt: Opis slike
 draft: true                 # ne objavljuje se dok je true
 lang: en                    # engleski članak: ide na /en/blog/, ne na /blog/ (zadano hr)
+minutes: 20                 # vrijeme čitanja kad je tekst u komponenti (npr. Statistike.astro), inače se računa iz teksta
 path: /stari/url/           # vlastiti URL, npr. stari WordPress URL koji još ima linkove i promet
 translation: ime-datoteke   # isti članak na drugom jeziku (hreflang i prekidač HR/EN)
 changes:                    # bilješke "Što se promijenilo"; datum mora biti između date i updated

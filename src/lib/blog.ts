@@ -20,3 +20,4 @@ export const formatDate = (d: Date, lang: 'hr' | 'en' = 'hr') =>
 
 // Okvirno vrijeme čitanja (200 riječi u minuti).
 export const readingTime = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
+export const postMinutes = (post: Post) => post.data.minutes ?? readingTime(post.body);

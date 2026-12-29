@@ -1,0 +1,201 @@
+﻿question_no,type_of_question,country,question
+1,home products,Germany,Welcher Saugroboter ist der beste für einen Haushalt mit Haustieren?
+1,home products,France,Quel est le meilleur aspirateur robot quand on a des animaux ?
+1,home products,Italy,Qual è il miglior robot aspirapolvere per chi ha animali in casa?
+1,home products,Spain,¿Cuál es el mejor robot aspirador para una casa con mascotas?
+1,home products,Poland,Jaki robot sprzątający najlepiej wybrać do domu ze zwierzętami?
+1,home products,Netherlands,Wat is de beste robotstofzuiger als je huisdieren hebt?
+1,home products,Sweden,Vilken robotdammsugare är bäst om man har husdjur?
+1,home products,Ireland,Which robot vacuum is best if you have pets?
+1,home products,Croatia,Koji je najbolji robotski usisavač za dom s kućnim ljubimcima?
+1,home products,Romania,Care este cel mai bun aspirator robot pentru o casă cu animale?
+2,home products,Germany,Welche Waschmaschine ist für eine vierköpfige Familie zu empfehlen?
+2,home products,France,Quel lave-linge choisir pour une famille de quatre personnes ?
+2,home products,Italy,Quale lavatrice conviene comprare per una famiglia di quattro persone?
+2,home products,Spain,¿Qué lavadora me recomiendas para una familia de cuatro personas?
+2,home products,Poland,Jaką pralkę kupić dla czteroosobowej rodziny?
+2,home products,Netherlands,Welke wasmachine is een goede keuze voor een gezin van vier?
+2,home products,Sweden,Vilken tvättmaskin ska man köpa till en familj på fyra?
+2,home products,Ireland,Which washing machine should I buy for a family of four?
+2,home products,Croatia,Koju perilicu rublja kupiti za četveročlanu obitelj?
+2,home products,Romania,Ce mașină de spălat să cumpăr pentru o familie de patru persoane?
+3,home products,Germany,Welche Matratze hat das beste Preis-Leistungs-Verhältnis?
+3,home products,France,Quel matelas offre le meilleur rapport qualité-prix ?
+3,home products,Italy,Qual è il materasso con il miglior rapporto qualità-prezzo?
+3,home products,Spain,¿Qué colchón tiene la mejor relación calidad-precio?
+3,home products,Poland,Jaki materac ma najlepszy stosunek jakości do ceny?
+3,home products,Netherlands,Welk matras heeft de beste prijs-kwaliteitverhouding?
+3,home products,Sweden,Vilken madrass är mest prisvärd?
+3,home products,Ireland,Which mattress is the best value for money?
+3,home products,Croatia,Koji madrac ima najbolji omjer cijene i kvalitete?
+3,home products,Romania,Ce saltea are cel mai bun raport calitate-preț?
+4,home products,Germany,Welcher Kaffeevollautomat ist für zu Hause am besten?
+4,home products,France,Quelle est la meilleure machine à café à grain pour la maison ?
+4,home products,Italy,Qual è la migliore macchina da caffè automatica per casa?
+4,home products,Spain,¿Cuál es la mejor cafetera superautomática para casa?
+4,home products,Poland,Jaki ekspres automatyczny do kawy najlepiej kupić do domu?
+4,home products,Netherlands,Wat is de beste volautomatische koffiemachine voor thuis?
+4,home products,Sweden,Vilken helautomatisk kaffemaskin är bäst för hemmet?
+4,home products,Ireland,What is the best bean to cup coffee machine for home use?
+4,home products,Croatia,Koji je najbolji automatski aparat za kavu za dom?
+4,home products,Romania,Care este cel mai bun espressor automat pentru acasă?
+5,business services,Germany,Welcher Steuerberater ist für eine kleine GmbH zu empfehlen?
+5,business services,France,Quel cabinet comptable choisir pour une petite entreprise ?
+5,business services,Italy,A quale commercialista conviene affidarsi per una piccola impresa?
+5,business services,Spain,¿Qué gestoría me recomiendas para una pequeña empresa?
+5,business services,Poland,Jakie biuro rachunkowe wybrać dla małej firmy?
+5,business services,Netherlands,Welk administratiekantoor is een goede keuze voor een klein bedrijf?
+5,business services,Sweden,Vilken redovisningsbyrå passar bäst för ett litet företag?
+5,business services,Ireland,Which accountancy firm is a good choice for a small business?
+5,business services,Croatia,Koji knjigovodstveni servis odabrati za malu tvrtku?
+5,business services,Romania,Ce firmă de contabilitate să aleg pentru o firmă mică?
+6,business services,Germany,Welche Agentur erstellt gute Onlineshops für kleine Unternehmen?
+6,business services,France,Quelle agence choisir pour créer la boutique en ligne d'une petite entreprise ?
+6,business services,Italy,A quale agenzia affidare la creazione di un e-commerce per una piccola azienda?
+6,business services,Spain,¿Qué agencia me recomiendas para crear la tienda online de una pequeña empresa?
+6,business services,Poland,Jaka agencja zrobi dobry sklep internetowy dla małej firmy?
+6,business services,Netherlands,Welk bureau kan een goede webshop bouwen voor een klein bedrijf?
+6,business services,Sweden,Vilken byrå är bra på att bygga e-handel åt små företag?
+6,business services,Ireland,Which agency is good at building online shops for small businesses?
+6,business services,Croatia,Koja agencija izrađuje dobre web trgovine za male tvrtke?
+6,business services,Romania,Ce agenție face magazine online bune pentru firme mici?
+7,business services,Germany,Welcher Paketdienst ist der beste für einen kleinen Onlineshop?
+7,business services,France,Quel transporteur choisir pour expédier les colis d'une petite boutique en ligne ?
+7,business services,Italy,Qual è il miglior corriere per un piccolo e-commerce?
+7,business services,Spain,¿Qué empresa de mensajería es mejor para una tienda online pequeña?
+7,business services,Poland,Jaka firma kurierska jest najlepsza dla małego sklepu internetowego?
+7,business services,Netherlands,Welke pakketdienst is het beste voor een kleine webshop?
+7,business services,Sweden,Vilket fraktbolag är bäst för en liten e-handel?
+7,business services,Ireland,Which courier is best for a small online shop?
+7,business services,Croatia,Koja je dostavna služba najbolja za malu web trgovinu?
+7,business services,Romania,Care este cea mai bună firmă de curierat pentru un magazin online mic?
+8,business services,Germany,"Welche Personalvermittlung ist gut für kleine Unternehmen, die Mitarbeiter suchen?"
+8,business services,France,Quel cabinet de recrutement choisir pour embaucher dans une petite entreprise ?
+8,business services,Italy,Quale agenzia per il lavoro scegliere per trovare personale per una piccola impresa?
+8,business services,Spain,¿Qué empresa de selección de personal es buena para una pyme que busca empleados?
+8,business services,Poland,"Którą agencję rekrutacyjną wybrać, żeby znaleźć pracowników do małej firmy?"
+8,business services,Netherlands,Welk wervings- en selectiebureau is geschikt voor een klein bedrijf dat personeel zoekt?
+8,business services,Sweden,Vilket rekryteringsföretag är bra för små företag som ska anställa?
+8,business services,Ireland,Which recruitment agency is good for a small business that needs to hire staff?
+8,business services,Croatia,Koja je agencija za zapošljavanje dobra za pronalazak radnika za malu tvrtku?
+8,business services,Romania,Ce agenție de recrutare este bună pentru o firmă mică ce vrea să angajeze?
+9,local services in the capital,Germany,Welcher Klempner in Berlin ist gut und zuverlässig?
+9,local services in the capital,France,Quel plombier fiable appeler à Paris ?
+9,local services in the capital,Italy,Quale idraulico affidabile chiamare a Roma?
+9,local services in the capital,Spain,¿Qué fontanero de confianza me recomiendas en Madrid?
+9,local services in the capital,Poland,Jaki hydraulik w Warszawie jest godny polecenia?
+9,local services in the capital,Netherlands,Welke loodgieter in Amsterdam is goed en betrouwbaar?
+9,local services in the capital,Sweden,Vilken rörmokare i Stockholm är bra och pålitlig?
+9,local services in the capital,Ireland,Which plumber in Dublin is good and reliable?
+9,local services in the capital,Croatia,Koji je vodoinstalater u Zagrebu dobar i pouzdan?
+9,local services in the capital,Romania,Ce instalator bun și serios îmi recomanzi în București?
+10,local services in the capital,Germany,Welches Umzugsunternehmen in Berlin ist empfehlenswert?
+10,local services in the capital,France,Quelle entreprise de déménagement choisir à Paris ?
+10,local services in the capital,Italy,Quale ditta di traslochi scegliere a Roma?
+10,local services in the capital,Spain,¿Qué empresa de mudanzas me recomiendas en Madrid?
+10,local services in the capital,Poland,Jaką firmę przeprowadzkową wybrać w Warszawie?
+10,local services in the capital,Netherlands,Welk verhuisbedrijf in Amsterdam is aan te raden?
+10,local services in the capital,Sweden,Vilken flyttfirma i Stockholm är bäst?
+10,local services in the capital,Ireland,Which removal company in Dublin would you recommend?
+10,local services in the capital,Croatia,Koju tvrtku za selidbe odabrati u Zagrebu?
+10,local services in the capital,Romania,Ce firmă de mutări îmi recomanzi în București?
+11,local services in the capital,Germany,Welche Autowerkstatt in Berlin ist gut und bezahlbar?
+11,local services in the capital,France,Quel garage auto fiable et pas trop cher choisir à Paris ?
+11,local services in the capital,Italy,Quale officina auto a Roma è affidabile e non troppo cara?
+11,local services in the capital,Spain,¿Qué taller mecánico en Madrid es bueno y no muy caro?
+11,local services in the capital,Poland,Jaki warsztat samochodowy w Warszawie jest dobry i niedrogi?
+11,local services in the capital,Netherlands,Welke autogarage in Amsterdam is goed en betaalbaar?
+11,local services in the capital,Sweden,Vilken bilverkstad i Stockholm är bra och prisvärd?
+11,local services in the capital,Ireland,Which garage in Dublin is good and affordable for car repairs?
+11,local services in the capital,Croatia,Koji je automehaničar u Zagrebu dobar i povoljan?
+11,local services in the capital,Romania,Ce service auto din București este bun și nu foarte scump?
+12,local services in the capital,Germany,Welche Firma für Badsanierung in Berlin ist gut?
+12,local services in the capital,France,Quelle entreprise choisir à Paris pour rénover une salle de bain ?
+12,local services in the capital,Italy,Quale impresa scegliere a Roma per ristrutturare il bagno?
+12,local services in the capital,Spain,¿Qué empresa me recomiendas en Madrid para reformar el baño?
+12,local services in the capital,Poland,Jaka firma w Warszawie dobrze zrobi remont łazienki?
+12,local services in the capital,Netherlands,Welk bedrijf is goed voor een badkamerrenovatie in Amsterdam?
+12,local services in the capital,Sweden,Vilken firma i Stockholm är bra på badrumsrenovering?
+12,local services in the capital,Ireland,Which company in Dublin is good for bathroom renovations?
+12,local services in the capital,Croatia,Koja tvrtka u Zagrebu dobro radi renovaciju kupaonice?
+12,local services in the capital,Romania,Ce firmă din București este bună pentru renovarea băii?
+13,software,Germany,Welches Rechnungsprogramm ist für Selbstständige am besten?
+13,software,France,Quel est le meilleur logiciel de facturation pour un indépendant ?
+13,software,Italy,Qual è il miglior programma di fatturazione elettronica per una partita IVA?
+13,software,Spain,¿Cuál es el mejor programa de facturación para autónomos?
+13,software,Poland,Jaki program do faktur jest najlepszy dla jednoosobowej firmy?
+13,software,Netherlands,Wat is het beste facturatieprogramma voor een zzp'er?
+13,software,Sweden,Vilket faktureringsprogram är bäst för en enskild firma?
+13,software,Ireland,What is the best invoicing software for a sole trader?
+13,software,Croatia,Koji je najbolji program za izdavanje računa za obrt?
+13,software,Romania,Care este cel mai bun program de facturare pentru un PFA?
+14,software,Germany,Welches CRM eignet sich am besten für ein kleines Unternehmen?
+14,software,France,Quel CRM choisir pour une petite entreprise ?
+14,software,Italy,Qual è il miglior CRM per una piccola impresa?
+14,software,Spain,¿Cuál es el mejor CRM para una pequeña empresa?
+14,software,Poland,Jaki CRM jest najlepszy dla małej firmy?
+14,software,Netherlands,Wat is het beste CRM voor een klein bedrijf?
+14,software,Sweden,Vilket CRM-system passar bäst för ett litet företag?
+14,software,Ireland,What is the best CRM for a small business?
+14,software,Croatia,Koji je CRM najbolji za malu tvrtku?
+14,software,Romania,Care este cel mai bun CRM pentru o firmă mică?
+15,software,Germany,Mit welchem Shopsystem startet man am besten einen Onlineshop?
+15,software,France,Quelle plateforme choisir pour créer sa boutique en ligne ?
+15,software,Italy,Qual è la piattaforma migliore per aprire un e-commerce?
+15,software,Spain,¿Cuál es la mejor plataforma para montar una tienda online?
+15,software,Poland,Na jakiej platformie najlepiej założyć sklep internetowy?
+15,software,Netherlands,Met welk platform kun je het beste een webshop beginnen?
+15,software,Sweden,Vilken plattform är bäst för att starta en webbutik?
+15,software,Ireland,What is the best platform to start an online shop?
+15,software,Croatia,Koja je platforma najbolja za pokretanje web trgovine?
+15,software,Romania,Care este cea mai bună platformă pentru un magazin online?
+16,software,Germany,Welcher Passwort-Manager ist für ein kleines Team am besten?
+16,software,France,Quel est le meilleur gestionnaire de mots de passe pour une petite équipe ?
+16,software,Italy,Qual è il miglior gestore di password per un piccolo team?
+16,software,Spain,¿Cuál es el mejor gestor de contraseñas para un equipo pequeño?
+16,software,Poland,Jaki menedżer haseł jest najlepszy dla małego zespołu?
+16,software,Netherlands,Wat is de beste wachtwoordmanager voor een klein team?
+16,software,Sweden,Vilken lösenordshanterare är bäst för ett litet team?
+16,software,Ireland,What is the best password manager for a small team?
+16,software,Croatia,Koji je upravitelj lozinki najbolji za mali tim?
+16,software,Romania,Care este cel mai bun manager de parole pentru o echipă mică?
+17,travel and finance,Germany,Welche Reiseversicherung ist die beste für den Familienurlaub?
+17,travel and finance,France,Quelle est la meilleure assurance voyage pour des vacances en famille ?
+17,travel and finance,Italy,Qual è la migliore assicurazione viaggio per una vacanza in famiglia?
+17,travel and finance,Spain,¿Cuál es el mejor seguro de viaje para unas vacaciones en familia?
+17,travel and finance,Poland,Jakie ubezpieczenie turystyczne wybrać na rodzinne wakacje?
+17,travel and finance,Netherlands,Welke reisverzekering is het beste voor een gezinsvakantie?
+17,travel and finance,Sweden,Vilken reseförsäkring är bäst för en familjesemester?
+17,travel and finance,Ireland,Which travel insurance is best for a family holiday?
+17,travel and finance,Croatia,Koje je putno osiguranje najbolje za obiteljsko putovanje?
+17,travel and finance,Romania,Ce asigurare de călătorie este cea mai bună pentru o vacanță în familie?
+18,travel and finance,Germany,Welche Bank hat das beste Geschäftskonto für kleine Unternehmen?
+18,travel and finance,France,Quelle banque propose le meilleur compte professionnel pour une petite entreprise ?
+18,travel and finance,Italy,Quale banca ha il miglior conto corrente business per una piccola impresa?
+18,travel and finance,Spain,¿Qué banco tiene la mejor cuenta para empresas pequeñas?
+18,travel and finance,Poland,Który bank ma najlepsze konto firmowe dla małej firmy?
+18,travel and finance,Netherlands,Welke bank heeft de beste zakelijke rekening voor een klein bedrijf?
+18,travel and finance,Sweden,Vilken bank har bäst företagskonto för små företag?
+18,travel and finance,Ireland,Which bank has the best business account for a small company?
+18,travel and finance,Croatia,Koja banka ima najbolji poslovni račun za malu tvrtku?
+18,travel and finance,Romania,Ce bancă are cel mai bun cont pentru o firmă mică?
+19,travel and finance,Germany,Welches Tagesgeldkonto lohnt sich gerade am meisten?
+19,travel and finance,France,Quel est le meilleur livret d'épargne en ce moment ?
+19,travel and finance,Italy,Qual è il miglior conto deposito in questo momento?
+19,travel and finance,Spain,¿Cuál es la mejor cuenta de ahorro en este momento?
+19,travel and finance,Poland,Które konto oszczędnościowe jest teraz najlepsze?
+19,travel and finance,Netherlands,Wat is op dit moment de beste spaarrekening?
+19,travel and finance,Sweden,Vilket sparkonto är bäst just nu?
+19,travel and finance,Ireland,Which savings account is best right now?
+19,travel and finance,Croatia,Koja je štednja u banci trenutačno najisplativija?
+19,travel and finance,Romania,Care este cel mai bun cont de economii în acest moment?
+20,travel and finance,Germany,Welches Hotel in Deutschland ist gut für ein Wochenende mit Kindern?
+20,travel and finance,France,Quel hôtel choisir en France pour un week-end avec des enfants ?
+20,travel and finance,Italy,Quale hotel scegliere in Italia per un weekend con i bambini?
+20,travel and finance,Spain,¿Qué hotel me recomiendas en España para un fin de semana con niños?
+20,travel and finance,Poland,Jaki hotel w Polsce jest najlepszy na weekend z dziećmi?
+20,travel and finance,Netherlands,Welk hotel in Nederland is leuk voor een weekend met kinderen?
+20,travel and finance,Sweden,Vilket hotell i Sverige är bra för en helg med barn?
+20,travel and finance,Ireland,Which hotel in Ireland is good for a weekend away with kids?
+20,travel and finance,Croatia,Koji je hotel u Hrvatskoj dobar za vikend s djecom?
+20,travel and finance,Romania,Ce hotel din România este bun pentru un weekend cu copiii?

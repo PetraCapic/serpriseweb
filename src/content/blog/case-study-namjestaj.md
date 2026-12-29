@@ -4,6 +4,7 @@ metaTitle: "Case study: +34 % organskog prihoda nakon redizajna"
 description: "Trgovac namještajem zatvorio je poslovnice, prešao na online i napravio novi web. Kako su se promet i prihod iz Googlea vratili uz 2 linka mjesečno."
 date: 2026-12-29
 category: case-study
+translation: case-study-furniture-en
 stats:
   - value: "+34 %"
     label: "prihoda iz organske tražilice, studeni 2026. u odnosu na studeni 2025. (GA4)"

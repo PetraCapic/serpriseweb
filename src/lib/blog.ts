@@ -23,13 +23,22 @@ export const formatDate = (d: Date, lang: 'hr' | 'en' = 'hr') =>
 export const readingTime = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
 export const postMinutes = (post: Post) => post.data.minutes ?? readingTime(post.body);
 
-// Kategorije bloga: naziv, URL popisa i opis (stranica /blog/<kategorija>/).
+// Kategorije bloga po jeziku: naziv, URL popisa i opis (stranice /blog/<kategorija>/ i /en/blog/<kategorija>/).
 export const categories = {
   'case-study': {
-    name: 'Case study',
-    url: '/blog/case-study/',
-    title: 'Case study: stvarni projekti, stvarne brojke',
-    description: 'Case studyji SERPRise: što smo radili na webovima klijenata i vlastitim projektima, s brojkama iz Search Consolea, Ahrefsa i GA4 i s onim što nije išlo po planu.',
+    hr: {
+      name: 'Case study',
+      url: '/blog/case-study/',
+      title: 'Case study: stvarni projekti, stvarne brojke',
+      description: 'Case studyji SERPRise: što smo radili na webovima klijenata i vlastitim projektima, s brojkama iz Search Consolea, Ahrefsa i GA4 i s onim što nije išlo po planu.',
+    },
+    en: {
+      name: 'Case studies',
+      url: '/en/blog/case-study/',
+      title: 'SEO case studies: real projects, real numbers',
+      description: 'SERPRise case studies: what we did on client sites and our own projects, with numbers from Search Console, Ahrefs and GA4, including what did not go to plan.',
+    },
   },
 } as const;
 export type Category = keyof typeof categories;
+export const categoryList = (lang: 'hr' | 'en') => Object.values(categories).map((c) => c[lang]);

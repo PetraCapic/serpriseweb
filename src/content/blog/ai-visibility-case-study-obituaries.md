@@ -6,6 +6,7 @@ updated: 2026-12-10
 lang: en
 path: /en/blog/ai-visibility-case-study-obituaries/
 translation: case-study-ai-vidljivost-osmrtnice
+category: case-study
 image: /blog/ai-visibility-case-study-obituaries/cover.png
 imageAlt: "AI visibility case study: an obituary site, 67 visits from ChatGPT in 12 days"
 ---

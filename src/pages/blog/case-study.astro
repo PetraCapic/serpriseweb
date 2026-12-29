@@ -4,10 +4,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
 import PostGrid from '../../components/blog/PostGrid.astro';
-import { getPosts, postUrl, categories } from '../../lib/blog';
+import { getPosts, postUrl, categories, categoryList } from '../../lib/blog';
 import { site } from '../../lib/site';
 
-const cat = categories['case-study'];
+const cat = categories['case-study'].hr;
 const posts = (await getPosts()).filter((p) => p.data.category === 'case-study');
 ---
 
@@ -15,6 +15,7 @@ const posts = (await getPosts()).filter((p) => p.data.category === 'case-study')
   title={cat.title}
   description={cat.description}
   noindex={posts.length === 0}
+  alternates={{ hr: '/blog/case-study/', en: '/en/blog/case-study/' }}
   schema={[
     {
       '@context': 'https://schema.org',
@@ -52,7 +53,7 @@ const posts = (await getPosts()).filter((p) => p.data.category === 'case-study')
     <div class="container">
       <nav class="cats" aria-label="Kategorije">
         <a href="/blog/" class="cats__a">Svi članci</a>
-        {Object.values(categories).map((c) => <a href={c.url} class={`cats__a ${c.url === cat.url ? 'is-on' : ''}`} aria-current={c.url === cat.url ? 'page' : undefined}>{c.name}</a>)}
+        {categoryList('hr').map((c) => <a href={c.url} class={`cats__a ${c.url === cat.url ? 'is-on' : ''}`} aria-current={c.url === cat.url ? 'page' : undefined}>{c.name}</a>)}
       </nav>
       {posts.length === 0 ? <p class="muted">Prvi case study stiže uskoro.</p> : <PostGrid posts={posts} />}
     </div>

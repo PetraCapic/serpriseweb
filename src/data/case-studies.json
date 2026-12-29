@@ -66,7 +66,17 @@
      20
     ]
    }
-  ]
+  ],
+  "en": {
+   "title": "Before the new content, the site had lost 70% of its traffic",
+   "sub": "Ahrefs, estimated organic traffic per month, January 2024 – September 2025",
+   "unit": "visits (estimate)",
+   "series": [
+    {
+     "name": "Organic traffic (estimate)"
+    }
+   ]
+  }
  },
  "osm-timeline": {
   "type": "timeline",
@@ -103,7 +113,43 @@
     "title": "Imenik tvrtki",
     "text": "1.055 unosa"
    }
-  ]
+  ],
+  "en": {
+   "title": "What we published and when",
+   "sub": "August 2025 – December 2026",
+   "items": [
+    {
+     "when": "August 2025",
+     "title": "Obituary and cemetery archive",
+     "text": "16,664 obituaries, 465 cemetery pages, 22 funeral home pages"
+    },
+    {
+     "when": "from September 2025",
+     "title": "New obituaries every month",
+     "text": "400 – 1,000 a month, 1,815 in November 2026"
+    },
+    {
+     "when": "from July 2025",
+     "title": "Digital memorials",
+     "text": "36 by September, another 89 by December"
+    },
+    {
+     "when": "September – November 2025",
+     "title": "New blog posts",
+     "text": "46 posts (9, 10 and 27 a month)"
+    },
+    {
+     "when": "November 2026",
+     "title": "Two large blog clusters",
+     "text": "dream meanings and causes of death: almost 600 pages"
+    },
+    {
+     "when": "October – December 2026",
+     "title": "Business directory",
+     "text": "1,055 listings"
+    }
+   ]
+  }
  },
  "osm-klikovi": {
   "type": "bar",
@@ -181,7 +227,18 @@
   "strong": [
    14,
    15
-  ]
+  ],
+  "en": {
+   "title": "Google clicks: from 16,384 to 82,604 a month",
+   "sub": "Google Search Console, clicks per month",
+   "unit": "clicks",
+   "note": "* December 2026 up to 27 December",
+   "series": [
+    {
+     "name": "Clicks"
+    }
+   ]
+  }
  },
  "osm-tipovi": {
   "type": "stack",
@@ -312,7 +369,27 @@
     ]
    }
   ],
-  "exactAll": true
+  "exactAll": true,
+  "en": {
+   "title": "City obituary pages bring most of the traffic",
+   "sub": "Google Search Console, clicks by page type",
+   "unit": "clicks",
+   "note": "* December 2026 up to 27 December. “Obituaries, cemeteries and other” is every click not on city, blog or funeral pages.",
+   "series": [
+    {
+     "name": "Deaths by city"
+    },
+    {
+     "name": "Obituaries, cemeteries and other"
+    },
+    {
+     "name": "Blog"
+    },
+    {
+     "name": "Funerals"
+    }
+   ]
+  }
  },
  "mima-timeline": {
   "type": "timeline",
@@ -355,7 +432,43 @@
     "text": "kutne garniture, ormari i druge kategorije",
     "kind": "nas"
    }
-  ]
+  ],
+  "en": {
+   "title": "What changed on the client side and what we did",
+   "sub": "Orange: client decision. Blue: our SEO work.",
+   "items": [
+    {
+     "when": "July 2023 – August 2024",
+     "title": "Intensive link building",
+     "text": "80 articles on news sites, 4 – 7 a month"
+    },
+    {
+     "when": "November 2024",
+     "title": "All showrooms closed",
+     "text": "online-only sales, soon a smaller range"
+    },
+    {
+     "when": "from March 2025",
+     "title": "A new, smaller pace",
+     "text": "2 links a month to the key categories"
+    },
+    {
+     "when": "from April 2026",
+     "title": "Regular blog",
+     "text": "3 – 4 posts a month after a period with no new posts"
+    },
+    {
+     "when": "May 2026",
+     "title": "New website",
+     "text": "new URL structure, categories redesigned to our brief"
+    },
+    {
+     "when": "from July 2026",
+     "title": "Links to the new URLs",
+     "text": "corner sofas, wardrobes and other categories"
+    }
+   ]
+  }
  },
  "mima-ahrefs": {
   "type": "line",
@@ -553,7 +666,31 @@
   },
   "hideMobile": [
    29
-  ]
+  ],
+  "en": {
+   "title": "Traffic after the showrooms closed and after the redesign",
+   "sub": "Ahrefs, estimated organic traffic per month, January 2023 – November 2026",
+   "unit": "visits (estimate)",
+   "series": [
+    {
+     "name": "Organic traffic (estimate)"
+    }
+   ],
+   "marks": [
+    {
+     "text": "showrooms closed, smaller range",
+     "when": "November 2024"
+    },
+    {
+     "text": "new site, new URLs",
+     "when": "May 2026"
+    }
+   ],
+   "sub2": {
+    "name": "New links per month",
+    "unit": "links"
+   }
+  }
  },
  "mima-klikovi": {
   "type": "bar",
@@ -625,7 +762,23 @@
     "text": "novi web u drugoj polovici svibnja",
     "when": "svibanj 2026."
    }
-  ]
+  ],
+  "en": {
+   "title": "From the June 2026 low to November: 2.7x more clicks",
+   "sub": "Google Search Console, clicks per month",
+   "unit": "clicks",
+   "series": [
+    {
+     "name": "Clicks"
+    }
+   ],
+   "marks": [
+    {
+     "text": "new site launched in the second half of May",
+     "when": "May 2026"
+    }
+   ]
+  }
  },
  "mima-tipovi": {
   "type": "stack",
@@ -765,7 +918,26 @@
    7,
    9,
    14
-  ]
+  ],
+  "en": {
+   "title": "Categories are above their pre-redesign level",
+   "sub": "Google Search Console, clicks by page type. Categories include old and new URLs.",
+   "unit": "clicks",
+   "series": [
+    {
+     "name": "Categories"
+    },
+    {
+     "name": "Homepage"
+    },
+    {
+     "name": "Blog"
+    },
+    {
+     "name": "Products and other"
+    }
+   ]
+  }
  },
  "gbd-timeline": {
   "type": "timeline",
@@ -797,7 +969,38 @@
     "title": "Vrtni uredi, drvene i metalne kućice",
     "text": "7 članaka, linkovi i na vodiče o dozvolama i porezu"
    }
-  ]
+  ],
+  "en": {
+   "title": "We switched categories with the season",
+   "sub": "54 articles in 12 months, May 2025 – April 2026",
+   "items": [
+    {
+     "when": "May – August 2025",
+     "title": "Garden sheds",
+     "text": "20 articles in peak season, e.g. “garden sheds” and “garden storage sheds”"
+    },
+    {
+     "when": "September – November 2025",
+     "title": "Log cabins and garden rooms",
+     "text": "15 articles for autumn, e.g. “log cabins” and “garden rooms”"
+    },
+    {
+     "when": "December 2025",
+     "title": "Garden offices",
+     "text": "4 articles, e.g. “garden offices”"
+    },
+    {
+     "when": "January – February 2026",
+     "title": "Garden sheds and log cabins",
+     "text": "8 articles, e.g. “garden storage sheds” and “log cabins”"
+    },
+    {
+     "when": "March – April 2026",
+     "title": "Garden offices, wooden and metal sheds",
+     "text": "7 articles, with links to guides on planning permission and tax as well"
+    }
+   ]
+  }
  },
  "gbd-pozicije": {
   "type": "dumbbell",
@@ -831,7 +1034,13 @@
    ]
   ],
   "from": "prije kampanje",
-  "to": "rujan 2025."
+  "to": "rujan 2025.",
+  "en": {
+   "title": "The main terms jumped into the top three",
+   "sub": "Ahrefs, Google UK position on 30 April 2025 (before the campaign) and 15 September 2025",
+   "from": "before the campaign",
+   "to": "September 2025"
+  }
  },
  "gbd-kategorije": {
   "type": "multiples",
@@ -1093,6 +1302,23 @@
      24
     ]
    }
-  ]
+  ],
+  "en": {
+   "title": "All three target categories grew from May to September 2025",
+   "sub": "Ahrefs, estimated organic traffic per month, January 2024 – April 2026. Grey tags: number of our articles linking to that category in the month.",
+   "unit": "visits (estimate)",
+   "shadeLabel": "our campaign",
+   "panels": [
+    {
+     "name": "Garden sheds"
+    },
+    {
+     "name": "Log cabins"
+    },
+    {
+     "name": "Garden offices"
+    }
+   ]
+  }
  }
 }

@@ -67,6 +67,9 @@ const hasGa4 = Boolean(post.body?.includes('data-embed="ga4-'));
 const { howto } = post.data;
 const hasCitati = Boolean(post.body?.includes('data-embed="citati-'));
 const hasStatistics = has('seo-statistics');
+// Mjere naslovne slike: preglednik joj unaprijed čuva mjesto, pa poveznica na dio stranice stane točno i kad slika stigne kasnije.
+const imgSize = hasStatistics ? { width: 1200, height: 630 } : undefined;
+const imgSizeMobile = hasStatistics ? { width: 800, height: 950 } : undefined;
 // Izvori za schemu "citation". Stranica sa statistikama ima izvor uz svaku brojku, pa nema zaseban popis na dnu.
 const cited = sources ?? (hasStatistics ? statistics.citations : undefined);
 
@@ -168,8 +171,8 @@ const schema = [
       </p>
       {note && <p class="article__note">{note}{changes && <> <a href={`#${t.changesId}`}>{t.changes}</a></>}</p>}
       {image && (imageMobile
-        ? <picture><source media="(max-width: 620px)" srcset={imageMobile} /><img src={image} alt={imageAlt ?? ''} class="article__img" /></picture>
-        : <img src={image} alt={imageAlt ?? ''} class="article__img" />)}
+        ? <picture><source media="(max-width: 620px)" srcset={imageMobile} width={imgSizeMobile?.width} height={imgSizeMobile?.height} /><img src={image} alt={imageAlt ?? ''} class="article__img" width={imgSize?.width} height={imgSize?.height} /></picture>
+        : <img src={image} alt={imageAlt ?? ''} class="article__img" width={imgSize?.width} height={imgSize?.height} />)}
       {showToc && (
         <nav class="article__toc" aria-label={t.toc}>
           <details>

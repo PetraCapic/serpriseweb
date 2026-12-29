@@ -2,7 +2,6 @@
 title: "SEO and digital PR statistics"
 description: "Companies that sell get 66% of ChatGPT's citations for buying questions in ten EU countries. One of 46 checked numbers on SEO, AI search and digital PR."
 date: 2026-12-29
-updated: 2026-12-29
 lang: en
 path: /en/blog/seo-digital-pr-statistics/
 minutes: 20

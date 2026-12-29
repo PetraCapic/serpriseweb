@@ -91,13 +91,14 @@ $$('input[name=sc]').forEach(r=>r.addEventListener('change',()=>setS(r.value)));
 
 /* ---------- calculator ---------- */
 const rd=x=>{if(x<10)return Math.round(x);const p=Math.pow(10,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
+const per=n=>nf(n)+(n===1?' click':' clicks')+' a month';
 /* whole numbers only: 12500, 12.500, 12,500 and 12 500 all mean twelve and a half thousand */
 function clicks(){const s=$('#cl').value.trim().replace(/[\u00a0\u2009\u202f]/g,' ');return/^\d+$/.test(s)||/^\d{1,3}([.,' \u2019]\d{3})+$/.test(s)?+s.replace(/\D/g,''):NaN}
 function calc(){const n=clicks(),i=+$('#ct').value,c=D.k[i],p=c[1];
   if(!(n>0)||n>1e10)return{big:'Enter your clicks per month',sub:'Use a whole number above 0, for example 12,500.',copy:''};
   const lo=rd(n*p/100),hi=rd(n*p/(100-p)),r=hi<1?'Less than 1 click a month':(lo===hi?'About '+nf(hi):'About '+nf(lo)+' to '+nf(hi))+(hi===1?' click':' clicks')+' a month';
   const who=c[2]?'an average website':'an average website of the type “'+c[0]+'”';
-  return{big:r,sub:'Lost by '+who+' in Germany with '+nf(n)+' clicks a month. The share is '+p+'%.',copy:'With '+nf(n)+' clicks a month from Google, '+who+' in Germany loses '+r[0].toLowerCase()+r.slice(1)+' to Google\'s AI Overviews. This is an estimate based on a share of '+p+'%.'}}
+  return{big:r,sub:'Lost by '+who+' in Germany with '+per(n)+'. The share is '+p+'%.',copy:'With '+per(n)+' from Google, '+who+' in Germany loses '+r[0].toLowerCase()+r.slice(1)+' to Google\'s AI Overviews. This is an estimate based on a share of '+p+'%.'}}
 function drawCalc(){const r=calc();$('#co').innerHTML='<span class="big">'+esc(r.big)+'</span><small>'+esc(r.sub)+'</small>';$('[data-copy=calc]').disabled=!r.copy}
 $('#cl').addEventListener('input',drawCalc);$('#cl').addEventListener('change',()=>{const n=clicks();if(n>0)$('#cl').value=nf(n)});$('#ct').addEventListener('change',drawCalc);
 
@@ -150,6 +151,12 @@ addEventListener('hashchange',revealHash);
 $$('tr[id^=country-]').forEach(r=>r.removeAttribute('id'));
 function fromHash(){const m=/^#country-([a-z]{2})$/i.exec(location.hash);if(!m)return false;let k=m[1].toUpperCase();if(k==='EL')k='GR';if(!D.c[k])return false;setC(k);$('#your-country').scrollIntoView({behavior:'instant'});return true}
 let first='DE';for(const l of navigator.languages||[]){const r=(l.split('-')[1]||'').toUpperCase();if(D.c[r]){first=r;break}}
-setC(first);setM('info_search');setS('DE');drawCalc();fromHash();revealHash();
-if(/^#country-/.test(location.hash))addEventListener('load',()=>setTimeout(fromHash,60),{once:true});
+/* the AI part first gets Germany, because only ten of the 27 countries have AI results */
+setA('DE');setC(first);setM('info_search');setS('DE');drawCalc();fromHash();revealHash();
+/* the web fonts and images can still move the page after the first jump: go to the target once more, unless the visitor has already moved the page */
+if(location.hash.length>1&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){let moved=false;
+  const mv=()=>{moved=true},ev=['wheel','touchmove','pointerdown','keydown'];ev.forEach(n=>addEventListener(n,mv,{passive:true}));
+  const again=()=>{if(moved||fromHash())return;let x=null;try{x=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}if(x)x.scrollIntoView({behavior:'instant'})};
+  const after=()=>document.fonts.ready.then(()=>requestAnimationFrame(()=>{again();ev.forEach(n=>removeEventListener(n,mv))}));
+  if(document.readyState==='complete')after();else addEventListener('load',after,{once:true})}
 addEventListener('hashchange',fromHash);

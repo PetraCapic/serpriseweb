@@ -1320,5 +1320,404 @@
     }
    ]
   }
+ },
+ "nordic-promet": {
+  "type": "multiples",
+  "title": "Pad u travnju 2026. na sva četiri tržišta, zatim oporavak osim u Norveškoj",
+  "sub": "Ahrefs, procjena organskog prometa po mjesecima, svibanj 2025. – studeni 2026. Sivi brojevi: naši članci s linkom u mjesecu. U Finskoj smo krenuli u prosincu 2025.",
+  "unit": "posjeta (procjena)",
+  "x": [
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "shadeFrom": 4,
+  "shadeLabel": "naša kampanja",
+  "panels": [
+   {
+    "name": "Danska",
+    "values": [
+     1868,
+     2066,
+     2261,
+     2418,
+     2365,
+     2419,
+     2220,
+     2362,
+     2160,
+     2361,
+     1514,
+     976,
+     1233,
+     1218,
+     1179,
+     1070,
+     1340,
+     1533,
+     1863
+    ],
+    "exact": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "labels": [
+     3,
+     11,
+     18
+    ],
+    "articles": [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3,
+     2,
+     3,
+     1,
+     1,
+     2,
+     2,
+     0
+    ]
+   },
+   {
+    "name": "Švedska",
+    "values": [
+     879,
+     1727,
+     1014,
+     1474,
+     1568,
+     1465,
+     1141,
+     1119,
+     1200,
+     1255,
+     997,
+     741,
+     799,
+     870,
+     1144,
+     1068,
+     959,
+     1039,
+     1154
+    ],
+    "exact": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "labels": [
+     3,
+     11,
+     18
+    ],
+    "articles": [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     2,
+     2,
+     2,
+     3,
+     3,
+     2,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     0
+    ]
+   },
+   {
+    "name": "Norveška",
+    "values": [
+     796,
+     1016,
+     999,
+     1026,
+     1023,
+     1365,
+     812,
+     753,
+     813,
+     894,
+     1019,
+     545,
+     387,
+     409,
+     429,
+     493,
+     491,
+     433,
+     505
+    ],
+    "exact": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "labels": [
+     3,
+     11,
+     18
+    ],
+    "articles": [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1
+    ]
+   },
+   {
+    "name": "Finska",
+    "values": [
+     15,
+     19,
+     18,
+     27,
+     345,
+     387,
+     377,
+     383,
+     530,
+     662,
+     674,
+     341,
+     428,
+     384,
+     591,
+     571,
+     532,
+     589,
+     626
+    ],
+    "exact": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "labels": [
+     6,
+     11,
+     18
+    ],
+    "articles": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     0
+    ]
+   }
+  ],
+  "en": {
+   "title": "A drop in April 2026 in all four markets, then recovery everywhere except Norway",
+   "sub": "Ahrefs, estimated organic traffic per month, May 2025 – November 2026. Grey numbers: our articles with a link in the month. In Finland we started in December 2025.",
+   "unit": "visits (estimate)",
+   "shadeLabel": "our campaign",
+   "panels": [
+    {
+     "name": "Denmark"
+    },
+    {
+     "name": "Sweden"
+    },
+    {
+     "name": "Norway"
+    },
+    {
+     "name": "Finland"
+    }
+   ]
+  }
+ },
+ "nordic-timeline": {
+  "type": "timeline",
+  "title": "Kako je kampanja tekla",
+  "sub": "112 članaka s linkom, rujan 2025. – studeni 2026.",
+  "items": [
+   {
+    "when": "rujan 2025.",
+    "title": "Start u Norveškoj, Švedskoj i Danskoj",
+    "text": "8 članaka u prvom mjesecu, linkovi na naslovnicu i kategorije kabela"
+   },
+   {
+    "when": "prosinac 2025.",
+    "title": "Start u Finskoj",
+    "text": "Prva 2 članka na finskom, teme o zimi i izboru kabela"
+   },
+   {
+    "when": "siječanj – ožujak 2026.",
+    "title": "Zimske i putne teme",
+    "text": "Punjenje zimi, autoceste, kampiranje, cijena punjenja kod kuće"
+   },
+   {
+    "when": "ožujak – travanj 2026.",
+    "title": "Google core update",
+    "text": "Promet pada na sva četiri weba, članci se nastavljaju",
+    "kind": "klijent"
+   },
+   {
+    "when": "svibanj – studeni 2026.",
+    "title": "Lokalne priče i kategorije po markama",
+    "text": "Regionalne novine, ljetna putovanja, linkovi i na kategorije za Teslu, Volvo i Daciju"
+   }
+  ],
+  "en": {
+   "title": "How the campaign ran",
+   "sub": "112 articles with a link, September 2025 – November 2026",
+   "items": [
+    {
+     "when": "September 2025",
+     "title": "Start in Norway, Sweden and Denmark",
+     "text": "8 articles in the first month, links to the homepage and cable categories"
+    },
+    {
+     "when": "December 2025",
+     "title": "Start in Finland",
+     "text": "First 2 articles in Finnish, on winter and choosing a cable"
+    },
+    {
+     "when": "January – March 2026",
+     "title": "Winter and travel topics",
+     "text": "Charging in winter, motorways, camping, the cost of charging at home"
+    },
+    {
+     "when": "March – April 2026",
+     "title": "Google core update",
+     "text": "Traffic drops on all four sites, articles continue"
+    },
+    {
+     "when": "May – November 2026",
+     "title": "Local stories and brand categories",
+     "text": "Regional newspapers, summer travel, links to Tesla, Volvo and Dacia categories too"
+    }
+   ]
+  }
  }
 }

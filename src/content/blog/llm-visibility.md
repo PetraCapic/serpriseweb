@@ -92,8 +92,6 @@ Three things we saw in our tests:
 - **As soon as a question includes a city, "Hrvatska" (Croatia), a price or "agencija" (agency), the sources are Croatian.** These are buying questions, and here you compete only with local websites.
 - **Domain authority barely matters.** Pages with a Domain Rating of 0 to 6 were cited. The details and the table of domains are in our study [Which pages ChatGPT cites when someone looks for an agency in Croatia](/en/blog/chatgpt-citations-croatia/).
 
-The pull towards local websites is not only Croatian. In our test of 20 buying questions in ten EU countries, about three out of four citations went to sites from the buyer's own country ([results by country](/en/blog/seo-digital-pr-statistics/#ai-country)).
-
 ## The four things that decide
 
 <div data-embed="cluster-map"></div>

@@ -20,7 +20,7 @@ Yes, because AI assistants do not answer only from content on your website. [Jak
 
 The second reason comes from Google itself. In "Good SEO is good GEO", Brendon Kraham of Google says that AI Mode and AI Overviews pull current information from Google's existing index and rest on the same ranking and quality systems as classic search. The piece was shared and summarised by [Alex Groberman on X](https://x.com/alexgroberman). For you, this means GEO is not a separate discipline. An article that Google indexes and ranks well has a better chance of getting into an AI Overview too.
 
-A realistic expectation: a well-written article on the right news site increases the chance of a mention. It does not guarantee one. In [our test of 20 buying questions in ten EU countries](/en/blog/seo-digital-pr-statistics/#ai-news), at least one news site or magazine was a source in 17% of ChatGPT answers and 36% of Google's AI Overviews. Read more about how AI chooses sources in our [guide to LLM visibility](/en/blog/llm-visibility/).
+A realistic expectation: a well-written article on the right news site increases the chance of a mention. It does not guarantee one. Read more about how AI chooses sources in our [guide to LLM visibility](/en/blog/llm-visibility/).
 
 ## How an article on a Croatian news site reaches a ChatGPT answer
 

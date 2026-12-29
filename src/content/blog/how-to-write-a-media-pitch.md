@@ -178,8 +178,6 @@ The same rules apply abroad, with three differences. We see them in Croatia, our
 - **Bring a local number and a local person.** In a 2026 survey by the Croatian PR association, 81% of 75 media respondents called local context important. All of them said the same of concrete data, and 97% of an expert to talk to. The sample is small and not representative.
 - **Keep the newsroom and the ad desk apart.** A press release is an editorial decision. A guaranteed article goes through advertising and must be labelled as an ad.
 
-You can see [one of our own campaigns day by day](/en/blog/seo-digital-pr-statistics/#campaign) in our SEO and digital PR statistics.
-
 If Croatia is your target, start with our page on [link building in Croatia](/en/link-building/croatia/), which covers the types of news sites and common mistakes by foreign companies.
 
 ## Checklist before you hit send
